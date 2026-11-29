@@ -165,7 +165,7 @@
       </a>`).join("");
   }
   function renderProducts() {
-    const list = PRODUCTS.filter((p) => p.tabs.includes(state.tab)).sort((x, y) => y.pop - x.pop).slice(0, 4);
+    const list = PRODUCTS.filter((p) => p.tabs.includes(state.tab) && p.inStock !== false).sort((x, y) => y.pop - x.pop).slice(0, 4);
     $("#products", root).innerHTML = list.map((p) => productCard(p)).join("");
     $$("[data-count]", root).forEach((el) => { el.textContent = PRODUCTS.filter((p) => p.tabs.includes(el.dataset.count)).length; });
     $("#tabsMore", root).href = href("catalog-" + state.tab);

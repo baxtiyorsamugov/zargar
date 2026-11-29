@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { itemPrice, itemPriceTiyin } from "../lib/price.mjs";
-import { buildCatalog, sizeFromSku, cleanName, catFromType } from "../lib/transform.mjs";
+import { buildCatalog, sizeFromSku, cleanName, catFromType, COLOR_TO_METAL } from "../lib/transform.mjs";
 import { createClient } from "../lib/billing.mjs";
 
 const FIX = join(dirname(fileURLToPath(import.meta.url)), "..", "fixtures");
@@ -85,4 +85,10 @@ test("реальные значения 1С: названия и типы", () =
   for (const [t, c] of [["Кольцо", "rings"], ["Кольцо обручальное", "rings"], ["Серьги", "earrings"], ["Подвеска", "chains"],
     ["Цепь руное плетение", "chains"], ["Браслет с размерами", "bracelets"], ["Браслет цеп. с размерами", "bracelets"], ["Брошь", null]])
     assert.equal(catFromType(t), c, t);
+});
+
+test("цвета 1С от 29.11: комбинированное золото", () => {
+  assert.equal(COLOR_TO_METAL["красно белый"], "rose");
+  assert.equal(COLOR_TO_METAL["желто белый"], "yellow");
+  assert.equal(COLOR_TO_METAL["белый"], "white");
 });

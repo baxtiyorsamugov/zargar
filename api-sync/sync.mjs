@@ -90,7 +90,17 @@ try {
   const json = JSON.stringify(catalog, null, 1);
   writeAtomic(join(cfg.outDir, "catalog.json"), json);
   // Для статического фронтенда без сборки: <script src="data/catalog.js"> перед core.js
-  writeAtomic(join(cfg.outDir, "catalog.js"), `window.SZ_CATALOG = ${json};\n`);
+  // Для браузера — только поля, которые использует сайт (каталог 5+ тыс. товаров, файл должен быть лёгким)
+  const slim = {
+    snapshot_at: catalog.snapshot_at,
+    products: catalog.products.map((p) => ({
+      id: p.id, article: p.article, name: p.name, product_type: p.product_type, cat: p.cat, metal: p.metal,
+      probe: p.probe, w: p.w, price: p.price, stock: p.stock, inStock: p.inStock, set_id: p.set_id,
+      isNew: p.isNew, isBestseller: p.isBestseller, image: p.image,
+      sizes: p.sizes && p.sizes.map((s) => ({ value: s.value, stock: s.stock })),
+    })),
+  };
+  writeAtomic(join(cfg.outDir, "catalog.js"), `window.SZ_CATALOG = ${JSON.stringify(slim)};\n`);
 
   log(`каталог: ${catalog.counts.products} товаров (в наличии ${catalog.counts.inStock}), скрыто: снято с сайта ${catalog.counts.hiddenInactive}, без цены ${catalog.counts.hiddenNoPrice}`);
   if (catalog.warnings.length) {

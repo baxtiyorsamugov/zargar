@@ -5,34 +5,34 @@
 
   extend({
     uz: { filters: "Filtrlar", reset: "Tozalash", fCategory: "Toifa", fMetal: "Metall", fPrice: "Narx, soʻm", from: "dan", to: "gacha",
-      fOffers: "Takliflar", onlySale: "Faqat chegirmadagilar", onlyNew: "Faqat yangi", all: "Hammasi",
+      fOffers: "Takliflar", onlySale: "Faqat chegirmadagilar", onlyNew: "Faqat yangi", onlyStock: "Faqat mavjudlari", all: "Hammasi",
       showN: (n) => `${n} ta mahsulotni koʻrsatish`, found: (n) => `${n} ta mahsulot`, sortBy: "Saralash:",
       sortPop: "Ommabop", sortNew: "Avval yangilari", sortAsc: "Avval arzonlari", sortDesc: "Avval qimmatlari",
       noResults: "Hech narsa topilmadi", noResultsText: "Filtrlarni oʻzgartiring yoki tozalang.", resetFilters: "Filtrlarni tozalash",
-      pr1: "1 mln gacha", pr2: "1–6 mln", pr3: "6 mln dan", catalogSub: "Oltin 585 va kumush 925, oʻz zavodimizda ishlab chiqarilgan",
+      pr1: "1 mln gacha", pr2: "1–6 mln", pr3: "6 mln dan", catalogSub: "Oltin 585, oʻz zavodimizda ishlab chiqarilgan",
       newTitle: "Yangi mahsulotlar", saleTitle: "Aksiyalar", popTitle: "Ommabop", searchTitle: (q) => `«${q}» boʻyicha qidiruv`, home: "Bosh sahifa",
       priceChip: (a, b) => `${a || 0} – ${b || "∞"}` },
     ru: { filters: "Фильтры", reset: "Сбросить", fCategory: "Категория", fMetal: "Металл", fPrice: "Цена, сум", from: "от", to: "до",
-      fOffers: "Предложения", onlySale: "Только со скидкой", onlyNew: "Только новинки", all: "Все",
+      fOffers: "Предложения", onlySale: "Только со скидкой", onlyNew: "Только новинки", onlyStock: "Только в наличии", all: "Все",
       showN: (n) => `Показать ${n} шт.`, found: (n) => `${n} шт.`, sortBy: "Сортировка:",
       sortPop: "Популярные", sortNew: "Сначала новые", sortAsc: "Сначала дешевле", sortDesc: "Сначала дороже",
       noResults: "Ничего не нашлось", noResultsText: "Измените или сбросьте фильтры.", resetFilters: "Сбросить фильтры",
-      pr1: "до 1 млн", pr2: "1–6 млн", pr3: "от 6 млн", catalogSub: "Золото 585 и серебро 925, сделано на нашем заводе",
+      pr1: "до 1 млн", pr2: "1–6 млн", pr3: "от 6 млн", catalogSub: "Золото 585, сделано на нашем заводе",
       newTitle: "Новинки", saleTitle: "Акции", popTitle: "Популярное", searchTitle: (q) => `Поиск: «${q}»`, home: "Главная",
       priceChip: (a, b) => `${a || 0} – ${b || "∞"}` },
     en: { filters: "Filters", reset: "Reset", fCategory: "Category", fMetal: "Metal", fPrice: "Price, UZS", from: "from", to: "to",
-      fOffers: "Offers", onlySale: "On sale only", onlyNew: "New only", all: "All",
+      fOffers: "Offers", onlySale: "On sale only", onlyNew: "New only", onlyStock: "In stock only", all: "All",
       showN: (n) => `Show ${n} items`, found: (n) => `${n} items`, sortBy: "Sort:",
       sortPop: "Popular", sortNew: "Newest first", sortAsc: "Price: low to high", sortDesc: "Price: high to low",
       noResults: "Nothing found", noResultsText: "Change or reset the filters.", resetFilters: "Reset filters",
-      pr1: "Under 1M", pr2: "1–6M", pr3: "6M and up", catalogSub: "585 gold and 925 silver, made at our own factory",
+      pr1: "Under 1M", pr2: "1–6M", pr3: "6M and up", catalogSub: "585 gold, made at our own factory",
       newTitle: "New arrivals", saleTitle: "Offers", popTitle: "Popular", searchTitle: (q) => `Search: “${q}”`, home: "Home",
       priceChip: (a, b) => `${a || 0} – ${b || "∞"}` },
   });
 
   const SWATCH = { yellow: "#E2B85C", white: "#E3E6E8", rose: "#E2A58C", silver: "#C3C9CD" };
   const PRESETS = [["pr1", 0, 1000000], ["pr2", 1000000, 6000000], ["pr3", 6000000, 0]];
-  const f = { cat: null, metals: new Set(), min: 0, max: 0, sale: false, isNew: false, sort: "pop", q: "", mode: null };
+  const f = { cat: null, metals: new Set(), min: 0, max: 0, sale: false, isNew: false, stock: true, sort: "pop", q: "", mode: null };
   const num = (s) => +String(s).replace(/\D/g, "") || 0;
   const fmt = (n) => n ? n.toLocaleString("ru-RU").replace(/\s/g, " ") : "";
 
@@ -41,6 +41,7 @@
     if (skip !== "metal" && f.metals.size && !f.metals.has(p.metal)) return false;
     if (f.min && p.price < f.min) return false;
     if (f.max && p.price > f.max) return false;
+    if (f.stock && p.inStock === false) return false;
     if (f.sale && !p.old) return false;
     if (f.isNew && !p.tabs.includes("new")) return false;
     if (f.mode === "popular" && !p.tabs.includes("popular")) return false;
@@ -78,12 +79,12 @@
     }).join("");
     $("#fMetal", root).innerHTML = METALS.map((m) => {
       const n = PRODUCTS.filter((p) => p.metal === m && match(p, "metal")).length;
-      return `<label class="f-opt"><input type="checkbox" value="${m}" ${f.metals.has(m) ? "checked" : ""}><span class="f-check"><svg class="ico"><use href="#i-check"/></svg></span><span class="swatch" style="--sw:${SWATCH[m]}"></span><span>${t("m_" + m)} ${m === "silver" ? 925 : 585}</span><small>${n}</small></label>`;
+      return `<label class="f-opt"><input type="checkbox" value="${m}" ${f.metals.has(m) ? "checked" : ""}><span class="f-check"><svg class="ico"><use href="#i-check"/></svg></span><span class="swatch" style="--sw:${SWATCH[m]}"></span><span>${t("m_" + m)} 585</span><small>${n}</small></label>`;
     }).join("");
     $("#fPricePresets", root).innerHTML = PRESETS.map(([k, a, b]) => `<button class="chip-btn ${f.min === a && f.max === b ? "is-on" : ""}" data-min="${a}" data-max="${b}">${t(k)}</button>`).join("");
     if (document.activeElement !== $("#fMin", root)) $("#fMin", root).value = fmt(f.min);
     if (document.activeElement !== $("#fMax", root)) $("#fMax", root).value = fmt(f.max);
-    $("#fSale", root).checked = f.sale; $("#fNew", root).checked = f.isNew;
+    $("#fSale", root).checked = f.sale; $("#fNew", root).checked = f.isNew; $("#fStock", root).checked = f.stock;
     $("#sortSel", root).value = f.sort;
     const n = activeCount();
     $("#fCount", root).textContent = n || ""; $("#fReset", root).hidden = !n;
@@ -104,7 +105,7 @@
 
     // сетка
     // в каталоге из 1С сотни товаров — показываем порциями, остальное по кнопке
-    const key = JSON.stringify([f.cat, [...f.metals], f.min, f.max, f.sale, f.isNew, f.mode, f.q, f.sort]);
+    const key = JSON.stringify([f.cat, [...f.metals], f.min, f.max, f.sale, f.isNew, f.stock, f.mode, f.q, f.sort]);
     if (key !== shownKey) { shownKey = key; shown = PAGE; }
     $("#catGrid", root).innerHTML = list.slice(0, shown).map((p) => productCard(p, { noTag: !p.tabs.includes("new") })).join("");
     $("#catGrid", root).hidden = !list.length;
@@ -114,7 +115,7 @@
     $("#catEmpty", root).hidden = !!list.length;
   }
 
-  function resetAll(keepQ) { Object.assign(f, { cat: null, min: 0, max: 0, sale: false, isNew: false, mode: null, q: keepQ ? f.q : "" }); f.metals.clear(); }
+  function resetAll(keepQ) { Object.assign(f, { cat: null, min: 0, max: 0, sale: false, isNew: false, stock: true, mode: null, q: keepQ ? f.q : "" }); f.metals.clear(); }
   function syncHash() {
     const r = f.cat ? "catalog-" + f.cat : "catalog";
     try {
@@ -153,6 +154,7 @@
     else if (el.closest("#fMetal")) el.checked ? f.metals.add(el.value) : f.metals.delete(el.value);
     else if (el.id === "fSale") f.sale = el.checked;
     else if (el.id === "fNew") f.isNew = el.checked;
+    else if (el.id === "fStock") f.stock = el.checked;
     else if (el.id === "sortSel") f.sort = el.value;
     else return;
     render();
