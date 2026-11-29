@@ -46,8 +46,8 @@
     const count = $(".product-cart-count", addButton);
     addButton.classList.toggle("added", state.addedProducts.has(p.id));
     count.hidden = quantity === 0;
-    addButton.disabled = p.inStock === false;
-    $("[data-i18n=addToCart]", addButton).textContent = p.inStock === false ? t("outOfStock") : t("addToCart");
+    $("[data-i18n=addToCart]", addButton).textContent = t("addToCart");
+    const note = $("#pdPreorder", root); note.hidden = !p.preorder; note.textContent = p.preorder ? t("preorderNote") : "";
     count.textContent = quantity;
     addButton.setAttribute("aria-label", t("addToCart") + (quantity ? " · " + t("cart") + ": " + quantity : ""));
     removeButton.hidden = quantity === 0;
@@ -60,7 +60,7 @@
     const galleryKey = p.id + ":" + state.lang;
     if (renderedGallery !== galleryKey) {
       $("#gMain", root).innerHTML = `<div class="g-frame metal-${p.metal}"><span class="media-slot"><img src="assets/img/${p.img}" alt="${esc(t(p.key))}" decoding="async"></span></div>`
-        + (p.inStock === false ? `<span class="tag out">${t("outOfStock")}</span>` : p.old ? `<span class="tag sale">−${Math.round((1 - p.price / p.old) * 100)}%</span>` : p.tabs.includes("new") ? `<span class="tag">${t("tagNew")}</span>` : "");
+        + (p.preorder ? `<span class="tag out">${t("preorder")}</span>` : p.old ? `<span class="tag sale">−${Math.round((1 - p.price / p.old) * 100)}%</span>` : p.tabs.includes("new") ? `<span class="tag">${t("tagNew")}</span>` : "");
       $("#gThumbs", root).innerHTML = `<button class="g-thumb metal-${p.metal}" role="tab" aria-selected="true" aria-label="${esc(t(p.key))}"><span class="media-slot"><img src="assets/img/${p.img}" alt="" decoding="async"></span></button>`;
       renderedGallery = galleryKey;
     }
@@ -97,7 +97,7 @@
       ...(hasSizes ? [[t("spSizes"), p.sizes.map((s) => sizeLabel(p, s)).join(", ")]] : []), [t("sku"), p.sku], [t("spMaker"), t("maker")]];
     $("#pdSpec", root).innerHTML = rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
 
-    const rel = PRODUCTS.filter((x) => x.id !== p.id && x.inStock !== false && (x.cat === p.cat || x.key === p.key)).sort((a, b) => (b.metal === p.metal) - (a.metal === p.metal) || b.pop - a.pop).slice(0, 4);
+    const rel = PRODUCTS.filter((x) => x.id !== p.id && (x.cat === p.cat || x.key === p.key)).sort((a, b) => (b.inStock - a.inStock) || (b.metal === p.metal) - (a.metal === p.metal) || b.pop - a.pop).slice(0, 4);
     renderProductCards($("#pdRelated", root), rel, { noTag: true });
     $("#relMore", root).href = href("catalog-" + p.cat);
   }

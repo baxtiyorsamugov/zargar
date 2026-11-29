@@ -33,7 +33,7 @@
 
   const SWATCH = { yellow: "#E2B85C", white: "#E3E6E8", rose: "#E2A58C", silver: "#C3C9CD" };
   const PRESETS = [["pr1", 0, 1000000], ["pr2", 1000000, 6000000], ["pr3", 6000000, 0]];
-  const f = { cat: null, metals: new Set(), min: 0, max: 0, sale: false, isNew: false, stock: true, sort: "pop", q: "", mode: null };
+  const f = { cat: null, metals: new Set(), min: 0, max: 0, sale: false, isNew: false, stock: false, sort: "pop", q: "", mode: null };
   const num = (s) => +String(s).replace(/\D/g, "") || 0;
   const fmt = (n) => n ? n.toLocaleString("ru-RU").replace(/\s/g, " ") : "";
   let searchLanguage;
@@ -167,7 +167,7 @@
     if (!renderFrame) renderFrame = requestAnimationFrame(render);
   }
 
-  function resetAll(keepQ) { Object.assign(f, { cat: null, min: 0, max: 0, sale: false, isNew: false, stock: true, mode: null, q: keepQ ? f.q : "" }); f.metals.clear(); }
+  function resetAll(keepQ) { Object.assign(f, { cat: null, min: 0, max: 0, sale: false, isNew: false, stock: false, mode: null, q: keepQ ? f.q : "" }); f.metals.clear(); }
   function syncHash() {
     const r = f.cat ? "catalog-" + f.cat : "catalog";
     try {

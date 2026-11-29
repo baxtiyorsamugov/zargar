@@ -60,7 +60,7 @@
       demo: "",
       p1: "Burama uzuk", p2: "Tomchi sirgʻalar", p3: "Tomchi marjonli zanjir", p4: "Zanjir bilaguzuk",
       gold: "Oltin 585", items: "ta", sum: "soʻm", size: "Razmer",
-      addFav: "Sevimlilarga qoʻshildi", delFav: "Sevimlilardan olib tashlandi", addCart: "Savatga qoʻshildi", outOfStock: "Sotuvda yoʻq", showMore: (n, left) => `Yana ${n} ta koʻrsatish (${left})`, goCart: "Savatga oʻtish",
+      addFav: "Sevimlilarga qoʻshildi", delFav: "Sevimlilardan olib tashlandi", addCart: "Savatga qoʻshildi", outOfStock: "Sotuvda yoʻq", preorder: "Buyurtmaga · 10 kun", preorderNote: "Hozir mavjud emas — buyurtma asosida 10 kunda tayyorlaymiz", preorderAdded: "Buyurtmaga qoʻshildi: tayyorlash 10 kun", preorderCart: "Savatda buyurtma asosidagi buyumlar bor: buyurtma 10 kunda tayyor boʻladi.", showMore: (n, left) => `Yana ${n} ta koʻrsatish (${left})`, goCart: "Savatga oʻtish",
       m_yellow: "Sariq oltin", m_white: "Oq oltin", m_rose: "Qizil oltin", m_silver: "Kumush",
       fMetal: "Metall", forBuyers: "Xaridorlarga", faq: "Savol-javob", aboutNav: "Zavod haqida", newShort: "Yangi", pending: "",
       months: ["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"],
@@ -133,7 +133,7 @@
       demo: "",
       p1: "Кольцо-переплетение", p2: "Серьги-капли", p3: "Цепь с подвеской-каплей", p4: "Браслет-цепь",
       gold: "Золото 585", items: "шт.", sum: "сум", size: "Размер",
-      addFav: "Добавлено в избранное", delFav: "Убрано из избранного", addCart: "Добавлено в корзину", outOfStock: "Нет в наличии", showMore: (n, left) => `Показать ещё ${n} (осталось ${left})`, goCart: "Перейти в корзину",
+      addFav: "Добавлено в избранное", delFav: "Убрано из избранного", addCart: "Добавлено в корзину", outOfStock: "Нет в наличии", preorder: "Под заказ · 10 дней", preorderNote: "Нет в наличии — изготовим под заказ за 10 дней", preorderAdded: "Добавлено под заказ: изготовление 10 дней", preorderCart: "В корзине есть изделия под заказ: заказ будет готов через 10 дней.", showMore: (n, left) => `Показать ещё ${n} (осталось ${left})`, goCart: "Перейти в корзину",
       m_yellow: "Жёлтое золото", m_white: "Белое золото", m_rose: "Красное золото", m_silver: "Серебро",
       fMetal: "Металл", forBuyers: "Покупателям", faq: "Вопросы и ответы", aboutNav: "О заводе", newShort: "Новинки", pending: "",
       months: ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"],
@@ -203,7 +203,7 @@
       demo: "",
       p1: "Twist ring", p2: "Drop hoop earrings", p3: "Drop pendant necklace", p4: "Chain bracelet",
       gold: "585 gold", items: "items", sum: "UZS", size: "Size",
-      addFav: "Added to favorites", delFav: "Removed from favorites", addCart: "Added to bag", outOfStock: "Out of stock", showMore: (n, left) => `Show ${n} more (${left} left)`, goCart: "Go to bag",
+      addFav: "Added to favorites", delFav: "Removed from favorites", addCart: "Added to bag", outOfStock: "Out of stock", preorder: "Made to order · 10 days", preorderNote: "Out of stock — made to order in 10 days", preorderAdded: "Added as a pre-order: made in 10 days", preorderCart: "Your bag has made-to-order pieces: the order will be ready in 10 days.", showMore: (n, left) => `Show ${n} more (${left} left)`, goCart: "Go to bag",
       m_yellow: "Yellow gold", m_white: "White gold", m_rose: "Rose gold", m_silver: "Silver",
       fMetal: "Metal", forBuyers: "Customer info", faq: "FAQ", aboutNav: "About the factory", newShort: "New in", pending: "",
       months: ["January","February","March","April","May","June","July","August","September","October","November","December"],
@@ -292,7 +292,7 @@
   // Если файла нет — остаются демо-товары выше. id товара из 1С — GUID (строка).
   const CATALOG = window.SZ_CATALOG && Array.isArray(window.SZ_CATALOG.products) ? window.SZ_CATALOG : null;
   if (CATALOG) {
-    const PHOTO = { rings: "gold-ring.webp", earrings: "gold-earrings.webp", chains: "gold-necklace.webp", bracelets: "gold-bracelet.webp" };
+    const RING_SIZES = Array.from({ length: 15 }, (_, i) => 15 + i / 2);
     const skipped = [];
     const real = CATALOG.products.filter((c) => (CATS.includes(c.cat) && METALS.includes(c.metal)) || (skipped.push(c), false)).map((c, i) => {
       const key = "x" + i;
@@ -304,11 +304,15 @@
       return {
         id: c.id, key, name: c.name, cat: c.cat, metal: c.metal, probe: c.probe, w: c.w, price: c.price,
         unit: c.cat === "chains" || c.cat === "bracelets" ? "cm" : undefined,
-        sizes: all.length ? (avail.length ? avail : all).map((s) => s.v) : undefined,
+        // в наличии — только размеры с остатком; под заказ — все известные размеры,
+        // а кольцу без данных о размерах — стандартная сетка 15–22 (завод изготовит любой)
+        sizes: avail.length && c.inStock ? avail.map((s) => s.v) : all.length ? all.map((s) => s.v)
+          : c.cat === "rings" ? RING_SIZES : undefined,
         sizeStock: Object.fromEntries(all.map((s) => [s.v, s.stock])),
-        stock: c.stock, inStock: c.inStock, sku: c.article, setId: c.set_id,
+        stock: c.stock, inStock: c.inStock, preorder: !c.inStock, sku: c.article, setId: c.set_id,
         // assets/img/ + ../../data/img/<id>.jpg → data/img/<id>.jpg; нет фото — нейтральный плейсхолдер категории
-        img: c.image ? "../../" + c.image : PHOTO[c.cat],
+        // нет фото в 1С — нейтральная монограмма, а не демо-фото другого изделия
+        img: c.image ? "../../" + c.image : "sofizar/monogram.webp", noPhoto: !c.image,
         tabs: [c.isNew && "new", c.isBestseller && "popular"].filter(Boolean),
         pop: (c.isBestseller ? 100 : 0) + (c.inStock ? 20 : 0) + (c.image ? 10 : 0),
       };
@@ -560,12 +564,11 @@
 
   function addToCart(id, size) {
     const p = byId(id); if (!p) return;
-    if (p.inStock === false) return toast(t("outOfStock"));
     const s = size ?? defaultSize(p);
     const line = state.cart.find((l) => l.id === p.id && l.size === s);
     line ? line.qty++ : state.cart.push({ id: p.id, size: s, qty: 1 });
     state.addedProducts.add(p.id);
-    saveCart(); toast(t("addCart"), { label: t("goCart"), href: href("cart") });
+    saveCart(); toast(t(p.preorder ? "preorderAdded" : "addCart"), { label: t("goCart"), href: href("cart") });
   }
   function removeOneFromCart(id, selectedSize) {
     const product = byId(id); if (!product) return;
@@ -619,7 +622,7 @@
     <article class="product" data-product-id="${esc(p.id)}">
       <div class="p-img">
         <a class="p-link metal-${p.metal}" href="${href("product-" + p.id)}" tabindex="-1" aria-hidden="true"><span class="media-slot"><img src="assets/img/${p.img}" alt="" loading="lazy" decoding="async"></span></a>
-        ${p.inStock === false ? `<span class="tag out">${t("outOfStock")}</span>` : p.old ? `<span class="tag sale">−${Math.round((1 - p.price / p.old) * 100)}%</span>` : opts.noTag ? "" : `<span class="tag">${t("tagNew")}</span>`}
+        ${p.preorder ? `<span class="tag out">${t("preorder")}</span>` : p.old ? `<span class="tag sale">−${Math.round((1 - p.price / p.old) * 100)}%</span>` : opts.noTag ? "" : `<span class="tag">${t("tagNew")}</span>`}
         <button class="fav" data-fav="${p.id}" aria-pressed="${state.favs.has(p.id)}" aria-label="${esc(t("favs"))}: ${esc(t(p.key))}"><svg class="ico"><use href="#i-heart"/></svg></button>
       </div>
       <div class="p-info">
@@ -629,7 +632,7 @@
           <span class="p-price">${p.old ? `<s>${money(p.old)}</s>` : ""}${money(p.price)}</span>
           <div class="p-cart-actions">
             ${quantity ? `<button type="button" class="bag-minus" data-remove-one="${p.id}" aria-label="${esc(t("removeOne"))}: ${esc(t(p.key))}">−</button>` : ""}
-            <button type="button" class="bag${added ? " added" : ""}" data-add="${p.id}" ${p.inStock === false ? `disabled title="${esc(t("outOfStock"))}"` : ""} aria-label="${esc(p.inStock === false ? t("outOfStock") : t("cart"))}: ${esc(t(p.key))}${quantity ? " ×" + quantity : ""}">
+            <button type="button" class="bag${added ? " added" : ""}" data-add="${p.id}" aria-label="${esc(p.preorder ? t("preorder") : t("cart"))}: ${esc(t(p.key))}${quantity ? " ×" + quantity : ""}">
               <svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg>${quantity ? '<span class="product-cart-count" aria-hidden="true">' + quantity + '</span>' : ""}
             </button>
           </div>
