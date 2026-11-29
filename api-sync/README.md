@@ -20,7 +20,9 @@
 
 1. `fetch.bat` — скачивает все страницы API через `curl.exe` в `Sofizar/api-samples/raw/` и первые 60 фото товаров в наличии в `frontend/data/img/` (параметр `-Images N`).
 2. `node sync.mjs --from ../../api-samples/raw` — собирает `catalog.json` из скачанного. Нужен Node; можно запустить на любой машине, где он есть.
-3. `probe.bat` — быстрая проверка доступности: коды ответов в `api-samples/curl-log.txt`.
+3. `fetch-instock.bat` — то же, но фото для всех товаров в наличии (до 700). `fetch-force.bat` перекачивает фото заново.
+4. `python resize_images.py` — уменьшает фото до 800 px (JPEG q80) для сайта; оригиналы уходят в `Sofizar/api-samples/img-orig/`.
+5. `probe.bat` — быстрая проверка доступности: коды ответов в `api-samples/curl-log.txt`.
 
 ## Команды
 

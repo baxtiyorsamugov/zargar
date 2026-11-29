@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Уменьшает фото товаров для сайта: до 800 px по большей стороне, JPEG q80, без EXIF.
+
+Оригиналы из 1С (до 1,85 МБ, 1920x1080) переносятся в Sofizar/api-samples/img-orig/ — в git они не попадают.
+Уже уменьшенные файлы (большая сторона <= 800 px) пропускаются, поэтому скрипт можно запускать повторно.
+
+    python resize_images.py            # frontend/data/img
+"""
+import shutil
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageOps
+
+MAX = 800
+HERE = Path(__file__).resolve().parent
+IMG = HERE.parent / "frontend" / "data" / "img"
+ORIG = HERE.parent.parent / "api-samples" / "img-orig"
+
+
+def main() -> int:
+    ORIG.mkdir(parents=True, exist_ok=True)
+    done = skipped = failed = 0
+    before = after = 0
+    for f in sorted(IMG.glob("*.jpg")):
+        try:
+            with Image.open(f) as im:
+                if max(im.size) <= MAX:
+                    skipped += 1
+                    continue
+                size0 = f.stat().st_size
+                shutil.copy2(f, ORIG / f.name)
+                im = ImageOps.exif_transpose(im).convert("RGB")
+                im.thumbnail((MAX, MAX), Image.LANCZOS)
+                tmp = f.with_suffix(".tmp")
+                im.save(tmp, "JPEG", quality=80, optimize=True, progressive=True)
+                tmp.replace(f)
+                before += size0
+                after += f.stat().st_size
+                done += 1
+        except Exception as e:  # битый файл не должен останавливать остальные
+            print(f"ошибка {f.name}: {e}", file=sys.stderr)
+            failed += 1
+    mb = lambda n: f"{n / 1048576:.1f} МБ"
+    print(f"уменьшено {done} ({mb(before)} -> {mb(after)}), уже малые {skipped}, ошибок {failed}")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

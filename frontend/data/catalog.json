@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-29T12:57:59.630Z",
- "snapshot_at": "2026-11-29T17:49:40+05:00",
+ "generated_at": "2026-11-29T15:12:40.046Z",
+ "snapshot_at": "2026-11-29T19:59:40+05:00",
  "counts": {
   "products": 5543,
   "hiddenInactive": 0,
@@ -36018,7 +36018,7 @@
    "set_id": "fc29024d-bff4-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/f15cb138-bbca-11ec-80e1-2cf05dad924e.jpg",
    "image_updated_at": "2022-05-08T14:44:58+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -36058,7 +36058,7 @@
    "set_id": "0222cd84-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/1ea46d5a-d05d-11ec-80e1-2cf05dad924e.jpg",
    "image_updated_at": "2022-05-10T08:41:37+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -36173,7 +36173,7 @@
    "set_id": "0222cd8a-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/b94c9111-d0f1-11ec-80e1-2cf05dad924e.jpg",
    "image_updated_at": "2022-05-17T14:32:04+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -37213,7 +37213,7 @@
    "set_id": "1a143364-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/647d9057-cded-11ed-80f5-2cf05dad924e.jpg",
    "image_updated_at": "2023-02-27T12:15:41+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -37537,7 +37537,7 @@
    "set_id": "200bb6df-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/074202d4-7c67-11ee-ab35-000c299c890a.jpg",
    "image_updated_at": "2023-09-19T08:48:36+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -37571,7 +37571,7 @@
    "set_id": "200bb6bb-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/26864d79-3045-11ee-80f8-2cf05dad924e.jpg",
    "image_updated_at": "2023-07-12T08:19:11+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -39026,7 +39026,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/04fb72e4-58f7-11ed-80ea-2cf05dad924e.jpg",
    "image_updated_at": "2022-09-02T13:37:04+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -41339,7 +41339,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/1ca162be-2f08-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2024-05-21T10:10:04+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -42448,7 +42448,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/8298ea57-303f-11ee-80f8-2cf05dad924e.jpg",
    "image_updated_at": "2026-09-24T01:24:59+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -42954,7 +42954,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/574472e8-8839-11ee-ab35-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -43285,7 +43285,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/e7e29e92-d073-11ee-ab35-000c299c890a.jpg",
    "image_updated_at": "2024-01-10T09:16:20+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -44214,7 +44214,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/169b17bb-428d-11ef-ab41-000c299c890a.jpg",
    "image_updated_at": "2024-05-25T11:09:01+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -48034,7 +48034,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/1d2502ea-a295-11f0-ab68-000c299c890a.jpg",
    "image_updated_at": "2025-08-26T13:59:17+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -48213,7 +48213,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/e121c158-91f2-11f0-ab64-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:04+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -48517,7 +48517,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/4dbc901a-9776-11f0-ab64-000c299c890a.jpg",
    "image_updated_at": "2025-09-01T10:13:36+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -49537,7 +49537,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/81a85b2c-c90f-11f0-ab6b-000c299c890a.jpg",
    "image_updated_at": "2025-11-12T14:51:44+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -49736,7 +49736,7 @@
    "set_id": "c67e25a7-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/4fc26098-c910-11f0-ab6b-000c299c890a.jpg",
    "image_updated_at": "2025-11-12T15:44:33+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -50256,7 +50256,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/1d66292b-f036-11f0-ab6d-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:04+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -50560,7 +50560,7 @@
    "set_id": "c67e25df-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/6075fda4-f037-11f0-ab6d-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:05+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -50729,7 +50729,7 @@
    "set_id": "c67e25e5-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/4ec4ac21-f038-11f0-ab6d-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:05+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -50891,7 +50891,7 @@
    "set_id": "c67e25eb-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/04860617-f039-11f0-ab6d-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:05+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -50979,7 +50979,7 @@
    "set_id": "c67e25f1-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/83db6b44-fa96-11f0-ab6f-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:05+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -51794,7 +51794,7 @@
    "set_id": "cc828b4c-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/ae0f2fac-202c-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:05+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -53019,7 +53019,7 @@
    "set_id": "d2843775-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/52848582-5339-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:07+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -53766,7 +53766,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/44907641-688a-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:08+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -53812,7 +53812,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/64f291e5-688a-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:08+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -53864,7 +53864,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/807ead72-688a-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:08+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -56872,7 +56872,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/bff6ecb1-9f9d-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-12T10:36:36+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -57453,7 +57453,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/ee3523f8-b58a-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-01T09:35:40+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -57587,7 +57587,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/4b47ba04-b17f-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-04T11:15:44+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -57627,7 +57627,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/25986428-b58b-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-07T13:20:58+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -58106,7 +58106,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/528bcd38-b59b-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-14T11:34:55+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -58231,7 +58231,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/e563fc19-c603-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-16T14:45:46+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -58317,7 +58317,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/3d4f27c3-c604-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-21T14:43:13+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -58767,7 +58767,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/466ff548-c605-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-01T09:14:17+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -59349,7 +59349,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/b6f28f0a-dc03-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-26T15:10:08+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -59389,7 +59389,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/c8461715-dc03-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-26T15:20:45+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -59817,7 +59817,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/49ca06d0-0c1e-11ee-80f5-2cf05dad924e.jpg",
    "image_updated_at": "2026-09-24T01:25:09+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -60398,7 +60398,7 @@
    "set_id": "200bb6c4-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/c8efc02a-34e1-11ee-80f8-2cf05dad924e.jpg",
    "image_updated_at": "2023-07-10T09:05:24+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -61360,7 +61360,7 @@
    "set_id": "2af275fa-bff4-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/c4362cc6-e26e-11ed-80f5-2cf05dad924e.jpg",
    "image_updated_at": "2023-08-18T08:15:52+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -61461,7 +61461,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/c4362ce2-e26e-11ed-80f5-2cf05dad924e.jpg",
    "image_updated_at": "2023-08-08T16:23:09+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -65269,7 +65269,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/bdbdb945-8ce4-11ee-ab35-000c299c890a.jpg",
    "image_updated_at": "2023-07-15T08:37:16+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -66450,7 +66450,7 @@
    "set_id": "156017ed-d3fc-11ef-ab95-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/ac030597-1827-11ef-ab40-000c299c890a.jpg",
    "image_updated_at": "2024-02-15T11:15:40+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -66977,7 +66977,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/e4c033af-0b91-11ef-ab3e-000c299c890a.jpg",
    "image_updated_at": "2024-04-17T09:14:08+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -67347,7 +67347,7 @@
    "set_id": "1b58eba8-d3fc-11ef-ab95-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/5c8f77f8-3779-11ef-ab41-000c299c890a.jpg",
    "image_updated_at": "2024-06-17T11:27:43+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -67489,7 +67489,7 @@
    "set_id": "1b58ebb8-d3fc-11ef-ab95-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/cb3a232a-48c6-11ef-ab41-000c299c890a.jpg",
    "image_updated_at": "2024-07-03T09:17:09+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -68221,7 +68221,7 @@
    "set_id": "21acb2cf-d3fc-11ef-ab95-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/c1b1b2b4-b5fa-11ef-ab50-000c299c890a.jpg",
    "image_updated_at": "2024-11-21T09:22:06+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -68424,7 +68424,7 @@
    "set_id": "6a412e8f-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/a8d13e74-d6e7-11ef-ab50-000c299c890a.jpg",
    "image_updated_at": "2024-12-18T09:56:12+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -68603,7 +68603,7 @@
    "set_id": "cc828b65-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/6859fa05-29d8-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2025-01-31T11:32:53+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -69022,7 +69022,7 @@
    "set_id": "703c3845-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/04dffc99-104a-11f0-ab55-000c299c890a.jpg",
    "image_updated_at": "2025-02-21T12:23:50+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -69083,7 +69083,7 @@
    "set_id": "76410a0a-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/9d5a1844-3abf-11f0-ab58-000c299c890a.jpg",
    "image_updated_at": "2025-02-25T10:50:01+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -69279,7 +69279,7 @@
    "set_id": "76410a3c-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/2a0ab3c7-4fee-11f0-ab5f-000c299c890a.jpg",
    "image_updated_at": "2025-03-06T08:11:44+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -69610,7 +69610,7 @@
    "set_id": "703c3869-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/2bc852ee-2f13-11f0-ab57-000c299c890a.jpg",
    "image_updated_at": "2025-04-01T09:44:58+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -70894,7 +70894,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/2d7f73dc-91f2-11f0-ab64-000c299c890a.jpg",
    "image_updated_at": "2025-08-26T11:14:30+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -71360,7 +71360,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/18e786d0-91f3-11f0-ab64-000c299c890a.jpg",
    "image_updated_at": "2025-08-28T11:32:54+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -71756,7 +71756,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/a17b3550-a295-11f0-ab68-000c299c890a.jpg",
    "image_updated_at": "2025-09-01T10:31:53+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -71925,7 +71925,7 @@
    "set_id": "7c3c7983-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/08a5ba69-a296-11f0-ab68-000c299c890a.jpg",
    "image_updated_at": "2025-09-11T16:51:20+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -72183,7 +72183,7 @@
    "set_id": "82407262-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/e19b5a30-a823-11f0-ab69-000c299c890a.jpg",
    "image_updated_at": "2025-09-22T14:35:17+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -72738,7 +72738,7 @@
    "set_id": "8240728c-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/48af463b-b497-11f0-ab69-000c299c890a.jpg",
    "image_updated_at": "2025-10-09T10:18:06+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -73256,7 +73256,7 @@
    "set_id": "c67e25a8-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/5dc8c134-c910-11f0-ab6b-000c299c890a.jpg",
    "image_updated_at": "2025-11-12T15:45:16+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -73371,7 +73371,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/3a4d4b76-cf53-11f0-ab6b-000c299c890a.jpg",
    "image_updated_at": "2025-11-17T14:01:51+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -73405,7 +73405,7 @@
    "set_id": "c67e25c4-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/2a917124-d665-11f0-ab6b-000c299c890a.jpg",
    "image_updated_at": "2025-11-17T14:07:41+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -73560,7 +73560,7 @@
    "set_id": "c67e25b6-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/bf443d2f-cf53-11f0-ab6b-000c299c890a.jpg",
    "image_updated_at": "2025-11-17T15:18:07+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -73999,7 +73999,7 @@
    "set_id": "c67e25d6-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/3348e564-dfbc-11f0-ab6b-000c299c890a.jpg",
    "image_updated_at": "2025-12-13T15:13:45+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -74057,7 +74057,7 @@
    "set_id": "c67e25da-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/fb1b3fe8-f036-11f0-ab6d-000c299c890a.jpg",
    "image_updated_at": "2025-12-15T11:00:03+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -74320,7 +74320,7 @@
    "set_id": "c67e25e6-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/56803738-f038-11f0-ab6d-000c299c890a.jpg",
    "image_updated_at": "2025-12-20T11:27:32+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -74372,7 +74372,7 @@
    "set_id": "c67e25e8-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/7c521592-f038-11f0-ab6d-000c299c890a.jpg",
    "image_updated_at": "2025-12-20T11:51:45+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -74424,7 +74424,7 @@
    "set_id": "c67e25ea-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/a984d4e6-f038-11f0-ab6d-000c299c890a.jpg",
    "image_updated_at": "2025-12-20T12:58:35+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -74476,7 +74476,7 @@
    "set_id": "c67e25ec-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/130450bb-f039-11f0-ab6d-000c299c890a.jpg",
    "image_updated_at": "2025-12-20T13:07:53+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -74534,7 +74534,7 @@
    "set_id": "c67e25ee-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/391dd644-f039-11f0-ab6d-000c299c890a.jpg",
    "image_updated_at": "2025-12-20T16:06:41+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -74671,7 +74671,7 @@
    "set_id": "c67e25f4-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/afdf356b-fa96-11f0-ab6f-000c299c890a.jpg",
    "image_updated_at": "2025-12-24T10:54:23+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -74783,7 +74783,7 @@
    "set_id": "c67e25f8-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/12067e80-fa97-11f0-ab6f-000c299c890a.jpg",
    "image_updated_at": "2026-01-05T09:49:59+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -74925,7 +74925,7 @@
    "set_id": "cc828b32-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/2630e3c4-1942-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2026-02-13T12:31:28+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -75041,7 +75041,7 @@
    "set_id": "c67e25fe-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/a177c3aa-fa97-11f0-ab6f-000c299c890a.jpg",
    "image_updated_at": "2026-01-09T16:24:45+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -75162,7 +75162,7 @@
    "set_id": "cc828b6c-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/55d7f59a-29d9-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2026-01-14T11:26:20+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -75391,7 +75391,7 @@
    "set_id": "cc828b36-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/8f014b46-1942-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2026-01-30T11:56:01+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -75497,7 +75497,7 @@
    "set_id": "cc828b3a-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/d48ccc22-1943-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2026-02-10T10:27:08+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -75674,7 +75674,7 @@
    "set_id": "cc828b47-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/428faec9-202c-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2026-02-23T14:06:45+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -75726,7 +75726,7 @@
    "set_id": "cc828b6e-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/99e7abcc-29d9-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2026-02-26T08:18:48+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -75760,7 +75760,7 @@
    "set_id": "cc828b4d-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/ba3e7c57-202c-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2026-03-02T14:42:46+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -75839,7 +75839,7 @@
    "set_id": "b71ccf68-25f8-11f1-abc2-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/62839bea-25a4-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2026-03-05T09:55:09+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -76100,7 +76100,7 @@
    "set_id": "cc828b5f-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/865869ac-2998-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2026-03-18T10:27:56+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -76253,7 +76253,7 @@
    "set_id": "cc828b77-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/9f67ec63-2cc0-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2026-03-24T16:35:41+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -76431,7 +76431,7 @@
    "set_id": "cc828b87-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/8ae7d240-37b9-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-03-28T09:13:02+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -76625,7 +76625,7 @@
    "set_id": "d2843746-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/43a20a59-37ba-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-04-03T16:36:44+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -76659,7 +76659,7 @@
    "set_id": "d2843748-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/d8646d49-3c75-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-04-06T08:55:56+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -76820,7 +76820,7 @@
    "set_id": "d2843751-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/322d06a5-3c77-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-04-10T15:39:11+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -77101,7 +77101,7 @@
    "set_id": "d284375f-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/53b74f93-4ab4-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-04-21T09:19:16+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -77511,7 +77511,7 @@
    "set_id": "d284377e-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/aecd218c-57fe-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-05-07T10:35:44+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -77563,7 +77563,7 @@
    "set_id": "d284377a-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/31a60544-533a-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-05-07T10:26:50+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -77630,7 +77630,7 @@
    "set_id": "d2843780-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/fca16458-57fe-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-05-08T11:10:21+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -78101,7 +78101,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/7ce9e255-5800-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-05-18T10:48:32+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -78540,7 +78540,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/6cbd7ca6-688a-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-06-05T15:10:20+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -79085,7 +79085,7 @@
    "set_id": "d28437ab-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/e4d4d59f-75d6-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-06-18T09:34:26+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -79231,7 +79231,7 @@
    "set_id": "d28437af-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/07ac683a-75d7-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-06-19T17:41:49+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -79329,7 +79329,7 @@
    "set_id": "d885d88a-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/239940e8-75d7-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-06-20T08:32:16+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -79381,7 +79381,7 @@
    "set_id": "d885d88c-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/3bf93cd1-75d7-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-06-20T09:02:12+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -79433,7 +79433,7 @@
    "set_id": "d885d88e-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/4d80ac32-75d7-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-06-23T09:21:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -79892,7 +79892,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/5967f820-8a66-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-07-04T05:46:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -80115,7 +80115,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/a487af00-8a66-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-07-08T11:20:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -80525,7 +80525,7 @@
    "set_id": "d885d8a1-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/5296b484-8a67-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-07-13T06:50:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -80626,7 +80626,7 @@
    "set_id": "d885d8b1-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/3532f131-8f07-11f1-ab73-000c299c890a.jpg",
    "image_updated_at": "2026-07-25T03:36:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -80660,7 +80660,7 @@
    "set_id": "d885d8b3-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/43e873ca-8f07-11f1-ab73-000c299c890a.jpg",
    "image_updated_at": "2026-07-21T05:11:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -80718,7 +80718,7 @@
    "set_id": "d885d8b5-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/52a670c5-8f07-11f1-ab73-000c299c890a.jpg",
    "image_updated_at": "2026-07-22T06:07:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -80853,7 +80853,7 @@
    "set_id": "d885d8bb-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/8c996241-8f07-11f1-ab73-000c299c890a.jpg",
    "image_updated_at": "2026-07-22T07:33:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -80920,7 +80920,7 @@
    "set_id": "d885d8bf-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/a7c068db-8f07-11f1-ab73-000c299c890a.jpg",
    "image_updated_at": "2026-07-25T03:48:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -80993,7 +80993,7 @@
    "set_id": "d885d8c7-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/78999047-9a02-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-07-25T04:15:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -81039,7 +81039,7 @@
    "set_id": "d885d8c9-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/838ea113-9a02-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-07-28T16:36:50+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -81207,7 +81207,7 @@
    "set_id": "d885d8cd-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/b93cd483-9a02-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-07-28T17:09:13+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -81247,7 +81247,7 @@
    "set_id": "d885d8cf-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/d83dfe28-9a02-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-07-28T17:55:20+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -81440,7 +81440,7 @@
    "set_id": "d885d8db-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/32f7cd67-9a03-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-01T12:43:45+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -81492,7 +81492,7 @@
    "set_id": "d885d8dd-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/486e4f35-9a03-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-05T09:39:19+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -81532,7 +81532,7 @@
    "set_id": "d885d8df-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/570c9fa9-9a03-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-05T09:50:39+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -81630,7 +81630,7 @@
    "set_id": "d885d8e3-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/819feebf-9a03-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-05T10:22:53+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -81784,7 +81784,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/bf0821fb-9a03-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-11T11:19:26+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -81851,7 +81851,7 @@
    "set_id": "d885d8e9-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/ee0d4673-9a03-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-11T11:44:42+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -81921,7 +81921,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/86a6e1f9-9f9d-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-11T11:55:36+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -82095,7 +82095,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/cc56e83d-a69e-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-12T10:24:06+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -82208,7 +82208,7 @@
    "set_id": "d885d8ef-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/dd816df5-9f9d-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-15T11:59:25+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -82306,7 +82306,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/e9eabf4a-a69e-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-18T11:00:20+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -82364,7 +82364,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/fbe1f64c-a69e-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-18T11:04:09+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -82422,7 +82422,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/6b5e78cc-b17e-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-19T17:37:36+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -82456,7 +82456,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/0553ec43-a69f-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-20T09:04:18+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -82541,7 +82541,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/2f5eb04a-a69f-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-20T09:14:41+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -82779,7 +82779,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/6913295b-ab47-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-24T16:56:07+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -82877,7 +82877,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/90685d46-ab47-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-25T09:07:46+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -82911,7 +82911,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/89b55400-b17e-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-27T08:49:31+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -83003,7 +83003,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/a02e5e11-ab47-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-27T09:06:09+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -83049,7 +83049,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/b340c939-b17e-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-01T09:19:21+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -83141,7 +83141,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/084f4803-b58b-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-01T09:36:12+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -83227,7 +83227,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/1794b12b-b17f-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-01T10:06:49+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -83313,7 +83313,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/4b47ba05-b17f-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-04T11:16:39+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -83411,7 +83411,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/58d9ba0a-b58b-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-07T13:53:14+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -83463,7 +83463,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/b2ac2770-c603-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-09T09:09:37+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -83698,7 +83698,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/ac1c79cc-b58b-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-11T10:02:35+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -83784,7 +83784,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/cd6f6566-b59a-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-14T11:19:33+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -83842,7 +83842,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/3da1dc7f-b59b-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-14T11:28:36+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -83882,7 +83882,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/5d7523b7-b59b-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-14T11:35:38+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -84035,7 +84035,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/18d8b346-c604-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-21T14:36:18+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -84194,7 +84194,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/ec4c4df9-bbbf-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-21T15:21:15+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -84252,7 +84252,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/fb39cd60-bbbf-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-21T15:24:59+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -84310,7 +84310,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/772f2601-c604-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T12:55:33+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -84426,7 +84426,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/b3737710-c604-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T13:17:58+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -84466,7 +84466,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/c181d04e-c604-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T13:21:23+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -84530,7 +84530,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/e0eef7b0-c604-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-28T11:24:14+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -84600,7 +84600,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/f0812972-c604-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-28T11:29:50+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -84783,7 +84783,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/29012592-c605-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-29T12:03:16+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -84853,7 +84853,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/3758c486-c605-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-29T12:14:47+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -84923,7 +84923,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/466ff549-c605-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-01T09:15:04+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -85061,7 +85061,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/1c51a0b3-dc03-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-06T15:26:01+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -85273,7 +85273,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/7d9bd34c-cb88-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-12T09:45:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -85307,7 +85307,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/42ec8d69-d119-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-14T11:27:10+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -85341,7 +85341,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/32b4061d-dc03-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-14T11:36:33+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -85408,7 +85408,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/607de4bf-e186-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-15T15:11:47+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -85442,7 +85442,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/5b01072c-d119-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-15T15:30:37+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -85530,7 +85530,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/8140fdeb-dc03-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-19T14:17:48+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -85564,7 +85564,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/92069951-dc03-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-19T14:28:08+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -85598,7 +85598,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/a995f0e1-dc03-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-19T14:33:38+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -85638,7 +85638,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/be97f73f-dc03-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-26T15:11:28+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -85678,7 +85678,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/cee0e850-dc03-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-26T15:21:21+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -85736,7 +85736,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/d97c97f2-dc03-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-26T15:30:20+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -85834,7 +85834,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/71384c0f-e186-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-26T15:56:13+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -85914,7 +85914,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/085b46a6-dc04-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-28T10:07:47+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -85966,7 +85966,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/87a3cd3a-e186-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-31T09:29:46+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -86000,7 +86000,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/9cdde9f3-e186-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-31T10:01:06+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -86046,7 +86046,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/bbf186df-e186-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-31T10:53:04+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -86098,7 +86098,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/df1c8897-e186-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-31T11:03:42+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -86230,7 +86230,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/381b40b4-e187-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-11-03T10:53:37+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -86264,7 +86264,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/4780e7c2-e187-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-11-03T11:06:29+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -86584,7 +86584,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/bab39f31-0c1e-11ee-80f5-2cf05dad924e.jpg",
    "image_updated_at": "2023-06-02T08:36:27+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -86645,7 +86645,7 @@
    "set_id": "1a1433b4-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/c4362cd6-e26e-11ed-80f5-2cf05dad924e.jpg",
    "image_updated_at": "2023-02-08T09:21:19+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -86742,7 +86742,7 @@
    "set_id": "2af27615-bff4-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/0a6c6f63-142a-11ee-80f5-2cf05dad924e.jpg",
    "image_updated_at": "2023-06-02T08:55:34+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -86857,7 +86857,7 @@
    "set_id": "6a412e81-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/52975cbb-8cde-11ee-ab35-000c299c890a.jpg",
    "image_updated_at": "2023-11-10T09:39:23+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -87174,7 +87174,7 @@
    "set_id": "1a1433d6-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/7586dc6b-14be-11ee-80f5-2cf05dad924e.jpg",
    "image_updated_at": "2023-06-02T08:00:38+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -87238,7 +87238,7 @@
    "set_id": "200bb6c5-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/d545ce3e-34e1-11ee-80f8-2cf05dad924e.jpg",
    "image_updated_at": "2023-07-10T09:21:57+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -87290,7 +87290,7 @@
    "set_id": "1a1433e4-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/22506c23-1bc9-11ee-80f7-2cf05dad924e.jpg",
    "image_updated_at": "2023-06-16T14:38:50+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -87324,7 +87324,7 @@
    "set_id": "1a1433e6-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/309bf48e-1bcb-11ee-80f7-2cf05dad924e.jpg",
    "image_updated_at": "2023-07-06T12:24:20+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -88191,7 +88191,7 @@
    "set_id": "2af275fb-bff4-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/c4362cc7-e26e-11ed-80f5-2cf05dad924e.jpg",
    "image_updated_at": "2023-08-18T08:16:22+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -90154,7 +90154,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/ae4e1443-b494-11f0-ab69-000c299c890a.jpg",
    "image_updated_at": "2025-10-02T16:08:14+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -91280,7 +91280,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/059cf4ad-bbc0-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-21T15:29:36+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -91344,7 +91344,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/11f967d4-bbc0-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-21T15:33:32+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -91402,7 +91402,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/643b1b40-c605-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-01T09:32:08+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -91976,7 +91976,7 @@
    "set_id": "6a412e8d-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/8f32b774-d6e7-11ef-ab50-000c299c890a.jpg",
    "image_updated_at": "2024-12-10T10:01:26+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -94568,7 +94568,7 @@
    "set_id": "08201b6d-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/35229d15-0982-11ed-80e7-2cf05dad924e.jpg",
    "image_updated_at": "2026-09-24T01:25:32+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -94757,7 +94757,7 @@
    "set_id": "ea37afe5-bff4-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/cbd075e5-19f4-11ec-80c3-18c04d5da436.jpg",
    "image_updated_at": "2026-09-24T01:25:34+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -95135,7 +95135,7 @@
    "set_id": "08201ba4-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/80e3d2e6-2e83-11ed-80ea-2cf05dad924e.jpg",
    "image_updated_at": "2026-09-24T01:25:38+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -95540,7 +95540,7 @@
    "set_id": "e431867f-bff4-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/83b35a40-c5c6-11eb-80c3-18c04d5bc6c2.jpg",
    "image_updated_at": "2021-09-16T10:27:46+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -96053,7 +96053,7 @@
    "set_id": "ea37b010-bff4-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/7f8f4470-c743-11eb-80c4-18c04d5bc6c2.jpg",
    "image_updated_at": "2021-09-23T17:54:52+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -96080,7 +96080,7 @@
    "set_id": "ea37b016-bff4-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/5f871041-c749-11eb-80c4-18c04d5bc6c2.jpg",
    "image_updated_at": "2021-09-23T18:00:15+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -96269,7 +96269,7 @@
    "set_id": "f034508f-bff4-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/a7544619-c77a-11eb-80c4-18c04d5bc6c2.jpg",
    "image_updated_at": "2021-09-23T20:12:57+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -96431,7 +96431,7 @@
    "set_id": "0e170220-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/23bcac08-6d4a-11ed-80eb-2cf05dad924e.jpg",
    "image_updated_at": "2022-10-19T09:03:22+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -96620,7 +96620,7 @@
    "set_id": "200bb6dc-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/45abfbe7-61b1-11ee-ab35-000c299c890a.jpg",
    "image_updated_at": "2023-09-08T12:13:02+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -96647,7 +96647,7 @@
    "set_id": "200bb6e4-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/d8c04956-7c6c-11ee-ab35-000c299c890a.jpg",
    "image_updated_at": "2023-09-19T09:33:59+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -98294,7 +98294,7 @@
    "set_id": "fc290228-bff4-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/f34ebf48-deeb-11eb-80d0-18c04d5bc6c2.jpg",
    "image_updated_at": "2021-09-15T19:17:11+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -98564,7 +98564,7 @@
    "set_id": "fc290281-bff4-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/f054e506-f438-11eb-80ec-18c04d5bc6c2.jpg",
    "image_updated_at": "2021-09-24T20:00:07+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -98834,7 +98834,7 @@
    "set_id": "08201b52-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/1155dd27-0400-11ed-80e7-2cf05dad924e.jpg",
    "image_updated_at": "2022-05-14T16:31:47+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -99023,7 +99023,7 @@
    "set_id": "fc29024c-bff4-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/94cb22f1-bbca-11ec-80e1-2cf05dad924e.jpg",
    "image_updated_at": "2022-05-08T14:46:06+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -99050,7 +99050,7 @@
    "set_id": "0222cd83-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/a4556b34-d05d-11ec-80e1-2cf05dad924e.jpg",
    "image_updated_at": "2022-05-10T08:44:12+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -99185,7 +99185,7 @@
    "set_id": "fc290293-bff4-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/e7efe304-caad-11ec-80e1-2cf05dad924e.jpg",
    "image_updated_at": "2022-03-13T13:28:47+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -99239,7 +99239,7 @@
    "set_id": "08201b40-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/c122c2ab-0341-11ed-80e7-2cf05dad924e.jpg",
    "image_updated_at": "2022-03-13T14:13:35+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -99509,7 +99509,7 @@
    "set_id": "f62e4b5a-bff4-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/f3161473-abfe-11ec-80dc-2cf05dad924e.jpg",
    "image_updated_at": "2022-03-13T11:12:57+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -99725,7 +99725,7 @@
    "set_id": "0e170253-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/64334b48-0358-11ed-80e7-2cf05dad924e.jpg",
    "image_updated_at": "2022-06-23T17:20:18+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -99968,7 +99968,7 @@
    "set_id": "e431866c-bff4-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/596f23a3-16e5-11ec-80c1-18c04d5da436.jpg",
    "image_updated_at": "2022-08-18T12:46:11+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -100157,7 +100157,7 @@
    "set_id": "0e170206-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/83e100ac-58ef-11ed-80ea-2cf05dad924e.jpg",
    "image_updated_at": "2022-06-27T13:26:28+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -100346,7 +100346,7 @@
    "set_id": "200bb6de-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/61fd0828-7c67-11ee-ab35-000c299c890a.jpg",
    "image_updated_at": "2023-09-19T08:51:09+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -100427,7 +100427,7 @@
    "set_id": "ea37afe7-bff4-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/2d1a9e9b-1a09-11ec-80c3-18c04d5da436.jpg",
    "image_updated_at": "2022-07-14T13:42:24+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -100886,7 +100886,7 @@
    "set_id": "0222cdf3-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/27ab7337-dd80-11ec-80e3-2cf05dad924e.jpg",
    "image_updated_at": "2022-04-14T15:48:08+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -101318,7 +101318,7 @@
    "set_id": "08201b9c-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/7079a9f2-2e7e-11ed-80ea-2cf05dad924e.jpg",
    "image_updated_at": "2022-08-10T13:00:16+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -101804,7 +101804,7 @@
    "set_id": "200bb6d5-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/0c229418-583d-11ee-80f9-2cf05dad924e.jpg",
    "image_updated_at": "2023-08-11T10:58:33+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -102155,7 +102155,7 @@
    "set_id": "82407278-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/7a987ee5-aff2-11f0-ab69-000c299c890a.jpg",
    "image_updated_at": "2024-05-14T11:05:36+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -103046,7 +103046,7 @@
    "set_id": "76410a34-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/6900c374-420e-11f0-ab59-000c299c890a.jpg",
    "image_updated_at": "2025-05-10T09:15:37+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -103667,7 +103667,7 @@
    "set_id": "14136759-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/d1448a8e-9c65-11ed-80f3-2cf05dad924e.jpg",
    "image_updated_at": "2022-04-03T16:00:41+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -104207,7 +104207,7 @@
    "set_id": "7c3c796d-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/1039f58b-9d03-11f0-ab67-000c299c890a.jpg",
    "image_updated_at": "2022-06-28T12:01:57+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -104504,7 +104504,7 @@
    "set_id": "1413679a-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/86629630-a074-11ed-80f4-2cf05dad924e.jpg",
    "image_updated_at": "2022-07-11T12:44:08+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -106637,7 +106637,7 @@
    "set_id": "1b58ebb2-d3fc-11ef-ab95-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/31f37021-428f-11ef-ab41-000c299c890a.jpg",
    "image_updated_at": "2024-06-14T10:04:59+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -107852,7 +107852,7 @@
    "set_id": "f03450f8-bff4-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/6f2070f5-df02-11eb-80d0-18c04d5bc6c2.jpg",
    "image_updated_at": "2021-09-24T18:52:47+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -108284,7 +108284,7 @@
    "set_id": "e4318654-bff4-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/41ffd6f6-4098-11ec-80b5-18c04d5da436.jpg",
    "image_updated_at": "2021-11-08T18:32:07+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -108473,7 +108473,7 @@
    "set_id": "0222cd84-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/b654270c-d05d-11ec-80e1-2cf05dad924e.jpg",
    "image_updated_at": "2022-05-10T08:44:32+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -108527,7 +108527,7 @@
    "set_id": "0222cd8e-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/ad0f8294-d0f6-11ec-80e1-2cf05dad924e.jpg",
    "image_updated_at": "2022-05-18T16:36:14+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -109175,7 +109175,7 @@
    "set_id": "141367c9-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/ec95bc87-c17d-11ed-80f5-2cf05dad924e.jpg",
    "image_updated_at": "2023-02-14T10:37:27+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -109661,7 +109661,7 @@
    "set_id": "1a143368-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/6fa5ce52-184b-11ec-80c2-18c04d5da436.jpg",
    "image_updated_at": "2023-03-02T13:11:58+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -111767,7 +111767,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/9503e7ab-649d-11ed-80ea-2cf05dad924e.jpg",
    "image_updated_at": "2022-09-28T11:48:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -112145,7 +112145,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/b10f2990-f645-11ee-ab39-000c299c890a.jpg",
    "image_updated_at": "2024-01-23T08:28:18+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -112631,7 +112631,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/d2b0abb9-64ac-11ed-80ea-2cf05dad924e.jpg",
    "image_updated_at": "2022-10-16T13:26:39+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -112901,7 +112901,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/7de60af3-f67f-11eb-80ec-18c04d5bc6c2.jpg",
    "image_updated_at": "2022-03-26T10:24:03+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -112982,7 +112982,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/3bc84fb1-1c5c-11ed-80ea-2cf05dad924e.jpg",
    "image_updated_at": "2022-07-28T13:26:20+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -113819,7 +113819,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/75d9c85e-df62-11ee-ab35-000c299c890a.jpg",
    "image_updated_at": "2023-03-10T15:42:28+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -114062,7 +114062,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/ef7f0ad2-2a80-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2024-11-26T11:05:35+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -114224,7 +114224,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/3e25c1de-2a82-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2025-01-07T10:05:39+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -114548,7 +114548,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/54c412ba-2f0c-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2024-03-04T11:21:26+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -114791,7 +114791,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/917650b1-2f0d-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2024-10-10T11:48:16+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -114899,7 +114899,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/ec49c014-3179-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2025-02-18T10:37:46+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -118328,7 +118328,7 @@
    "set_id": "76410a51-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/e1383e2f-66d5-11f0-ab63-000c299c890a.jpg",
    "image_updated_at": "2025-06-19T09:41:46+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -119705,7 +119705,7 @@
    "set_id": "c67e25a7-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/64569bcd-c914-11f0-ab6b-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:44+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -120353,7 +120353,7 @@
    "set_id": "c67e25e1-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/396ddae9-f03a-11f0-ab6d-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:44+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -120434,7 +120434,7 @@
    "set_id": "c67e25e7-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/dd8017de-f03a-11f0-ab6d-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:44+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -120461,7 +120461,7 @@
    "set_id": "c67e25e9-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/0e038a7d-f03b-11f0-ab6d-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:44+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -120488,7 +120488,7 @@
    "set_id": "c67e25eb-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/3a3ce181-f03b-11f0-ab6d-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:44+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -120596,7 +120596,7 @@
    "set_id": "c67e25f3-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/f9034931-fa98-11f0-ab6f-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:44+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -120839,7 +120839,7 @@
    "set_id": "cc828b33-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/22f9b003-1945-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:44+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -121487,7 +121487,7 @@
    "set_id": "cc828b56-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/a39cdeb1-25a6-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:45+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -121919,7 +121919,7 @@
    "set_id": "cc828b8c-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/66c06ae3-37bb-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:45+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -122243,7 +122243,7 @@
    "set_id": "d2843761-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/7dd7ffcc-4ab6-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:46+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -122351,7 +122351,7 @@
    "set_id": "d284376d-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/afdbcce4-4ab7-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:46+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -122378,7 +122378,7 @@
    "set_id": "d2843773-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/028fe944-533b-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:46+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -122540,7 +122540,7 @@
    "set_id": "d2843781-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/a3c3f010-5801-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:46+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -122621,7 +122621,7 @@
    "set_id": "d2843787-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/5e289cf3-5802-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:46+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -122729,7 +122729,7 @@
    "set_id": "d284379a-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/2823d56c-6f8a-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-06-08T10:57:50+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -122891,7 +122891,7 @@
    "set_id": "d885d88f-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/79de4a76-8a67-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-06-16T14:04:34+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -122918,7 +122918,7 @@
    "set_id": "d284379c-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/94fcf849-75d7-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:47+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -122945,7 +122945,7 @@
    "set_id": "d284379e-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/ad9e7108-75d7-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:47+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -123026,7 +123026,7 @@
    "set_id": "d28437a4-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/0ad73a6c-75d8-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:47+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -123134,7 +123134,7 @@
    "set_id": "d28437ae-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/e2b97853-75d8-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-06-19T17:44:18+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -123161,7 +123161,7 @@
    "set_id": "d885d887-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/15f1ba50-75d9-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T01:25:48+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -123242,7 +123242,7 @@
    "set_id": "d885d88d-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/6d50e596-75d9-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-09-17T09:01:58+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -123350,7 +123350,7 @@
    "set_id": "d885d8a6-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/273c311e-8f08-11f1-ab73-000c299c890a.jpg",
    "image_updated_at": "2026-07-21T04:16:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -123458,7 +123458,7 @@
    "set_id": "d885d89a-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/58ff3e86-8a6e-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-07-13T05:13:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -123485,7 +123485,7 @@
    "set_id": "d885d89c-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/66e09950-8a6e-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-07-13T05:23:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -123539,7 +123539,7 @@
    "set_id": "d885d8aa-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/99039cea-8f08-11f1-ab73-000c299c890a.jpg",
    "image_updated_at": "2026-07-13T05:41:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -123863,7 +123863,7 @@
    "set_id": "d885d8bc-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/39dcfd38-8f09-11f1-ab73-000c299c890a.jpg",
    "image_updated_at": "2026-07-24T07:00:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -123944,7 +123944,7 @@
    "set_id": "d885d8c6-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/1fddc092-9a04-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-07-25T04:19:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -124106,7 +124106,7 @@
    "set_id": "d885d8d4-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/dc98beaa-9a04-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-07-30T11:07:33+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -124187,7 +124187,7 @@
    "set_id": "d885d8dc-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/2d9826a4-9a05-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-05T09:43:02+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -124241,7 +124241,7 @@
    "set_id": "d885d8e0-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/4817e6f2-9a05-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-05T10:16:08+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -124268,7 +124268,7 @@
    "set_id": "d885d8e2-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/563fac4f-9a05-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-05T10:26:34+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -124619,7 +124619,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/e274360c-ab47-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-27T09:10:26+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -124646,7 +124646,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/48454bab-b180-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-01T09:27:56+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -124727,7 +124727,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/67e7e963-b180-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-01T10:13:38+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -124781,7 +124781,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/fe985e10-b59b-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-07T13:46:36+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -124835,7 +124835,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/b7db40c4-c605-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-09T09:18:09+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -124943,7 +124943,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/c8aab7bc-c605-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-10T14:56:59+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -125024,7 +125024,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/b7472237-b59c-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-14T11:22:31+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -125051,7 +125051,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/c4d49bec-b59c-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-14T11:40:14+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -125105,7 +125105,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/da9d4ea8-c605-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-28T11:14:54+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -125132,7 +125132,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/f41d4dc4-c605-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-01T09:07:10+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -125159,7 +125159,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/13d0fc22-c606-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-21T14:47:31+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -125186,7 +125186,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/2b28891a-c606-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-21T15:14:08+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -125348,7 +125348,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/b150066d-cb88-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-08T15:48:35+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -125564,7 +125564,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/516195b8-dc04-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-26T15:34:07+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -126158,7 +126158,7 @@
    "set_id": "1a1433a0-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/3271030e-e26f-11ed-80f5-2cf05dad924e.jpg",
    "image_updated_at": "2026-09-24T01:25:48+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -126617,7 +126617,7 @@
    "set_id": "1a1433a4-bff5-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/32710318-e26f-11ed-80f5-2cf05dad924e.jpg",
    "image_updated_at": "2026-09-24T01:25:49+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -127913,7 +127913,7 @@
    "set_id": "7c3c798c-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/3c5b0df0-a298-11f0-ab68-000c299c890a.jpg",
    "image_updated_at": "2025-09-17T09:52:39+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -130100,7 +130100,7 @@
    "set_id": "156017ed-d3fc-11ef-ab95-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/cd6d0793-f640-11ee-ab39-000c299c890a.jpg",
    "image_updated_at": "2024-02-15T11:20:34+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -130451,7 +130451,7 @@
    "set_id": "1b58eba8-d3fc-11ef-ab95-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/d52cba60-3779-11ef-ab41-000c299c890a.jpg",
    "image_updated_at": "2024-06-17T11:30:48+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -130532,7 +130532,7 @@
    "set_id": "1b58ebb8-d3fc-11ef-ab95-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/e31cc43c-48c6-11ef-ab41-000c299c890a.jpg",
    "image_updated_at": "2024-07-03T09:29:07+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -130613,7 +130613,7 @@
    "set_id": "1b58ebd6-d3fc-11ef-ab95-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/960d313a-7ee9-11ef-ab4a-000c299c890a.jpg",
    "image_updated_at": "2024-09-11T11:39:30+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -130856,7 +130856,7 @@
    "set_id": "21acb2cf-d3fc-11ef-ab95-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/57b4b341-a575-11ef-ab4c-000c299c890a.jpg",
    "image_updated_at": "2024-11-02T11:23:37+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -130910,7 +130910,7 @@
    "set_id": "21acb2df-d3fc-11ef-ab95-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/e8b80477-c0ff-11ef-ab50-000c299c890a.jpg",
    "image_updated_at": "2024-12-05T09:42:19+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -130991,7 +130991,7 @@
    "set_id": "6a412e8f-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/b452773e-d6e8-11ef-ab50-000c299c890a.jpg",
    "image_updated_at": "2024-12-18T10:04:04+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -131072,7 +131072,7 @@
    "set_id": "cc828b65-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/69720ed7-29da-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2025-01-31T11:36:25+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -131315,7 +131315,7 @@
    "set_id": "703c3845-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/cc4f472b-104a-11f0-ab55-000c299c890a.jpg",
    "image_updated_at": "2025-02-21T12:31:57+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -131369,7 +131369,7 @@
    "set_id": "76410a0a-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/7721a964-3ac0-11f0-ab58-000c299c890a.jpg",
    "image_updated_at": "2026-02-17T17:10:43+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -131828,7 +131828,7 @@
    "set_id": "703c3869-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/d04ce017-2f17-11f0-ab57-000c299c890a.jpg",
    "image_updated_at": "2025-04-01T09:50:17+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -133124,7 +133124,7 @@
    "set_id": "7c3c795d-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/4f886de6-9777-11f0-ab64-000c299c890a.jpg",
    "image_updated_at": "2025-08-26T13:29:11+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -133259,7 +133259,7 @@
    "set_id": "82407270-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/1bb81121-afd6-11f0-ab69-000c299c890a.jpg",
    "image_updated_at": "2025-08-26T14:12:03+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -133394,7 +133394,7 @@
    "set_id": "7c3c7965-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/f67a665e-9777-11f0-ab64-000c299c890a.jpg",
    "image_updated_at": "2025-09-01T10:23:49+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -133502,7 +133502,7 @@
    "set_id": "7c3c7987-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/d3688931-a297-11f0-ab68-000c299c890a.jpg",
    "image_updated_at": "2025-09-11T17:16:24+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -133637,7 +133637,7 @@
    "set_id": "82407262-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/a12e4b67-a827-11f0-ab69-000c299c890a.jpg",
    "image_updated_at": "2025-09-22T14:39:23+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -133718,7 +133718,7 @@
    "set_id": "82407296-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/8d2cf7e1-c911-11f0-ab6b-000c299c890a.jpg",
    "image_updated_at": "2025-09-25T11:26:32+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -133799,7 +133799,7 @@
    "set_id": "82407276-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/a91de94f-afd6-11f0-ab69-000c299c890a.jpg",
    "image_updated_at": "2025-10-02T16:36:06+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -133907,7 +133907,7 @@
    "set_id": "cc828b69-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/d550b7e5-29da-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2025-10-06T16:07:48+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -133961,7 +133961,7 @@
    "set_id": "8240728c-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/de63620f-b498-11f0-ab69-000c299c890a.jpg",
    "image_updated_at": "2025-10-09T10:27:40+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -134339,7 +134339,7 @@
    "set_id": "c67e25c4-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/088f7891-d667-11f0-ab6b-000c299c890a.jpg",
    "image_updated_at": "2025-11-17T14:10:56+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -134474,7 +134474,7 @@
    "set_id": "c67e25b6-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/1229de00-cf55-11f0-ab6b-000c299c890a.jpg",
    "image_updated_at": "2025-11-17T15:22:31+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -134771,7 +134771,7 @@
    "set_id": "c67e25da-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/ae5e79f1-f039-11f0-ab6d-000c299c890a.jpg",
    "image_updated_at": "2026-03-16T13:08:02+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -134798,7 +134798,7 @@
    "set_id": "c67e25dc-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/e2666a3e-f039-11f0-ab6d-000c299c890a.jpg",
    "image_updated_at": "2025-12-16T11:07:20+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -134825,7 +134825,7 @@
    "set_id": "c67e25de-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/fefa96a8-f039-11f0-ab6d-000c299c890a.jpg",
    "image_updated_at": "2025-12-18T12:24:23+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -134879,7 +134879,7 @@
    "set_id": "c67e25e2-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/4114ca7c-f03a-11f0-ab6d-000c299c890a.jpg",
    "image_updated_at": "2025-12-18T12:42:33+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -134933,7 +134933,7 @@
    "set_id": "c67e25e6-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/affb4212-f03a-11f0-ab6d-000c299c890a.jpg",
    "image_updated_at": "2025-12-20T11:31:09+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -134960,7 +134960,7 @@
    "set_id": "c67e25e8-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/eb19d419-f03a-11f0-ab6d-000c299c890a.jpg",
    "image_updated_at": "2025-12-20T11:57:46+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -134987,7 +134987,7 @@
    "set_id": "c67e25ea-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/1ba404b3-f03b-11f0-ab6d-000c299c890a.jpg",
    "image_updated_at": "2025-12-20T13:04:10+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -135014,7 +135014,7 @@
    "set_id": "c67e25ec-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/4ad86103-f03b-11f0-ab6d-000c299c890a.jpg",
    "image_updated_at": "2025-12-20T13:10:40+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -135041,7 +135041,7 @@
    "set_id": "c67e25ee-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/78ace64f-f03b-11f0-ab6d-000c299c890a.jpg",
    "image_updated_at": "2026-03-02T09:44:44+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -135068,7 +135068,7 @@
    "set_id": "c67e25f0-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/ba3ed467-f03b-11f0-ab6d-000c299c890a.jpg",
    "image_updated_at": "2025-12-20T16:30:32+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -135122,7 +135122,7 @@
    "set_id": "c67e25f4-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/05d4c9b1-fa99-11f0-ab6f-000c299c890a.jpg",
    "image_updated_at": "2025-12-24T10:58:06+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -135338,7 +135338,7 @@
    "set_id": "cc828b32-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/f709c45f-1944-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2026-02-13T12:32:27+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -135365,7 +135365,7 @@
    "set_id": "cc828b34-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/349988b3-1945-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2026-01-05T13:15:21+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -135392,7 +135392,7 @@
    "set_id": "c67e25fe-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/421a8b5b-fa9a-11f0-ab6f-000c299c890a.jpg",
    "image_updated_at": "2026-03-05T08:35:48+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -135500,7 +135500,7 @@
    "set_id": "cc828b6c-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/2c51aa5c-29db-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2026-01-14T11:29:53+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -135689,7 +135689,7 @@
    "set_id": "cc828b36-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/7cec16d0-1945-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2026-01-30T12:00:32+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -135959,7 +135959,7 @@
    "set_id": "cc828b4d-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/139f4fa3-202e-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2026-03-02T14:48:18+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -136013,7 +136013,7 @@
    "set_id": "b71ccf68-25f8-11f1-abc2-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/41074b8d-25a6-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2026-03-05T10:00:03+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -136256,7 +136256,7 @@
    "set_id": "cc828b71-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/3900554b-2cc2-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2026-03-21T17:24:11+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -136283,7 +136283,7 @@
    "set_id": "cc828b75-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/8e2e6871-2cc2-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2026-03-24T16:12:12+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -136337,7 +136337,7 @@
    "set_id": "cc828b77-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/af235949-2cc2-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2026-03-24T16:39:54+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -136445,7 +136445,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/e9fb9a33-2cc3-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2026-03-26T15:35:21+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -136499,7 +136499,7 @@
    "set_id": "cc828b87-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/c892b882-37ba-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-03-28T09:16:45+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -136526,7 +136526,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/f7dd6ec0-37ba-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-03-28T09:22:18+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -136607,7 +136607,7 @@
    "set_id": "cc828b8d-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/721e50bd-37bb-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-04-01T16:57:41+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -136688,7 +136688,7 @@
    "set_id": "d2843746-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/d38af081-37bb-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-04-03T16:40:45+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -136715,7 +136715,7 @@
    "set_id": "d2843748-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/178a5a17-3c78-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-04-06T09:03:23+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -136823,7 +136823,7 @@
    "set_id": "d2843750-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/07bd4d3c-3c79-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-04-10T15:23:23+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -136904,7 +136904,7 @@
    "set_id": "d2843770-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/8dda689e-533a-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-04-13T11:29:37+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -137012,7 +137012,7 @@
    "set_id": "d284375f-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/49466ee2-4ab6-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-04-21T09:22:18+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -137093,7 +137093,7 @@
    "set_id": "d2843762-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/87c0f0b9-4ab6-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-04-22T12:01:55+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -137120,7 +137120,7 @@
    "set_id": "d2843764-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/dedfc0b0-4ab6-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-04-22T12:38:19+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -137174,7 +137174,7 @@
    "set_id": "d284376c-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/91405d32-4ab7-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-04-27T09:09:14+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -137201,7 +137201,7 @@
    "set_id": "d284376e-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/be465b6c-4ab7-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-04-27T09:20:31+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -137228,7 +137228,7 @@
    "set_id": "d2843774-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/0e45cdb8-533b-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-05-01T09:05:54+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -137282,7 +137282,7 @@
    "set_id": "d284377e-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/11a2f455-5801-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-05-16T09:40:29+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -137309,7 +137309,7 @@
    "set_id": "d284377a-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/bb8c492b-533b-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-05-07T10:31:24+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -137363,7 +137363,7 @@
    "set_id": "d2843780-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/7fa54e33-5801-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-05-08T11:20:52+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -137417,7 +137417,7 @@
    "set_id": "d2843784-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/07f9ccfd-5802-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-05-12T10:59:21+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -137471,7 +137471,7 @@
    "set_id": "d2843788-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/68b2bc5d-5802-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-05-12T11:13:11+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -137525,7 +137525,7 @@
    "set_id": "d284378c-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/d324a438-5802-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-05-12T11:31:43+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -137606,7 +137606,7 @@
    "set_id": "d2843799-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/bbc977f5-688a-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-05-14T09:01:16+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -137687,7 +137687,7 @@
    "set_id": "d2843794-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/ebc3ea84-5d9d-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-05-20T08:43:26+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -137714,7 +137714,7 @@
    "set_id": "d2843796-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/4546384a-5d9e-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-05-20T08:55:32+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -137741,7 +137741,7 @@
    "set_id": "d2843797-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/704c8ccf-5d9e-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-05-20T09:05:22+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -137768,7 +137768,7 @@
    "set_id": "d885d890-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/79de4a77-8a67-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-06-16T14:05:16+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -137795,7 +137795,7 @@
    "set_id": "d284379d-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/9cdafc69-75d7-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-06-16T14:56:05+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -137822,7 +137822,7 @@
    "set_id": "d284379f-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/b7dd371d-75d7-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-06-16T14:39:55+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -137984,7 +137984,7 @@
    "set_id": "d28437ab-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/a4c8ccb2-75d8-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-06-18T09:37:18+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -138200,7 +138200,7 @@
    "set_id": "d885d88e-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/6d50e597-75d9-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-06-23T09:24:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -138335,7 +138335,7 @@
    "set_id": "d885d897-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/3b827ed0-8a6e-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-06-30T04:06:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -138389,7 +138389,7 @@
    "set_id": "d885d8a9-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/886cb173-8f08-11f1-ab73-000c299c890a.jpg",
    "image_updated_at": "2026-07-04T05:57:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -138416,7 +138416,7 @@
    "set_id": "d885d89b-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/58ff3e87-8a6e-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-07-13T05:13:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -138443,7 +138443,7 @@
    "set_id": "d885d89d-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/66e09951-8a6e-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-07-13T05:24:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -138470,7 +138470,7 @@
    "set_id": "d885d8c3-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/00f13dcd-9a04-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-07-13T05:33:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -138497,7 +138497,7 @@
    "set_id": "d885d8ab-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/9f580124-8f08-11f1-ab73-000c299c890a.jpg",
    "image_updated_at": "2026-07-13T05:41:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -138578,7 +138578,7 @@
    "set_id": "d885d8a1-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/8476da4d-8a6e-11f1-ab72-000c299c890a.jpg",
    "image_updated_at": "2026-07-13T06:53:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -138686,7 +138686,7 @@
    "set_id": "d885d8b3-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/f260cb48-8f08-11f1-ab73-000c299c890a.jpg",
    "image_updated_at": "2026-07-21T05:15:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -138713,7 +138713,7 @@
    "set_id": "d885d8b5-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/ffbda73b-8f08-11f1-ab73-000c299c890a.jpg",
    "image_updated_at": "2026-07-22T06:12:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -138740,7 +138740,7 @@
    "set_id": "d885d8b7-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/156669a5-8f09-11f1-ab73-000c299c890a.jpg",
    "image_updated_at": "2026-07-22T07:15:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -138767,7 +138767,7 @@
    "set_id": "d885d8b9-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/1ef8e42c-8f09-11f1-ab73-000c299c890a.jpg",
    "image_updated_at": "2026-07-22T07:27:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -138794,7 +138794,7 @@
    "set_id": "d885d8bb-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/313eb654-8f09-11f1-ab73-000c299c890a.jpg",
    "image_updated_at": "2026-07-22T07:38:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -138902,7 +138902,7 @@
    "set_id": "d885d8c7-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/265fccf3-9a04-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-07-25T04:20:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -139010,7 +139010,7 @@
    "set_id": "d885d8cd-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/59652919-9a04-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-07-28T17:13:01+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -139145,7 +139145,7 @@
    "set_id": "d885d8d9-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/00b09397-9a05-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-01T12:38:22+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -139172,7 +139172,7 @@
    "set_id": "d885d8db-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/a736981d-9de9-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-01T12:48:37+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -139199,7 +139199,7 @@
    "set_id": "d885d8dd-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/2d9826a5-9a05-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-05T09:43:59+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -139253,7 +139253,7 @@
    "set_id": "d885d8e1-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/4817e6f3-9a05-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-05T10:16:44+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -139280,7 +139280,7 @@
    "set_id": "d885d8e3-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/5c76a0f0-9a05-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-05T10:27:27+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -139307,7 +139307,7 @@
    "set_id": "d885d8e5-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/642ff7d5-9a05-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-05T10:47:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -139334,7 +139334,7 @@
    "set_id": "d885d8e6-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/718a06e7-9a05-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-07T09:55:52+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -139361,7 +139361,7 @@
    "set_id": "d885d8e8-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/84a62667-9a05-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-11T11:36:29+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -139388,7 +139388,7 @@
    "set_id": "d885d8e9-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/8cd8212c-9a05-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-11T11:48:23+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -139415,7 +139415,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/d2522aa8-a69f-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-12T10:29:40+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -139442,7 +139442,7 @@
    "set_id": "d885d8ee-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/20461db2-9f9e-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-13T16:49:10+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -139469,7 +139469,7 @@
    "set_id": "d885d8ef-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/2d5ce720-9f9e-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-15T12:04:57+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -139496,7 +139496,7 @@
    "set_id": "d885d8f3-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/545bec89-9f9e-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-17T11:01:13+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -139523,7 +139523,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/8a49f1ba-c605-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-09T17:26:22+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -139550,7 +139550,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/930d8d6d-c605-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-01T13:26:40+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -139631,7 +139631,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/332a024b-a6a0-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-20T09:07:06+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -139685,7 +139685,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/5b3c07ce-a6a0-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-21T09:54:26+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -139712,7 +139712,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/6d78209d-a6a0-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-21T10:27:27+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -139766,7 +139766,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/be2687b7-b59b-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-24T16:49:45+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -139793,7 +139793,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/c01fa2c0-ab47-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-24T17:01:01+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -139874,7 +139874,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/edae7311-ab47-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-27T09:11:01+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -139901,7 +139901,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/48454bac-b180-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-01T09:28:34+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -139982,7 +139982,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/7564eda3-b180-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-01T10:13:30+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -140036,7 +140036,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/0983e236-b59c-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-07T13:47:23+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -140063,7 +140063,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/501d7228-b59c-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-07T13:58:29+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -140090,7 +140090,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/be3d8920-c605-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-09T09:19:07+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -140171,7 +140171,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/3827f4bd-bbc0-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-17T17:55:24+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -140225,7 +140225,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/9851d3c8-b59c-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-11T10:08:38+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -140279,7 +140279,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/b7472238-b59c-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-14T11:23:08+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -140360,7 +140360,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/da9d4ea9-c605-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-28T11:15:00+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -140387,7 +140387,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/fa22c0ee-c605-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-01T09:09:02+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -140468,7 +140468,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/329f2a07-c606-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-21T15:14:56+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -140495,7 +140495,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/458aa232-c606-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-24T13:02:38+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -140522,7 +140522,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/5441f064-c606-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-28T11:39:24+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -140576,7 +140576,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/6f742eae-c606-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-09-29T12:07:44+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -140657,7 +140657,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/c79bb195-cb88-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-08T15:49:22+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -140738,7 +140738,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/e3eca7d5-d11d-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-14T11:30:46+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -140765,7 +140765,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/23eeda11-dc04-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-14T11:40:14+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -140846,7 +140846,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/34f03b88-dc04-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-26T15:16:18+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -140873,7 +140873,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/3e578cd1-dc04-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-26T15:25:11+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -140900,7 +140900,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/579a8cdc-dc04-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-26T15:34:59+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -140927,7 +140927,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/6a9c729b-dc04-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-26T15:47:43+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -140954,7 +140954,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/ab27d94e-e187-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-26T16:00:19+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -140981,7 +140981,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/7f6cdf88-dc04-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-28T10:14:54+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -141008,7 +141008,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/babfa9dd-e187-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-31T09:53:56+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -141035,7 +141035,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/d3afab96-e187-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-31T10:06:06+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -141089,7 +141089,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/ee49315a-e187-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-31T11:08:09+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -141143,7 +141143,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/0fb51009-e188-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-11-03T10:46:48+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -141170,7 +141170,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/1bb02c7e-e188-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-11-03T10:59:35+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -141494,7 +141494,7 @@
    "set_id": "2af27615-bff4-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/ca570dd1-1429-11ee-80f5-2cf05dad924e.jpg",
    "image_updated_at": "2023-06-02T08:47:58+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -141602,7 +141602,7 @@
    "set_id": "6a412e81-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/88aa65c7-228e-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2023-11-10T09:44:49+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -143195,7 +143195,7 @@
    "set_id": "76410a60-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/d65e1649-66d7-11f0-ab63-000c299c890a.jpg",
    "image_updated_at": "2025-07-04T11:37:06+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -143303,7 +143303,7 @@
    "set_id": "82407290-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/f9541f00-c910-11f0-ab6b-000c299c890a.jpg",
    "image_updated_at": "2026-05-18T08:55:53+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -143330,7 +143330,7 @@
    "set_id": "82407284-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/c1fdb7ca-b497-11f0-ab69-000c299c890a.jpg",
    "image_updated_at": "2025-08-26T12:41:01+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -143492,7 +143492,7 @@
    "set_id": "82407264-a063-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/dcdd7ed3-a827-11f0-ab69-000c299c890a.jpg",
    "image_updated_at": "2025-09-24T14:14:53+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -144248,7 +144248,7 @@
    "set_id": "d2843766-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/013cc294-4ab7-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-04-24T08:43:10+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -144275,7 +144275,7 @@
    "set_id": "d2843768-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/2a0053be-4ab7-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-04-23T17:13:03+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -144410,7 +144410,7 @@
    "set_id": "d885d8f1-a06f-11f1-abc7-000c299cda9f",
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/395947de-9f9e-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-08-15T12:25:49+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -144518,7 +144518,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/85be676a-c606-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-01T09:40:17+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -145220,7 +145220,7 @@
    "set_id": "d2843749-a06f-11f1-abc7-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/23b7ad5f-3c78-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-04-06T09:04:07+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -145301,7 +145301,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/42206ba7-c9d1-11eb-80c4-18c04d5bc6c2.jpg",
    "image_updated_at": "2026-09-24T01:25:51+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -145328,7 +145328,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/d8d0b3d7-c9d0-11eb-80c4-18c04d5bc6c2.jpg",
    "image_updated_at": "2026-09-24T01:25:52+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -145355,7 +145355,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/f8d96647-a9cc-11ec-80dc-2cf05dad924e.jpg",
    "image_updated_at": "2026-09-24T01:25:53+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -145382,7 +145382,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/6e22ec0c-9d17-11f0-ab67-000c299c890a.jpg",
    "image_updated_at": "2024-12-19T10:16:15+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -145409,7 +145409,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/8ac7d961-f5c2-11eb-80ec-18c04d5bc6c2.jpg",
    "image_updated_at": "2026-09-24T01:25:53+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -145463,7 +145463,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/837344d4-f5e4-11eb-80ec-18c04d5bc6c2.jpg",
    "image_updated_at": "2021-08-05T16:58:59+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -145679,7 +145679,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/d9279c53-e1a8-11ec-80e3-2cf05dad924e.jpg",
    "image_updated_at": "2026-09-24T01:25:55+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -147164,7 +147164,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/43512ffc-f5b4-11eb-80ec-18c04d5bc6c2.jpg",
    "image_updated_at": "2023-06-10T11:04:32+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -147353,7 +147353,7 @@
    "set_id": "2af27622-bff4-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/ae33486c-b69b-11ee-ab35-000c299c890a.jpg",
    "image_updated_at": "2023-12-26T08:37:08+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -147488,7 +147488,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/1a46a1fd-cace-11ec-80e1-2cf05dad924e.jpg",
    "image_updated_at": "2022-03-12T10:51:20+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -148298,7 +148298,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/40248598-e5b4-11ee-ab35-000c299c890a.jpg",
    "image_updated_at": "2024-02-28T10:06:17+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -148460,7 +148460,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/3fb2db81-2942-11ef-ab40-000c299c890a.jpg",
    "image_updated_at": "2024-03-28T12:54:41+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -148514,7 +148514,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/81703f8b-bb6d-11ef-ab50-000c299c890a.jpg",
    "image_updated_at": "2024-11-01T12:39:53+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -148973,7 +148973,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/e5ace2fe-c9d0-11eb-80c4-18c04d5bc6c2.jpg",
    "image_updated_at": "2023-03-24T08:18:14+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -150674,7 +150674,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/a53726cb-a9cc-11ec-80dc-2cf05dad924e.jpg",
    "image_updated_at": "2022-03-17T09:15:49+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -151970,7 +151970,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/481caf4f-e5b4-11ee-ab35-000c299c890a.jpg",
    "image_updated_at": "2024-02-28T10:06:34+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -154562,7 +154562,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/4d8dc37d-d11e-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-14T11:59:51+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -154670,7 +154670,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/9294209d-d11e-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-16T10:08:59+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -154913,7 +154913,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/0cd1dbf8-dc05-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-26T16:24:47+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -155183,7 +155183,7 @@
    "set_id": "2af27602-bff4-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/1df512f0-e26f-11ed-80f5-2cf05dad924e.jpg",
    "image_updated_at": "2023-02-07T09:39:48+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -157100,7 +157100,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/ece5e04c-533d-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-05-07T11:13:12+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -157343,7 +157343,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/e85af476-cb89-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-08T14:52:27+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -157397,7 +157397,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/048ff0dd-cb8a-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-08T15:06:49+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -157613,7 +157613,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/9ab2261a-cb8a-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-12T10:09:57+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -157748,7 +157748,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/e2f03aee-cb8a-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-12T10:37:44+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -157775,7 +157775,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/a0c63fa2-dc04-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-14T11:45:10+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -157802,7 +157802,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/27ff5ed4-d11e-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-14T11:49:55+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -157829,7 +157829,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/354c57c0-d11e-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-14T11:53:21+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -157937,7 +157937,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/67c84bba-d11e-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-14T12:06:28+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -157964,7 +157964,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/72574ba2-d11e-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-16T09:57:21+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -157991,7 +157991,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/8505c3e1-d11e-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-16T10:04:38+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -158045,7 +158045,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/b77c07a1-dc04-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-16T10:15:13+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -158072,7 +158072,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/a04b4ad0-d11e-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-16T10:19:46+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -158099,7 +158099,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/b426a70a-d11e-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-16T10:24:21+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -158153,7 +158153,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/ce58f5ba-dc04-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-20T09:34:13+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -158180,7 +158180,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/dbedeee9-dc04-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-20T09:47:01+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -158234,7 +158234,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/f6481f7e-dc04-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-26T16:14:11+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -158261,7 +158261,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/0180b5a5-dc05-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-26T16:17:33+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -158369,7 +158369,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/617467f3-e188-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-10-31T11:32:10+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -158450,7 +158450,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/6c00f028-e188-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-11-03T12:18:02+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -158477,7 +158477,7 @@
    "set_id": null,
    "isNew": true,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/739c8019-e188-11f1-ab74-000c299c890a.jpg",
    "image_updated_at": "2026-11-03T12:21:43+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -160516,7 +160516,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/8ad9cae2-b699-11ee-ab35-000c299c890a.jpg",
    "image_updated_at": "2023-12-20T11:00:42+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -166645,7 +166645,7 @@
    "set_id": "2af27615-bff4-11ee-ab47-000c299cda9f",
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/63a80180-1bd5-11ee-80f7-2cf05dad924e.jpg",
    "image_updated_at": "2023-06-16T13:42:36+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -169059,7 +169059,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/22395576-194a-11f1-ab70-000c299c890a.jpg",
    "image_updated_at": "2026-02-18T13:26:56+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -169396,7 +169396,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/2ae42bbe-4ab9-11f1-ab71-000c299c890a.jpg",
    "image_updated_at": "2026-04-23T17:29:05+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
@@ -170251,7 +170251,7 @@
    "set_id": null,
    "isNew": false,
    "isBestseller": false,
-   "image": null,
+   "image": "data/img/80a166d0-3ac1-11f0-ab58-000c299c890a.jpg",
    "image_updated_at": "2025-04-21T11:56:30+05:00",
    "updated_at": "2026-11-29T15:55:37+05:00"
   },
