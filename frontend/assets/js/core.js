@@ -266,10 +266,10 @@
   /* ---------- Товары (пример, позже — из 1С) ---------- */
   // model: p1 кольцо, p2 серьги, p3 цепь с подвеской, p4 браслет. Один дизайн в разных металлах — отдельные артикулы.
   const MODELS = {
-    p1: { cat: "rings", img: "gold-ring.webp", life: "category-rings.webp", sizes: [16, 16.5, 17, 17.5, 18, 18.5, 19] },
-    p2: { cat: "earrings", img: "gold-earrings.webp", life: "category-earrings.webp" },
-    p3: { cat: "chains", img: "gold-necklace.webp", life: "category-necklaces.webp", sizes: [40, 45, 50], unit: "cm" },
-    p4: { cat: "bracelets", img: "gold-bracelet.webp", life: "campaign-hands.webp", sizes: [16, 17, 18, 19], unit: "cm" },
+    p1: { cat: "rings", img: "gold-ring.webp", sizes: [16, 16.5, 17, 17.5, 18, 18.5, 19] },
+    p2: { cat: "earrings", img: "gold-earrings.webp" },
+    p3: { cat: "chains", img: "gold-necklace.webp", sizes: [40, 45, 50], unit: "cm" },
+    p4: { cat: "bracelets", img: "gold-bracelet.webp", sizes: [16, 17, 18, 19], unit: "cm" },
   };
   const P = (id, key, metal, w, price, extra = {}) => ({ id, key, metal, probe: metal === "silver" ? 925 : 585, w, price, tabs: [], ...MODELS[key], ...extra });
   const PRODUCTS = [
@@ -293,7 +293,6 @@
   const CATALOG = window.SZ_CATALOG && Array.isArray(window.SZ_CATALOG.products) ? window.SZ_CATALOG : null;
   if (CATALOG) {
     const PHOTO = { rings: "gold-ring.webp", earrings: "gold-earrings.webp", chains: "gold-necklace.webp", bracelets: "gold-bracelet.webp" };
-    const LIFE = { rings: "category-rings.webp", earrings: "category-earrings.webp", chains: "category-necklaces.webp", bracelets: "campaign-hands.webp" };
     const skipped = [];
     const real = CATALOG.products.filter((c) => (CATS.includes(c.cat) && METALS.includes(c.metal)) || (skipped.push(c), false)).map((c, i) => {
       const key = "x" + i;
@@ -309,7 +308,7 @@
         sizeStock: Object.fromEntries(all.map((s) => [s.v, s.stock])),
         stock: c.stock, inStock: c.inStock, sku: c.article, setId: c.set_id,
         // assets/img/ + ../../data/img/<id>.jpg → data/img/<id>.jpg; нет фото — нейтральный плейсхолдер категории
-        img: c.image ? "../../" + c.image : PHOTO[c.cat], life: LIFE[c.cat],
+        img: c.image ? "../../" + c.image : PHOTO[c.cat],
         tabs: [c.isNew && "new", c.isBestseller && "popular"].filter(Boolean),
         pop: (c.isBestseller ? 100 : 0) + (c.inStock ? 20 : 0) + (c.image ? 10 : 0),
       };
@@ -317,7 +316,8 @@
     PRODUCTS.splice(0, PRODUCTS.length, ...real);
     if (skipped.length) console.warn(`SOFIZAR: ${skipped.length} товаров из 1С не показаны — неизвестная категория или металл`, skipped.map((c) => `${c.article}: ${c.product_type} / ${c.color}`));
   }
-  const byId = (id) => PRODUCTS.find((p) => String(p.id) === String(id));
+  const productsById = new Map(PRODUCTS.map((product) => [String(product.id), product]));
+  const byId = (id) => productsById.get(String(id));
 
   /* ---------- Регионы Узбекистана (ISO 3166-2) ---------- */
   const REGIONS = {
@@ -358,7 +358,8 @@
 
   const t = (k, ...a) => { const v = T[state.lang][k]; return typeof v === "function" ? v(...a) : v; };
   const searchKey = (text) => text.toLowerCase().replace(/['‘’ʻʼ\u0060]/g, "'");
-  const money = (n) => Math.round(n).toLocaleString("ru-RU").replace(/\s/g, " ") + " " + t("sum");
+  const priceFormat = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });
+  const money = (n) => priceFormat.format(Math.round(n)).replace(/\s/g, " ") + " " + t("sum");
   const grams = (n) => n.toFixed(1).replace(".", state.lang === "en" ? "." : ",") + (state.lang === "ru" ? " г" : " g");
   const sizeLabel = (p, s) => (p.unit ? `${s} ${state.lang === "ru" ? "см" : "cm"}` : String(s).replace(".", state.lang === "en" ? "." : ","));
   const spec = (p) => `${t("m_" + p.metal)} ${p.probe}, ${grams(p.w)}`;
@@ -397,17 +398,24 @@
     return h || page;
   }
   const sectionFades = new WeakMap();
-  function fadeSection(element, duration = 420) {
-    if (!element?.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function fadeSection(element, duration = 420, blur = 0) {
+    if (!element?.animate) return;
     sectionFades.get(element)?.cancel();
+    if (duration <= 0 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const frames = [{ opacity: 0 }, { opacity: 1 }];
+    if (blur > 0) {
+      frames[0].filter = `blur(${blur}px)`;
+      frames[1].filter = "blur(0px)";
+    }
     sectionFades.set(element, element.animate(
-      [{ opacity: 0 }, { opacity: 1 }],
+      frames,
       { duration, easing: "ease-out" }
     ));
   }
 
   function mountPageArrival() {
-    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (document.documentElement.hasAttribute("data-page-repeat") ||
+        !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const blocks = [
       ".section-head > *", "#cats > .cat", ".products > .product", ".more-row",
@@ -493,9 +501,9 @@
           <input id="search" type="search" data-i18n-ph="searchPh" autocomplete="off"><span class="kbd">Ctrl K</span>
         </label>
         <nav class="actions">
-          <a class="action" data-nav="account" href="${href("account")}"><svg class="ico"><use href="#i-user"/></svg><span data-i18n="account"></span></a>
-          <a class="action" data-nav="favorites" href="${href("favorites")}"><svg class="ico"><use href="#i-heart"/></svg><span data-i18n="favs"></span><span class="count" data-badge="favs" hidden></span></a>
-          <a class="action" data-nav="cart" href="${href("cart")}"><svg class="ico"><use href="#i-bag"/></svg><span data-i18n="cart"></span><span class="count" data-badge="cart" hidden></span></a>
+          <a class="action" data-nav="account" href="${href("account")}"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span class="action-tooltip" data-i18n="account" aria-hidden="true"></span></a>
+          <a class="action" data-nav="favorites" href="${href("favorites")}"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span class="action-tooltip" data-i18n="favs" aria-hidden="true"></span><span class="count" data-badge="favs" hidden></span></a>
+          <a class="action" data-nav="cart" href="${href("cart")}"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg><span class="action-tooltip" data-i18n="cart" aria-hidden="true"></span><span class="count" data-badge="cart" hidden></span></a>
         </nav>
       </div>
       <nav class="catnav" aria-label="Catalog"><div class="wrap">
@@ -608,14 +616,14 @@
     const quantity = cartCount(p.id);
     const added = state.addedProducts.has(p.id);
     return `
-    <article class="product">
+    <article class="product" data-product-id="${esc(p.id)}">
       <div class="p-img">
-        <a class="p-link metal-${p.metal}" href="${href("product-" + p.id)}" tabindex="-1" aria-hidden="true"><span class="media-slot"><img src="assets/img/${p.img}" alt="" loading="lazy"></span></a>
+        <a class="p-link metal-${p.metal}" href="${href("product-" + p.id)}" tabindex="-1" aria-hidden="true"><span class="media-slot"><img src="assets/img/${p.img}" alt="" loading="lazy" decoding="async"></span></a>
         ${p.inStock === false ? `<span class="tag out">${t("outOfStock")}</span>` : p.old ? `<span class="tag sale">−${Math.round((1 - p.price / p.old) * 100)}%</span>` : opts.noTag ? "" : `<span class="tag">${t("tagNew")}</span>`}
         <button class="fav" data-fav="${p.id}" aria-pressed="${state.favs.has(p.id)}" aria-label="${esc(t("favs"))}: ${esc(t(p.key))}"><svg class="ico"><use href="#i-heart"/></svg></button>
       </div>
       <div class="p-info">
-        <a class="p-name" href="${href("product-" + p.id)}">${t(p.key)}</a>
+        <a class="p-name" href="${href("product-" + p.id)}">${esc(t(p.key))}</a>
         <span class="p-meta">${spec(p)}</span>
         <div class="p-row">
           <span class="p-price">${p.old ? `<s>${money(p.old)}</s>` : ""}${money(p.price)}</span>
@@ -629,10 +637,40 @@
       </div>
     </article>`;
   }
+  const productViews = new WeakMap();
+  function renderProductCards(container, products, options = {}) {
+    const previous = productViews.get(container) || new Map();
+    const next = new Map();
+    const template = document.createElement("template");
+    let cursor = container.firstElementChild;
+    for (const product of products) {
+      const id = String(product.id);
+      const html = productCard(product, typeof options === "function" ? options(product) : options);
+      let view = previous.get(id);
+      if (!view || view.html !== html || view.node.parentElement !== container) {
+        template.innerHTML = html.trim();
+        view = { html, node: template.content.firstElementChild };
+      }
+      if (view.node !== cursor) container.insertBefore(view.node, cursor);
+      cursor = view.node.nextElementSibling;
+      next.set(id, view);
+    }
+    while (cursor) {
+      const obsolete = cursor;
+      cursor = cursor.nextElementSibling;
+      obsolete.remove();
+    }
+    productViews.set(container, next);
+  }
   // Делегирование кликов по сердечку и корзине на любой странице
   document.addEventListener("click", (e) => {
     const fav = e.target.closest("[data-fav]");
-    if (fav) { const on = toggleFav(fav.dataset.fav); $$(`[data-fav="${fav.dataset.fav}"]`).forEach((b) => b.setAttribute("aria-pressed", on)); }
+    if (fav) {
+      const restoreFocus = document.activeElement === fav;
+      const on = toggleFav(fav.dataset.fav);
+      $$(`[data-fav="${fav.dataset.fav}"]`).forEach((button) => button.setAttribute("aria-pressed", on));
+      if (restoreFocus && !fav.isConnected) $(`[data-fav="${fav.dataset.fav}"]`)?.focus({ preventScroll: true });
+    }
 
     const cartButton = e.target.closest("[data-add], [data-remove-one]");
     if (!cartButton) return;
@@ -714,6 +752,9 @@
     renderRegion();
     $$("[data-i18n]").forEach((el) => { const v = T[state.lang][el.dataset.i18n]; if (typeof v === "string") el.textContent = v; });
     $$("[data-i18n-ph]").forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
+    $$(".actions .action").forEach((link) => {
+      link.setAttribute("aria-label", $(".action-tooltip", link).textContent);
+    });
     $$(".lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === state.lang));
     emit();
   }
@@ -1092,12 +1133,36 @@
     document.addEventListener("focusin", (event) => {
       if (opened && event.target !== opened.button) close();
     });
-    document.addEventListener("change", sync);
-    addEventListener("resize", position);
-    addEventListener("scroll", (event) => { if (event.target !== optionList) position(); }, true);
-    new MutationObserver(sync).observe(document.body, {
-      subtree: true, childList: true, attributes: true,
-      attributeFilter: ["disabled", "selected", "aria-label"],
+    let syncFrame = 0;
+    let positionFrame = 0;
+    const scheduleSync = () => {
+      if (!syncFrame) syncFrame = requestAnimationFrame(() => { syncFrame = 0; sync(); });
+    };
+    const schedulePosition = () => {
+      if ((opened || closing) && !positionFrame) {
+        positionFrame = requestAnimationFrame(() => { positionFrame = 0; position(); });
+      }
+    };
+    const containsSelect = (node) => node.nodeType === 1 &&
+      (node.matches("select, option, optgroup") || node.querySelector("select"));
+    document.addEventListener("change", (event) => {
+      if (event.target.matches("select")) sync();
+    });
+    listeners.push(sync);
+    onRoute(sync);
+    addEventListener("resize", schedulePosition);
+    addEventListener("scroll", (event) => { if (event.target !== optionList) schedulePosition(); }, true);
+    new MutationObserver((records) => {
+      const changed = records.some((record) =>
+        record.target.closest?.("select") ||
+        record.target.parentElement?.closest("select") ||
+        record.type === "attributes" && record.target.matches("fieldset") ||
+        record.type === "childList" && [...record.addedNodes, ...record.removedNodes].some(containsSelect)
+      );
+      if (changed) scheduleSync();
+    }).observe(document.body, {
+      subtree: true, childList: true, characterData: true, attributes: true,
+      attributeFilter: ["disabled", "selected", "label", "aria-label"],
     });
     sync();
   }
@@ -1192,25 +1257,18 @@
 
   /* ---------- Монтирование ---------- */
   function mount() {
-    const isReload = performance.getEntriesByType("navigation")[0]?.type === "reload";
     let isFirstVisit = false;
     try {
       const key = "sz-first-arrival-seen";
       isFirstVisit = !sessionStorage.getItem(key);
       if (isFirstVisit) sessionStorage.setItem(key, "1");
     } catch { /* Page navigation still works without storage. */ }
-    if (isFirstVisit || isReload) document.body.dataset.firstArrival = "";
+    if ((isFirstVisit || document.documentElement.hasAttribute("data-page-reload")) &&
+        !document.documentElement.hasAttribute("data-page-repeat")) document.body.dataset.firstArrival = "";
 
     document.body.insertAdjacentHTML("afterbegin", ICONS);
     $("#chrome-top").outerHTML = chromeTop();
     $("#chrome-bottom").outerHTML = chromeBottom();
-    $(".catalog-btn").addEventListener("click", (event) => {
-      if (document.body.dataset.page === "catalog" && event.button === 0 &&
-          !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-        event.preventDefault();
-        if (currentRoute() !== "catalog") location.hash = SPA ? "catalog" : "";
-      }
-    });
     $$("[data-href]").forEach((el) => { el.href = href(el.dataset.href); });
 
     $("#regionSelect").addEventListener("change", (event) => {
@@ -1270,26 +1328,71 @@
   }
 
   window.SZ = { SPA, T, t, CATALOG, PRODUCTS, MODELS, CATS, METALS, byId, state, store, money, grams, sizeLabel, spec, catName, date, esc, searchKey, href, pageOf, onRoute, extend, $, $$, toast, fadeSection,
-    addToCart, removeOneFromCart, toggleFav, saveCart, cartCount, syncBadges, productCard, onChange: (fn) => listeners.push(fn), applyLang, route };
+    addToCart, removeOneFromCart, toggleFav, saveCart, cartCount, syncBadges, productCard, renderProductCards, onChange: (fn) => listeners.push(fn), applyLang, route };
 
   mount();
-  addEventListener("hashchange", () => {
+  function updateRoute() {
+    cancelAnimationFrame(routeFrame);
+    routeFrame = 0;
     if (SPA) delete document.body.dataset.firstArrival;
     SPA ? route() : runRoute();
+    if (!SPA && (page === "info" || page === "home")) {
+      const id = decodeURIComponent(location.hash.slice(1));
+      document.getElementById(id)?.scrollIntoView({
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+        block: "start",
+      });
+    }
+  }
+  let routeFrame = 0;
+  const scheduleRoute = () => {
+    cancelAnimationFrame(routeFrame);
+    routeFrame = requestAnimationFrame(updateRoute);
+  };
+  addEventListener("hashchange", scheduleRoute);
+  addEventListener("popstate", scheduleRoute);
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href]");
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+        link.hasAttribute("download") || link.target && link.target !== "_self") return;
+    const target = new URL(link.href);
+    const samePage = window.szNavigation?.samePage(target.pathname) ?? target.pathname === location.pathname;
+    if (target.origin !== location.origin || !samePage ||
+        target.search !== location.search) return;
+    event.preventDefault();
+    if (target.hash === location.hash) return;
+    const next = new URL(location.href);
+    next.hash = target.hash;
+    history.pushState(null, "", next.href);
+    updateRoute();
   });
   addEventListener("pagehide", () => { delete document.body.dataset.firstArrival; });
   addEventListener("pageshow", (event) => {
-    if (event.persisted) fadeSection($("main[data-page]:not([hidden])"), 520);
+    if (!event.persisted) return;
+    document.documentElement.dataset.pageRepeat = "";
+    $$('[data-arrival="pending"]').forEach((element) => { delete element.dataset.arrival; });
   });
   // страницы подключаются после core.js и вызывают SZ.applyLang() сами (см. SZ.start)
-  window.SZ.start = () => {
-    applyLang();
-    SPA ? route() : runRoute();
-    trackTabFocus();
-    mountDropdowns();
-    mountSelectionHighlights();
-    mountMediaLoading();
-    mountAccordions();
-    mountPageArrival();
+  window.SZ.start = async () => {
+    try {
+      applyLang();
+      SPA ? route() : runRoute();
+      trackTabFocus();
+      mountDropdowns();
+      mountMediaLoading();
+      mountAccordions();
+      // Measure and reveal with the final font, translations and custom controls.
+      if (document.fonts) {
+        await document.fonts.load('400 15px "Manrope"');
+        await document.fonts.ready;
+      }
+    } finally {
+      mountSelectionHighlights();
+      mountPageArrival();
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        window.szRevealPage?.();
+      }));
+    }
   };
 })();
