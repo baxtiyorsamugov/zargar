@@ -1,6 +1,6 @@
 # Полная выгрузка API 1С без Node.js (curl.exe): все страницы в api-samples/raw, фото — в frontend/data/img.
 # Потом: node sync.mjs --from ..\..\api-samples\raw  (на сервере с Node) — собирает catalog.json.
-param([int]$Images = 60)
+param([int]$Images = 60, [switch]$Force)
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $cfg = @{}
 Get-Content (Join-Path $here ".env") -Encoding UTF8 | ForEach-Object { if ($_ -match '^\s*([A-Z_]+)\s*=\s*(.*)$') { $cfg[$matches[1]] = $matches[2].Trim() } }
@@ -37,7 +37,7 @@ Get-ChildItem $raw -Filter "products-*.json" | ForEach-Object { ([System.IO.File
   Where-Object { $_.image_updated_at -and $_.is_active -and $inStock.ContainsKey($_.item_id) } | ForEach-Object {
     if ($n -ge $Images) { return }
     $f = Join-Path $img "$($_.item_id).jpg"
-    if (-not (Test-Path $f)) { $c = Get-Page "/products/$($_.item_id)/images" $f; if ($c -ne "200") { Remove-Item $f -ErrorAction SilentlyContinue } }
+    if ($Force -or -not (Test-Path $f)) { $c = Get-Page "/products/$($_.item_id)/images" $f; if ($c -ne "200") { Remove-Item $f -ErrorAction SilentlyContinue } }
     $n++
   }
 "DONE images=$n" | Add-Content $log -Encoding UTF8

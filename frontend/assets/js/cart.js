@@ -28,6 +28,7 @@
       <div class="cl-info">
         <a class="cl-name" href="${href("product-" + p.id)}">${t(p.key)}</a>
         <span class="p-meta">${spec(p)}</span>
+        ${p.preorder ? `<span class="cl-preorder">${t("preorder")}</span>` : ""}
         <div class="cl-controls">
           ${sizes}
           <div class="stepper" role="group" aria-label="${esc(t("qty"))}">
@@ -55,6 +56,10 @@
     if (empty) return;
 
     $("#cartLines", root).innerHTML = state.cart.map(lineHTML).join("");
+    // в заказе есть изделия под заказ — срок получения 10 дней вместо «завтра» / «1–2 дня»
+    const hasPreorder = state.cart.some((l) => SZ.byId(l.id)?.preorder);
+    $("#cartPreorder", root).hidden = !hasPreorder;
+    $("#cartPreorder", root).textContent = hasPreorder ? t("preorderCart") : "";
     $$("[data-href]", root).forEach((el) => { el.href = SZ.href(el.dataset.href); });
     $("#sumItemsLabel", root).textContent = `${t("subtotal")} (${n})`;
     $("#sumItems", root).textContent = money(s.full);

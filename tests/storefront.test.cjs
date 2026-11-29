@@ -119,11 +119,18 @@ test("category visits still work in memory when session storage is blocked", () 
   assert.equal(page.navigation.visit(), false);
 });
 
-test("compact browser catalog retains every field from the source snapshot", () => {
+test("browser catalog keeps every product and the fields the storefront uses", () => {
   const context = { window: {} };
   const script = readFileSync(join(frontend, "data/catalog.js"), "utf8");
   const snapshot = JSON.parse(readFileSync(join(frontend, "data/catalog.json"), "utf8"));
   runInNewContext(script, context);
-  assert.deepEqual(JSON.parse(JSON.stringify(context.window.SZ_CATALOG)), snapshot);
-  assert.ok(Buffer.byteLength(script) < Buffer.byteLength(JSON.stringify(snapshot, null, 1)));
+  const browser = JSON.parse(JSON.stringify(context.window.SZ_CATALOG.products)); // объекты из vm-контекста — в обычные
+  assert.equal(browser.length, snapshot.products.length);
+  const FIELDS = ["id", "article", "name", "product_type", "cat", "metal", "probe", "w", "price", "stock", "inStock", "set_id", "isNew", "isBestseller", "image"];
+  browser.forEach((p, i) => {
+    const src = snapshot.products[i];
+    for (const k of FIELDS) assert.deepEqual(p[k], src[k], `${src.article}: ${k}`);
+    assert.deepEqual(p.sizes, src.sizes && src.sizes.map((s) => ({ value: s.value, stock: s.stock })), `${src.article}: sizes`);
+  });
+  assert.ok(Buffer.byteLength(script) < Buffer.byteLength(JSON.stringify(snapshot)) / 2, "browser catalog must stay compact");
 });

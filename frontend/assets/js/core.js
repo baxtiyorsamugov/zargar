@@ -56,17 +56,17 @@
       c_rings: "Uzuklar", c_earrings: "Sirgʻalar", c_bracelets: "Bilaguzuklar", c_chains: "Zanjirlar",
       c_pendants: "Taqinchoqlar", c_sets: "Toʻplamlar", c_gifts: "Sovgʻalar",
       newItems: "Yangi mahsulotlar", sales: "Aksiyalar", info: "Maʼlumot",
-      footerAbout: "Jewelry Factory, Oʻzbekiston. Oltin va kumushdan zargarlik buyumlari.",
-      demo: "Rahbariyat uchun namoyish. Narxlar, mahsulotlar va buyurtmalar namunaviy.",
+      footerAbout: "Jewelry Factory, Oʻzbekiston. Oltin zargarlik buyumlari.",
+      demo: "",
       p1: "Burama uzuk", p2: "Tomchi sirgʻalar", p3: "Tomchi marjonli zanjir", p4: "Zanjir bilaguzuk",
       gold: "Oltin 585", items: "ta", sum: "soʻm", size: "Razmer",
-      addFav: "Sevimlilarga qoʻshildi", delFav: "Sevimlilardan olib tashlandi", addCart: "Savatga qoʻshildi", outOfStock: "Sotuvda yoʻq", showMore: (n, left) => `Yana ${n} ta koʻrsatish (${left})`, goCart: "Savatga oʻtish",
+      addFav: "Sevimlilarga qoʻshildi", delFav: "Sevimlilardan olib tashlandi", addCart: "Savatga qoʻshildi", outOfStock: "Sotuvda yoʻq", preorder: "Buyurtmaga · 10 kun", preorderNote: "Hozir mavjud emas — buyurtma asosida 10 kunda tayyorlaymiz", preorderAdded: "Buyurtmaga qoʻshildi: tayyorlash 10 kun", preorderCart: "Savatda buyurtma asosidagi buyumlar bor: buyurtma 10 kunda tayyor boʻladi.", showMore: (n, left) => `Yana ${n} ta koʻrsatish (${left})`, goCart: "Savatga oʻtish",
       m_yellow: "Sariq oltin", m_white: "Oq oltin", m_rose: "Qizil oltin", m_silver: "Kumush",
       fMetal: "Metall", forBuyers: "Xaridorlarga", faq: "Savol-javob", aboutNav: "Zavod haqida", newShort: "Yangi", pending: "",
       months: ["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"],
       // главная
       kicker: "Yangi kolleksiya 2026", heroTitle: "Sifat, zamonaviy ijroda namoyon",
-      heroSub: "Oltin 585 va kumush 925 dan zargarlik buyumlari. Har biri oʻz zavodimizda yaratilgan.",
+      heroSub: "Oltin 585 dan zargarlik buyumlari. Har biri oʻz zavodimizda yaratilgan.",
       ctaCollection: "Kolleksiyani koʻrish", ctaStore: "Doʻkonni topish", popularCats: "Mashhur kategoriyalar",
       tabNew: "Yangi", tabPopular: "Ommabop", tabSale: "Chegirmalar", tagNew: "Yangi",
       collections: "Kolleksiyalar", viewAll: "Barchasini koʻrish", collTitle: "Oltin uygʻunlik",
@@ -82,9 +82,9 @@
       collText: "Har kuni taqish uchun yumshoq shakllar: uzuklar, bilaguzuklar va zanjirlar bitta uslubda.",
       factory: "Bizning zavod",
       factoryText: "25 yildan ortiq tajriba, zamonaviy texnologiyalar va zargarlik sanʼatiga eʼtibor. Har bir buyum ishlab chiqarishdan tortib vitrinagacha nazoratdan oʻtadi.",
-      statYears: "yillik tajriba", statProbe: "oltin va kumush proba", statCert: "sertifikatlangan", aboutFactory: "Zavod haqida",
+      statYears: "yillik tajriba", statProbe: "oltin proba", statCert: "sertifikatlangan", aboutFactory: "Zavod haqida",
       empty: "Hech narsa topilmadi. Boshqa soʻz bilan qidirib koʻring.",
-      b: [["Oʻz ishlab chiqarishimiz", "Sifat kafolati"], ["Oltin 585 va kumush 925", "Barcha mahsulotlar sertifikatlangan"],
+      b: [["Oʻz ishlab chiqarishimiz", "Sifat kafolati"], ["Oltin 585", "Barcha mahsulotlar sertifikatlangan"],
           ["Yetkazib berish", "Oʻzbekiston boʻylab"], ["Sovgʻa qadoqlash", "Har bir buyurtma uchun"], ["Qulay toʻlov", "Naqd va karta orqali"]],
       // корзина
       cartTitle: "Savat", cartSub: (n, s) => `${n} ta mahsulot, ${s}`, cartEmptySub: "Savatingiz hozircha boʻsh",
@@ -129,16 +129,16 @@
       c_rings: "Кольца", c_earrings: "Серьги", c_bracelets: "Браслеты", c_chains: "Цепи",
       c_pendants: "Подвески", c_sets: "Комплекты", c_gifts: "Подарки",
       newItems: "Новинки", sales: "Акции", info: "Информация",
-      footerAbout: "Jewelry Factory, Узбекистан. Украшения из золота и серебра.",
-      demo: "Демонстрация для руководства. Цены, товары и заказы примерные.",
+      footerAbout: "Jewelry Factory, Узбекистан. Украшения из золота.",
+      demo: "",
       p1: "Кольцо-переплетение", p2: "Серьги-капли", p3: "Цепь с подвеской-каплей", p4: "Браслет-цепь",
       gold: "Золото 585", items: "шт.", sum: "сум", size: "Размер",
-      addFav: "Добавлено в избранное", delFav: "Убрано из избранного", addCart: "Добавлено в корзину", outOfStock: "Нет в наличии", showMore: (n, left) => `Показать ещё ${n} (осталось ${left})`, goCart: "Перейти в корзину",
+      addFav: "Добавлено в избранное", delFav: "Убрано из избранного", addCart: "Добавлено в корзину", outOfStock: "Нет в наличии", preorder: "Под заказ · 10 дней", preorderNote: "Нет в наличии — изготовим под заказ за 10 дней", preorderAdded: "Добавлено под заказ: изготовление 10 дней", preorderCart: "В корзине есть изделия под заказ: заказ будет готов через 10 дней.", showMore: (n, left) => `Показать ещё ${n} (осталось ${left})`, goCart: "Перейти в корзину",
       m_yellow: "Жёлтое золото", m_white: "Белое золото", m_rose: "Красное золото", m_silver: "Серебро",
       fMetal: "Металл", forBuyers: "Покупателям", faq: "Вопросы и ответы", aboutNav: "О заводе", newShort: "Новинки", pending: "",
       months: ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"],
       kicker: "Новая коллекция 2026", heroTitle: "Качество в современном исполнении",
-      heroSub: "Украшения из золота 585 и серебра 925. Каждое создано на нашем собственном заводе.",
+      heroSub: "Украшения из золота 585. Каждое создано на нашем собственном заводе.",
       ctaCollection: "Смотреть коллекцию", ctaStore: "Найти магазин", popularCats: "Популярные категории",
       tabNew: "Новые", tabPopular: "Популярные", tabSale: "Скидки", tagNew: "Новинка",
       collections: "Коллекции", viewAll: "Смотреть все", collTitle: "Золотая гармония",
@@ -154,9 +154,9 @@
       collText: "Мягкие формы на каждый день: кольца, браслеты и цепи в одном стиле.",
       factory: "Наш завод",
       factoryText: "Более 25 лет опыта, современные технологии и внимание к ювелирному мастерству. Каждое изделие проходит контроль от производства до витрины.",
-      statYears: "лет опыта", statProbe: "проба золота и серебра", statCert: "сертифицировано", aboutFactory: "О заводе",
+      statYears: "лет опыта", statProbe: "проба золота", statCert: "сертифицировано", aboutFactory: "О заводе",
       empty: "Ничего не нашлось. Попробуйте другое слово.",
-      b: [["Собственное производство", "Гарантия качества"], ["Золото 585 и серебро 925", "Все изделия сертифицированы"],
+      b: [["Собственное производство", "Гарантия качества"], ["Золото 585", "Все изделия сертифицированы"],
           ["Доставка", "По всему Узбекистану"], ["Подарочная упаковка", "К каждому заказу"], ["Удобная оплата", "Наличными и картой"]],
       cartTitle: "Корзина", cartSub: (n, s) => `${n} шт. на ${s}`, cartEmptySub: "В корзине пока ничего нет",
       continueShop: "Продолжить покупки", toFav: "В избранное", remove: "Удалить", removed: "Убрано из корзины", undo: "Вернуть",
@@ -199,16 +199,16 @@
       c_rings: "Rings", c_earrings: "Earrings", c_bracelets: "Bracelets", c_chains: "Chains",
       c_pendants: "Pendants", c_sets: "Sets", c_gifts: "Gifts",
       newItems: "New arrivals", sales: "Offers", info: "Information",
-      footerAbout: "Jewelry Factory, Uzbekistan. Gold and silver jewelry.",
-      demo: "Demo for management. Prices, products and orders are examples.",
+      footerAbout: "Jewelry Factory, Uzbekistan. Gold jewelry.",
+      demo: "",
       p1: "Twist ring", p2: "Drop hoop earrings", p3: "Drop pendant necklace", p4: "Chain bracelet",
       gold: "585 gold", items: "items", sum: "UZS", size: "Size",
-      addFav: "Added to favorites", delFav: "Removed from favorites", addCart: "Added to bag", outOfStock: "Out of stock", showMore: (n, left) => `Show ${n} more (${left} left)`, goCart: "Go to bag",
+      addFav: "Added to favorites", delFav: "Removed from favorites", addCart: "Added to bag", outOfStock: "Out of stock", preorder: "Made to order · 10 days", preorderNote: "Out of stock — made to order in 10 days", preorderAdded: "Added as a pre-order: made in 10 days", preorderCart: "Your bag has made-to-order pieces: the order will be ready in 10 days.", showMore: (n, left) => `Show ${n} more (${left} left)`, goCart: "Go to bag",
       m_yellow: "Yellow gold", m_white: "White gold", m_rose: "Rose gold", m_silver: "Silver",
       fMetal: "Metal", forBuyers: "Customer info", faq: "FAQ", aboutNav: "About the factory", newShort: "New in", pending: "",
       months: ["January","February","March","April","May","June","July","August","September","October","November","December"],
       kicker: "New collection 2026", heroTitle: "Quality in a modern form",
-      heroSub: "Jewelry in 585 gold and 925 silver. Every piece is made at our own factory.",
+      heroSub: "Jewelry in 585 gold. Every piece is made at our own factory.",
       ctaCollection: "Explore the collection", ctaStore: "Find a store", popularCats: "Popular categories",
       tabNew: "New", tabPopular: "Popular", tabSale: "On sale", tagNew: "New",
       collections: "Collections", viewAll: "View all", collTitle: "Golden harmony",
@@ -224,9 +224,9 @@
       collText: "Soft shapes for every day: rings, bracelets and chains in one style.",
       factory: "Our factory",
       factoryText: "Over 25 years of experience, modern technology and care for the jeweler's craft. Every piece is checked from production to the showcase.",
-      statYears: "years of experience", statProbe: "gold and silver hallmark", statCert: "certified", aboutFactory: "About the factory",
+      statYears: "years of experience", statProbe: "gold hallmark", statCert: "certified", aboutFactory: "About the factory",
       empty: "Nothing found. Try another word.",
-      b: [["Own production", "Quality guarantee"], ["585 gold and 925 silver", "Every piece is certified"],
+      b: [["Own production", "Quality guarantee"], ["585 gold", "Every piece is certified"],
           ["Delivery", "Across Uzbekistan"], ["Gift wrapping", "With every order"], ["Easy payment", "Cash or card"]],
       cartTitle: "Bag", cartSub: (n, s) => `${n} items, ${s}`, cartEmptySub: "Your bag is empty for now",
       continueShop: "Continue shopping", toFav: "Save to favorites", remove: "Remove", removed: "Removed from bag", undo: "Undo",
@@ -283,20 +283,16 @@
     P(8, "p2", "rose", 5.3, 7590000, { tabs: ["sale"], old: 8450000, pop: 62 }),
     P(9, "p3", "rose", 2.1, 5290000, { tabs: ["sale"], old: 5880000, pop: 58 }),
     P(10, "p4", "white", 3.7, 6490000, { pop: 55 }),
-    P(11, "p1", "silver", 5.8, 790000, { tabs: ["new", "popular"], pop: 93 }),
-    P(12, "p2", "silver", 5.1, 690000, { tabs: ["popular"], pop: 86 }),
-    P(13, "p3", "silver", 2.0, 450000, { tabs: ["sale"], old: 520000, pop: 74 }),
-    P(14, "p4", "silver", 3.4, 560000, { tabs: ["new"], pop: 60 }),
   ];
   PRODUCTS.forEach((p) => { p.sku = `SZ-${({ rings: "R", earrings: "E", chains: "N", bracelets: "B" })[p.cat]}${String(p.id).padStart(4, "0")}`; });
   const CATS = ["rings", "earrings", "bracelets", "chains"];
-  const METALS = ["yellow", "white", "rose", "silver"];
+  const METALS = ["yellow", "white", "rose"]; // серебра в ассортименте нет (решение 29.11.2026)
 
   /* ---------- Каталог из 1С: data/catalog.js (window.SZ_CATALOG) собирает zargar/api-sync ---------- */
   // Если файла нет — остаются демо-товары выше. id товара из 1С — GUID (строка).
   const CATALOG = window.SZ_CATALOG && Array.isArray(window.SZ_CATALOG.products) ? window.SZ_CATALOG : null;
   if (CATALOG) {
-    const PHOTO = { rings: "gold-ring.webp", earrings: "gold-earrings.webp", chains: "gold-necklace.webp", bracelets: "gold-bracelet.webp" };
+    const RING_SIZES = Array.from({ length: 15 }, (_, i) => 15 + i / 2);
     const skipped = [];
     const real = CATALOG.products.filter((c) => (CATS.includes(c.cat) && METALS.includes(c.metal)) || (skipped.push(c), false)).map((c, i) => {
       const key = "x" + i;
@@ -308,11 +304,15 @@
       return {
         id: c.id, key, name: c.name, cat: c.cat, metal: c.metal, probe: c.probe, w: c.w, price: c.price,
         unit: c.cat === "chains" || c.cat === "bracelets" ? "cm" : undefined,
-        sizes: all.length ? (avail.length ? avail : all).map((s) => s.v) : undefined,
+        // в наличии — только размеры с остатком; под заказ — все известные размеры,
+        // а кольцу без данных о размерах — стандартная сетка 15–22 (завод изготовит любой)
+        sizes: avail.length && c.inStock ? avail.map((s) => s.v) : all.length ? all.map((s) => s.v)
+          : c.cat === "rings" ? RING_SIZES : undefined,
         sizeStock: Object.fromEntries(all.map((s) => [s.v, s.stock])),
-        stock: c.stock, inStock: c.inStock, sku: c.article, setId: c.set_id,
+        stock: c.stock, inStock: c.inStock, preorder: !c.inStock, sku: c.article, setId: c.set_id,
         // assets/img/ + ../../data/img/<id>.jpg → data/img/<id>.jpg; нет фото — нейтральный плейсхолдер категории
-        img: c.image ? "../../" + c.image : PHOTO[c.cat],
+        // нет фото в 1С — нейтральная монограмма, а не демо-фото другого изделия
+        img: c.image ? "../../" + c.image : "sofizar/monogram.webp", noPhoto: !c.image,
         tabs: [c.isNew && "new", c.isBestseller && "popular"].filter(Boolean),
         pop: (c.isBestseller ? 100 : 0) + (c.inStock ? 20 : 0) + (c.image ? 10 : 0),
       };
@@ -564,12 +564,11 @@
 
   function addToCart(id, size) {
     const p = byId(id); if (!p) return;
-    if (p.inStock === false) return toast(t("outOfStock"));
     const s = size ?? defaultSize(p);
     const line = state.cart.find((l) => l.id === p.id && l.size === s);
     line ? line.qty++ : state.cart.push({ id: p.id, size: s, qty: 1 });
     state.addedProducts.add(p.id);
-    saveCart(); toast(t("addCart"), { label: t("goCart"), href: href("cart") });
+    saveCart(); toast(t(p.preorder ? "preorderAdded" : "addCart"), { label: t("goCart"), href: href("cart") });
   }
   function removeOneFromCart(id, selectedSize) {
     const product = byId(id); if (!product) return;
@@ -623,7 +622,7 @@
     <article class="product" data-product-id="${esc(p.id)}">
       <div class="p-img">
         <a class="p-link metal-${p.metal}" href="${href("product-" + p.id)}" tabindex="-1" aria-hidden="true"><span class="media-slot"><img src="assets/img/${p.img}" alt="" loading="lazy" decoding="async"></span></a>
-        ${p.inStock === false ? `<span class="tag out">${t("outOfStock")}</span>` : p.old ? `<span class="tag sale">−${Math.round((1 - p.price / p.old) * 100)}%</span>` : opts.noTag ? "" : `<span class="tag">${t("tagNew")}</span>`}
+        ${p.preorder ? `<span class="tag out">${t("preorder")}</span>` : p.old ? `<span class="tag sale">−${Math.round((1 - p.price / p.old) * 100)}%</span>` : opts.noTag ? "" : `<span class="tag">${t("tagNew")}</span>`}
         <button class="fav" data-fav="${p.id}" aria-pressed="${state.favs.has(p.id)}" aria-label="${esc(t("favs"))}: ${esc(t(p.key))}"><svg class="ico"><use href="#i-heart"/></svg></button>
       </div>
       <div class="p-info">
@@ -633,7 +632,7 @@
           <span class="p-price">${p.old ? `<s>${money(p.old)}</s>` : ""}${money(p.price)}</span>
           <div class="p-cart-actions">
             ${quantity ? `<button type="button" class="bag-minus" data-remove-one="${p.id}" aria-label="${esc(t("removeOne"))}: ${esc(t(p.key))}">−</button>` : ""}
-            <button type="button" class="bag${added ? " added" : ""}" data-add="${p.id}" ${p.inStock === false ? `disabled title="${esc(t("outOfStock"))}"` : ""} aria-label="${esc(p.inStock === false ? t("outOfStock") : t("cart"))}: ${esc(t(p.key))}${quantity ? " ×" + quantity : ""}">
+            <button type="button" class="bag${added ? " added" : ""}" data-add="${p.id}" aria-label="${esc(p.preorder ? t("preorder") : t("cart"))}: ${esc(t(p.key))}${quantity ? " ×" + quantity : ""}">
               <svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg>${quantity ? '<span class="product-cart-count" aria-hidden="true">' + quantity + '</span>' : ""}
             </button>
           </div>

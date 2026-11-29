@@ -345,7 +345,8 @@ html[data-tab-focus] .action:focus .action-tooltip { opacity: 1; visibility: vis
 .tag { position: absolute; left: 12px; top: 12px; padding: 3px 9px; border-radius: var(--r-pill); background: var(--warm-pill); color: var(--champagne-gold); font-size: var(--fs-xs); font-weight: 700; }
 .tag.sale { background: var(--gold-accent); color: var(--ink); }
 .tag.out { background: var(--ink); color: var(--on-dark); }
-.bag:disabled, .pd-add:disabled { opacity: .45; cursor: not-allowed; }
+.pd-preorder { margin: 0 0 12px; grid-column: 1 / -1; padding: 10px 14px; border-radius: var(--r-pill); background: var(--warm-pill); color: var(--champagne-gold); font-size: var(--fs-s); font-weight: 600; }
+.cl-preorder { display: inline-block; align-self: flex-start; width: fit-content; margin-top: 4px; padding: 2px 8px; border-radius: var(--r-pill); background: var(--warm-pill); color: var(--champagne-gold); font-size: var(--fs-xs); font-weight: 700; }
 .fav { position: absolute; top: 8px; right: 8px; width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255,255,255,.9); box-shadow: 0 2px 8px rgba(20,20,20,.08); }
 .fav .ico { width: 19px; height: 19px; }
 .fav[aria-pressed="true"] { color: #C2556E; }
@@ -1381,3 +1382,6 @@ html[data-tab-focus] .price-inputs input:focus { border-color: var(--champagne-g
   .back-top { transition: none; }
   *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
 }
+
+/* товар без фото из 1С: монограмма-заглушка */
+.media-slot img[src$="sofizar/monogram.webp"] { object-fit: contain; padding: 30%; opacity: .28; background: var(--champagne); }

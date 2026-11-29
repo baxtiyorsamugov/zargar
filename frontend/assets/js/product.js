@@ -12,11 +12,7 @@
       spCat: "Toifa", spMetal: "Metall", spProbe: "Proba", spWeight: "Vazni", spSizes: "Razmerlar", spMaker: "Ishlab chiqaruvchi", maker: "SOFIZAR zavodi, Oʻzbekiston",
       ringGuide: "Razmer — uzukning ichki diametri millimetrda. Oʻzingizdagi uzukning ichini oʻlchang yoki doʻkonda bepul oʻlchab beramiz.",
       lenGuide: "Zanjir va bilaguzuk uzunligi santimetrda. Bilagingizni ip bilan oʻlchab, 1–2 sm qoʻshing.",
-      thSize: "Razmer", thDiam: "Diametr, mm", thLen: "Uzunlik", thFits: "Kimga mos", fitS: "Ingichka barmoq / bilak", fitM: "Oʻrtacha", fitL: "Keng",
-      d_p1: "Ikki silliq halqa bir-biriga oʻralgan: kundalik taqish uchun yetarlicha yengil, kechki libos uchun yetarlicha koʻzga tashlanadi. Yuzasi oynadek sayqallangan.",
-      d_p2: "Tomchi shaklidagi halqa sirgʻalar. Ichi boʻsh quyilgan, shuning uchun hajmli koʻrinsa ham quloqni ogʻirlashtirmaydi. Ingliz qulf.",
-      d_p3: "Nozik zanjirda silliq tomchi taqinchoq. Uzunlikni tanlash mumkin, qulf karabin turida.",
-      d_p4: "Toʻgʻri toʻrtburchak boʻgʻinli zanjir bilaguzuk. Boshqa bilaguzuklar bilan birga taqishga mos." },
+      thSize: "Razmer", thDiam: "Diametr, mm", thLen: "Uzunlik", thFits: "Kimga mos", fitS: "Ingichka barmoq / bilak", fitM: "Oʻrtacha", fitL: "Keng", },
     ru: { addToCart: "В корзину", inCartAdded: "Добавлено в корзину", sizeGuide: "Как узнать размер", pickSize: "Выберите размер",
       sizeRing: "Размер кольца", sizeLen: "Длина", sku: "Артикул", perkPickup: "Самовывоз из магазина — бесплатно, завтра",
       perkCourier: "Курьер по Ташкенту — 1–2 дня", perkCert: "С клеймом пробы и сертификатом", bonusFor: (n) => `+${n} бонусных баллов за покупку`,
@@ -25,11 +21,7 @@
       spCat: "Категория", spMetal: "Металл", spProbe: "Проба", spWeight: "Вес", spSizes: "Размеры", spMaker: "Производитель", maker: "Завод SOFIZAR, Узбекистан",
       ringGuide: "Размер — это внутренний диаметр кольца в миллиметрах. Измерьте своё кольцо изнутри или приходите в магазин — измерим бесплатно.",
       lenGuide: "Длина цепи и браслета — в сантиметрах. Измерьте запястье ниткой и прибавьте 1–2 см.",
-      thSize: "Размер", thDiam: "Диаметр, мм", thLen: "Длина", thFits: "Кому подойдёт", fitS: "Тонкий палец / запястье", fitM: "Средний", fitL: "Широкий",
-      d_p1: "Два гладких кольца, обвивающих друг друга: достаточно лёгкое на каждый день и заметное к вечернему образу. Зеркальная полировка.",
-      d_p2: "Серьги-кольца в форме капли. Полые внутри, поэтому выглядят объёмно, но не тянут мочку. Английский замок.",
-      d_p3: "Гладкая подвеска-капля на тонкой цепочке. Можно выбрать длину, замок — карабин.",
-      d_p4: "Браслет-цепь с прямоугольными звеньями. Хорошо сочетается с другими браслетами." },
+      thSize: "Размер", thDiam: "Диаметр, мм", thLen: "Длина", thFits: "Кому подойдёт", fitS: "Тонкий палец / запястье", fitM: "Средний", fitL: "Широкий", },
     en: { addToCart: "Add to bag", inCartAdded: "Added to bag", sizeGuide: "How to find your size", pickSize: "Choose a size",
       sizeRing: "Ring size", sizeLen: "Length", sku: "SKU", perkPickup: "Store pickup — free, ready tomorrow",
       perkCourier: "Courier in Tashkent — 1–2 days", perkCert: "Hallmarked and certified", bonusFor: (n) => `+${n} bonus points with this purchase`,
@@ -38,11 +30,7 @@
       spCat: "Category", spMetal: "Metal", spProbe: "Hallmark", spWeight: "Weight", spSizes: "Sizes", spMaker: "Maker", maker: "SOFIZAR factory, Uzbekistan",
       ringGuide: "Size is the inner diameter of the ring in millimetres. Measure a ring you own or visit our store for a free sizing.",
       lenGuide: "Chain and bracelet length is in centimetres. Measure your wrist with a thread and add 1–2 cm.",
-      thSize: "Size", thDiam: "Diameter, mm", thLen: "Length", thFits: "Fits", fitS: "Slim finger / wrist", fitM: "Average", fitL: "Wide",
-      d_p1: "Two smooth bands wrapped around each other: light enough for every day, bold enough for evening. Mirror polish.",
-      d_p2: "Drop-shaped hoop earrings. Hollow inside, so they look bold without weighing on the earlobe. Hinged lock.",
-      d_p3: "A smooth drop pendant on a fine chain. Choose your length; lobster clasp.",
-      d_p4: "Paperclip chain bracelet with rectangular links. Easy to stack with other bracelets." },
+      thSize: "Size", thDiam: "Diameter, mm", thLen: "Length", thFits: "Fits", fitS: "Slim finger / wrist", fitM: "Average", fitL: "Wide", },
   });
 
   const local = { id: 1, size: null };
@@ -58,8 +46,8 @@
     const count = $(".product-cart-count", addButton);
     addButton.classList.toggle("added", state.addedProducts.has(p.id));
     count.hidden = quantity === 0;
-    addButton.disabled = p.inStock === false;
-    $("[data-i18n=addToCart]", addButton).textContent = p.inStock === false ? t("outOfStock") : t("addToCart");
+    $("[data-i18n=addToCart]", addButton).textContent = t("addToCart");
+    const note = $("#pdPreorder", root); note.hidden = !p.preorder; note.textContent = p.preorder ? t("preorderNote") : "";
     count.textContent = quantity;
     addButton.setAttribute("aria-label", t("addToCart") + (quantity ? " · " + t("cart") + ": " + quantity : ""));
     removeButton.hidden = quantity === 0;
@@ -72,7 +60,7 @@
     const galleryKey = p.id + ":" + state.lang;
     if (renderedGallery !== galleryKey) {
       $("#gMain", root).innerHTML = `<div class="g-frame metal-${p.metal}"><span class="media-slot"><img src="assets/img/${p.img}" alt="${esc(t(p.key))}" decoding="async"></span></div>`
-        + (p.inStock === false ? `<span class="tag out">${t("outOfStock")}</span>` : p.old ? `<span class="tag sale">−${Math.round((1 - p.price / p.old) * 100)}%</span>` : p.tabs.includes("new") ? `<span class="tag">${t("tagNew")}</span>` : "");
+        + (p.preorder ? `<span class="tag out">${t("preorder")}</span>` : p.old ? `<span class="tag sale">−${Math.round((1 - p.price / p.old) * 100)}%</span>` : p.tabs.includes("new") ? `<span class="tag">${t("tagNew")}</span>` : "");
       $("#gThumbs", root).innerHTML = `<button class="g-thumb metal-${p.metal}" role="tab" aria-selected="true" aria-label="${esc(t(p.key))}"><span class="media-slot"><img src="assets/img/${p.img}" alt="" decoding="async"></span></button>`;
       renderedGallery = galleryKey;
     }
@@ -102,12 +90,14 @@
     const fav = $("#pdFav", root); fav.dataset.fav = p.id; fav.setAttribute("aria-pressed", state.favs.has(p.id));
     $("#pdBonus", root).textContent = t("bonusFor", Math.round(p.price * 0.01).toLocaleString("ru-RU").replace(/\s/g, " "));
 
-    $("#pdDesc", root).textContent = t("d_" + p.key);
+    const desc = t("d_" + p.key) || "";
+    $("#pdDesc", root).textContent = desc;
+    $("#pdDesc", root).closest("details").hidden = !desc;
     const rows = [[t("spCat"), t("c_" + p.cat)], [t("spMetal"), t("m_" + p.metal)], [t("spProbe"), p.probe], [t("spWeight"), "≈ " + grams(p.w)],
       ...(hasSizes ? [[t("spSizes"), p.sizes.map((s) => sizeLabel(p, s)).join(", ")]] : []), [t("sku"), p.sku], [t("spMaker"), t("maker")]];
     $("#pdSpec", root).innerHTML = rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
 
-    const rel = PRODUCTS.filter((x) => x.id !== p.id && (x.metal === p.metal || x.key === p.key)).sort((a, b) => (b.metal === p.metal) - (a.metal === p.metal) || b.pop - a.pop).slice(0, 4);
+    const rel = PRODUCTS.filter((x) => x.id !== p.id && (x.cat === p.cat || x.key === p.key)).sort((a, b) => (b.inStock - a.inStock) || (b.metal === p.metal) - (a.metal === p.metal) || b.pop - a.pop).slice(0, 4);
     renderProductCards($("#pdRelated", root), rel, { noTag: true });
     $("#relMore", root).href = href("catalog-" + p.cat);
   }
