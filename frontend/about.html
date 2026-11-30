@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Zavod haqida — SOFIZAR</title>
-  <meta name="description" content="SOFIZAR zargarlik zavodi: eskizdan vitrinagacha, proba nazorati va qoʻl mehnati.">
+  <title>Oltinda mujassam boʻlgan tarix — SOFIZAR</title>
+  <meta name="description" content="SOFIZAR — Oʻzbekistonning zargarlik brendi. 25 yildan ortiq tajriba, anʼanalar va zamonaviy texnologiyalar.">
   <link rel="icon" href="assets/img/sofizar/favicon.png" type="image/png">
   <link rel="preload" href="assets/fonts/ManropeVariable.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/boot.js?v=route-arrival"></script>
-  <link rel="stylesheet" href="assets/css/main.css?v=borderless-cards">
+  <link rel="stylesheet" href="assets/css/main.css?v=company-20261130">
 </head>
 <body data-page="about">
 <!--BODY-->
@@ -51,44 +51,30 @@
         </div>
       </div>
       <div class="about-hero-copy">
-        <span class="hero-kicker" data-i18n="abKicker">SOFIZAR Jewelry Factory</span>
-        <h1 data-i18n="abTitle">Har bir uzuk ustaning qoʻlidan oʻtadi</h1>
+        <span class="hero-kicker" data-i18n="abKicker">SOFIZAR</span>
+        <h1 data-i18n="abTitle">Oltinda mujassam boʻlgan tarix</h1>
         <p data-i18n="abLead"></p>
       </div>
     </div>
   </section>
 
-  <section class="wrap section about-intro">
-    <div class="about-text">
-      <h2 data-i18n="abIntroTitle">Zavoddan vitrinagacha</h2>
-      <p data-i18n="abIntro1"></p>
-      <p data-i18n="abIntro2"></p>
-    </div>
-    <div class="about-stats">
-      <div class="stat-card"><span><b data-i18n="abS1">yillik tajriba</b><small data-i18n="abS1s"></small></span><span class="stat-n">25+</span></div>
-      <div class="stat-card"><span><b data-i18n="abS2">Proba</b><small data-i18n="abS2s"></small></span><span class="stat-n gold">585</span></div>
-      <div class="stat-card"><span><b data-i18n="abS3">Buyumlar</b><small data-i18n="abS3s"></small></span><span class="stat-n">5 500+</span></div>
-      <div class="stat-card"><span><b data-i18n="abS4">Sertifikat</b><small data-i18n="abS4s"></small></span><span class="stat-n">100%</span></div>
-    </div>
-  </section>
+  <div id="aboutStory"></div>
 
-  <section class="wrap section">
-    <div class="section-head">
-      <h2 data-i18n="abProcess">Buyum qanday tugʻiladi</h2>
-      <p class="section-note" data-i18n="abProcessNote"></p>
+  <section class="wrap section about-documents" aria-labelledby="documentsTitle">
+    <h2 id="documentsTitle" data-i18n="abDocuments">Kompaniya hujjatlari</h2>
+    <div class="document-grid">
+      <a class="document-card" href="assets/documents/sofizar-company-registration.pdf" target="_blank" rel="noopener" type="application/pdf">
+        <svg class="ico document-icon" aria-hidden="true"><use href="#i-store"/></svg>
+        <span><b data-i18n="abRegistration"></b><small>05.05.2021 · № 987225 · PDF</small></span>
+        <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+      <a class="document-card" href="assets/documents/sofizar-trademark.pdf" target="_blank" rel="noopener" type="application/pdf">
+        <svg class="ico document-icon" aria-hidden="true"><use href="#i-gem"/></svg>
+        <span><b data-i18n="abTrademark"></b><small>17.10.2023 · MGU 000218 · PDF</small></span>
+        <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
     </div>
-    <ol class="process" id="process"></ol>
-  </section>
-
-  <section class="wrap section">
-    <div class="quality">
-      <div class="quality-img"><span class="media-slot"><img src="assets/img/campaign-hands.webp" alt="" loading="lazy"></span></div>
-      <div class="quality-copy">
-        <h2 data-i18n="abQuality">Sifatga kafolat</h2>
-        <ul class="check-list" id="qualityList"></ul>
-        <a class="btn btn-light" data-href="warranty"><span data-i18n="warrantyMore">Kafolat shartlari</span><svg class="ico"><use href="#i-arrow"/></svg></a>
-      </div>
-    </div>
+    <p class="company-details">СП ООО «SOFIZAR» · <span data-i18n="taxId">STIR</span> 308 468 194</p>
   </section>
 
   <section class="wrap section">
@@ -99,7 +85,7 @@
       </div>
       <div class="cta-actions">
         <a class="btn btn-band-solid" data-href="catalog"><span data-i18n="toCatalog">Katalogga oʻtish</span><svg class="ico"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-band" data-href="stores" data-i18n="ctaStore">Doʻkonni topish</a>
+        <a class="btn btn-band" data-href="stores" data-i18n="contact">Aloqa</a>
       </div>
     </div>
   </section>
@@ -107,9 +93,9 @@
 <dialog class="factory-dialog" id="factoryDialog"></dialog>
 <div id="chrome-bottom"></div>
 <!--/BODY-->
-<script src="data/catalog.js"></script>
-<script src="assets/js/core.js?v=route-arrival"></script>
-<script src="assets/js/pages.js?v=scroll-navigation"></script>
+<script src="data/catalog.js?v=company-20261130"></script>
+<script src="assets/js/core.js?v=company-20261130"></script>
+<script src="assets/js/about.js?v=company-20261130"></script>
 <script src="assets/js/factory-video.js?v=video-seek"></script>
 <script>SZ.start()</script>
 </body>
