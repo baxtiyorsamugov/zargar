@@ -6,13 +6,17 @@
 
     python resize_images.py            # frontend/data/img
 """
+import os
 import shutil
 import sys
+import time
 from pathlib import Path
 
 from PIL import Image, ImageOps
 
 MAX = 800
+# можно ограничить время одного запуска: RESIZE_BUDGET=150 python resize_images.py (повторный запуск продолжит)
+BUDGET = float(os.environ.get("RESIZE_BUDGET", "0"))
 HERE = Path(__file__).resolve().parent
 IMG = HERE.parent / "frontend" / "data" / "img"
 ORIG = HERE.parent.parent / "api-samples" / "img-orig"
@@ -22,7 +26,12 @@ def main() -> int:
     ORIG.mkdir(parents=True, exist_ok=True)
     done = skipped = failed = 0
     before = after = 0
+    t0 = time.time()
+    left = 0
     for f in sorted(IMG.glob("*.jpg")):
+        if BUDGET and time.time() - t0 > BUDGET:
+            left += 1
+            continue
         try:
             with Image.open(f) as im:
                 if max(im.size) <= MAX:
@@ -30,6 +39,7 @@ def main() -> int:
                     continue
                 size0 = f.stat().st_size
                 shutil.copy2(f, ORIG / f.name)
+                im.draft("RGB", (MAX, MAX))  # JPEG декодируется сразу в уменьшенном виде — в разы быстрее
                 im = ImageOps.exif_transpose(im).convert("RGB")
                 im.thumbnail((MAX, MAX), Image.LANCZOS)
                 tmp = f.with_suffix(".tmp")
@@ -42,6 +52,8 @@ def main() -> int:
             print(f"ошибка {f.name}: {e}", file=sys.stderr)
             failed += 1
     mb = lambda n: f"{n / 1048576:.1f} МБ"
+    if left:
+        print(f"не успели: {left}, запустите ещё раз")
     print(f"уменьшено {done} ({mb(before)} -> {mb(after)}), уже малые {skipped}, ошибок {failed}")
     return 1 if failed else 0
 
