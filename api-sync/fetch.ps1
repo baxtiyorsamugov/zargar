@@ -1,6 +1,6 @@
 # Полная выгрузка API 1С без Node.js (curl.exe): все страницы в api-samples/raw, фото — в frontend/data/img.
 # Потом: node sync.mjs --from ..\..\api-samples\raw  (на сервере с Node) — собирает catalog.json.
-param([int]$Images = 60, [switch]$Force)
+param([int]$Images = 60, [switch]$Force, [switch]$All)
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $cfg = @{}
 Get-Content (Join-Path $here ".env") -Encoding UTF8 | ForEach-Object { if ($_ -match '^\s*([A-Z_]+)\s*=\s*(.*)$') { $cfg[$matches[1]] = $matches[2].Trim() } }
@@ -29,12 +29,12 @@ foreach ($ep in @("health", "categories", "sets", "products", "prices", "stock")
     $page++
   }
 }
-# Фото: первые $Images товаров с фото, у которых есть остаток
+# Фото: первые $Images товаров с фото, у которых есть остаток (с -All — всех товаров, включая под заказ)
 $inStock = @{}
 Get-ChildItem $raw -Filter "stock-*.json" | ForEach-Object { ([System.IO.File]::ReadAllText($_.FullName, $utf8) | ConvertFrom-Json).items | Where-Object { $_.quantity -gt 0 } | ForEach-Object { $inStock[$_.item_id] = 1 } }
 $n = 0
 Get-ChildItem $raw -Filter "products-*.json" | ForEach-Object { ([System.IO.File]::ReadAllText($_.FullName, $utf8) | ConvertFrom-Json).items } |
-  Where-Object { $_.image_updated_at -and $_.is_active -and $inStock.ContainsKey($_.item_id) } | ForEach-Object {
+  Where-Object { $_.image_updated_at -and $_.is_active -and ($All -or $inStock.ContainsKey($_.item_id)) } | ForEach-Object {
     if ($n -ge $Images) { return }
     $f = Join-Path $img "$($_.item_id).jpg"
     if ($Force -or -not (Test-Path $f)) { $c = Get-Page "/products/$($_.item_id)/images" $f; if ($c -ne "200") { Remove-Item $f -ErrorAction SilentlyContinue } }
