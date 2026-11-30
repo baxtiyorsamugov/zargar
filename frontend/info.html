@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/img/sofizar/favicon.png" type="image/png">
   <link rel="preload" href="assets/fonts/ManropeVariable.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/boot.js?v=route-arrival"></script>
-  <link rel="stylesheet" href="assets/css/main.css?v=borderless-cards">
+  <link rel="stylesheet" href="assets/css/main.css?v=company-content">
 </head>
 <body data-page="info">
 <!--BODY-->
@@ -27,7 +27,6 @@
     <nav class="info-nav" id="infoNav">
       <a data-sec="delivery"><svg class="ico"><use href="#i-truck"/></svg><span data-i18n="delivery"></span></a>
       <a data-sec="payment"><svg class="ico"><use href="#i-card"/></svg><span data-i18n="payment"></span></a>
-      <a data-sec="warranty"><svg class="ico"><use href="#i-shield"/></svg><span data-i18n="warranty"></span></a>
       <a data-sec="stores"><svg class="ico"><use href="#i-store"/></svg><span data-i18n="stores"></span></a>
       <a data-sec="faq"><svg class="ico"><use href="#i-spark"/></svg><span data-i18n="faq"></span></a>
     </nav>
@@ -44,26 +43,27 @@
         <div class="info-cards info-cards-3" id="paymentCards"></div>
       </section>
 
-      <section class="panel info-sec" id="warranty">
-        <h2 class="panel-title" data-i18n="warranty">Kafolat</h2>
-        <ul class="check-list" id="warrantyList"></ul>
-      </section>
-
       <section class="panel info-sec" id="stores">
-        <h2 class="panel-title" data-i18n="stores">Doʻkonlar</h2>
-        <div class="store-card">
-          <div class="store-img"><span class="media-slot"><img src="assets/img/hero-uzbek.webp" alt="" loading="lazy"></span></div>
-          <div class="store-copy">
-            <b data-i18n="storeName">SOFIZAR, markaziy doʻkon</b>
-            <dl class="spec">
-              <div><dt data-i18n="address">Manzil</dt><dd data-i18n="storeAddr"></dd></div>
-              <div><dt data-i18n="hours">Ish vaqti</dt><dd data-i18n="storeHours"></dd></div>
-              <div><dt data-i18n="coPhone">Telefon</dt><dd>+998 55 500-00-00</dd></div>
-            </dl>
-            <div class="store-actions">
-              <a class="btn btn-dark btn-sm" href="https://yandex.uz/maps/?text=SOFIZAR%20Toshkent" target="_blank" rel="noopener"><svg class="ico"><use href="#i-map"/></svg><span data-i18n="openMap">Xaritada ochish</span></a>
-              <button class="btn btn-light btn-sm" id="copyPhone"><svg class="ico"><use href="#i-phone"/></svg><span data-i18n="copyPhone">Raqamni nusxalash</span></button>
-            </div>
+        <h2 class="panel-title" data-i18n="contact">Aloqa</h2>
+        <div class="office-card">
+          <svg class="ico" aria-hidden="true"><use href="#i-map"/></svg>
+          <div class="contact-copy">
+            <h3 data-i18n="mainOffice">Bosh ofis</h3>
+            <address data-i18n="officeAddress"></address>
+            <a class="btn btn-light btn-sm" data-office-map target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg><span data-i18n="openMap">Xaritada ochish</span></a>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3 data-i18n="callCenter"></h3>
+            <a class="contact-number" data-contact-phone="callCenter"></a>
+            <button class="btn btn-light btn-sm" type="button" data-copy-phone="callCenter"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="copyPhone"></span></button>
+          </div>
+          <div class="contact-card">
+            <h3 data-i18n="chorsuBranch"></h3>
+            <a class="contact-number" data-contact-phone="chorsu"></a>
+            <p class="hint" data-i18n="branchDetails"></p>
+            <button class="btn btn-light btn-sm" type="button" data-copy-phone="chorsu"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="copyPhone"></span></button>
           </div>
         </div>
       </section>
@@ -78,8 +78,8 @@
 <div id="chrome-bottom"></div>
 <!--/BODY-->
 <script src="data/catalog.js"></script>
-<script src="assets/js/core.js?v=route-arrival"></script>
-<script src="assets/js/pages.js?v=scroll-navigation"></script>
+<script src="assets/js/core.js?v=company-content"></script>
+<script src="assets/js/pages.js?v=company-content"></script>
 <script>SZ.start()</script>
 </body>
 </html>

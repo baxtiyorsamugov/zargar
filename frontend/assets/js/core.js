@@ -3,6 +3,12 @@
 (() => {
   const SPA = !!window.SZ_SPA; // превью-сборка: все страницы в одном файле, переходы по #
 
+  const CONTACTS = {
+    callCenter: { display: "+998 93 711-99-99", tel: "+998937119999" },
+    chorsu: { display: "+998 93 919-99-93", tel: "+998939199993" },
+    officeMap: "https://yandex.uz/maps/org/sofizar/122487375595/?ll=69.235063%2C41.374612&z=15",
+  };
+
   /* ---------- Иконки ---------- */
   const ICONS = `
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -49,6 +55,12 @@
   /* ---------- Переводы ---------- */
   const T = {
     uz: {
+      branchDetails: "Manzil va ish vaqtini telefon orqali aniqlashtiring.",
+      officeAddress: "Oʻzbekiston, Toshkent shahri, Olmazor tumani, Chuqursoy koʻchasi, 49-uy",
+      taxId: "STIR",
+      mainOffice: "Bosh ofis",
+      chorsuBranch: "Chorsu filiali",
+      callCenter: "Yagona qoʻngʻiroqlar markazi",
       backTop: "Sahifa boshiga",
       chooseRegion: "Hududni tanlang", stores: "Doʻkonlar", delivery: "Yetkazib berish", payment: "Toʻlov usullari", warranty: "Kafolat",
       about: "Biz haqimizda", contact: "Aloqa", searchLabel: "Qidiruv", searchPh: "Uzuk, sirgʻa, zanjir...",
@@ -56,13 +68,13 @@
       c_rings: "Uzuklar", c_earrings: "Sirgʻalar", c_bracelets: "Bilaguzuklar", c_chains: "Zanjirlar",
       c_pendants: "Taqinchoqlar", c_sets: "Toʻplamlar", c_gifts: "Sovgʻalar",
       newItems: "Yangi mahsulotlar", sales: "Aksiyalar", info: "Maʼlumot",
-      footerAbout: "Jewelry Factory, Oʻzbekiston. Oltin zargarlik buyumlari.",
+      footerAbout: "SOFIZAR — Oʻzbekistonning zargarlik brendi. 25 yildan ortiq tajriba va zamonaviy texnologiyalar.",
       demo: "",
       p1: "Burama uzuk", p2: "Tomchi sirgʻalar", p3: "Tomchi marjonli zanjir", p4: "Zanjir bilaguzuk",
       gold: "Oltin 585", items: "ta", sum: "soʻm", size: "Razmer",
       addFav: "Sevimlilarga qoʻshildi", delFav: "Sevimlilardan olib tashlandi", addCart: "Savatga qoʻshildi", outOfStock: "Sotuvda yoʻq", preorder: "Buyurtmaga · 10 kun", preorderNote: "Hozir mavjud emas — buyurtma asosida 10 kunda tayyorlaymiz", preorderAdded: "Buyurtmaga qoʻshildi: tayyorlash 10 kun", preorderCart: "Savatda buyurtma asosidagi buyumlar bor: buyurtma 10 kunda tayyor boʻladi.", showMore: (n, left) => `Yana ${n} ta koʻrsatish (${left})`, goCart: "Savatga oʻtish",
       m_yellow: "Sariq oltin", m_white: "Oq oltin", m_rose: "Qizil oltin", m_silver: "Kumush",
-      fMetal: "Metall", forBuyers: "Xaridorlarga", faq: "Savol-javob", aboutNav: "Zavod haqida", newShort: "Yangi", pending: "",
+      fMetal: "Metall", forBuyers: "Xaridorlarga", faq: "Savol-javob", aboutNav: "Biz haqimizda", newShort: "Yangi", pending: "",
       months: ["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"],
       // главная
       kicker: "Yangi kolleksiya 2026", heroTitle: "Sifat, zamonaviy ijroda namoyon",
@@ -82,16 +94,16 @@
       collText: "Har kuni taqish uchun yumshoq shakllar: uzuklar, bilaguzuklar va zanjirlar bitta uslubda.",
       factory: "Bizning zavod",
       factoryText: "25 yildan ortiq tajriba, zamonaviy texnologiyalar va zargarlik sanʼatiga eʼtibor. Har bir buyum ishlab chiqarishdan tortib vitrinagacha nazoratdan oʻtadi.",
-      statYears: "yillik tajriba", statProbe: "oltin proba", statCert: "sertifikatlangan", aboutFactory: "Zavod haqida",
+      statYears: "yillik tajriba", statOrigin: "tariximiz boshlangan yil", statBrand: "Oʻzbekistonda SOFIZAR", aboutFactory: "SOFIZAR tarixi",
       empty: "Hech narsa topilmadi. Boshqa soʻz bilan qidirib koʻring.",
-      b: [["Oʻz ishlab chiqarishimiz", "Sifat kafolati"], ["Oltin 585", "Barcha mahsulotlar sertifikatlangan"],
+      b: [["Oʻz ishlab chiqarishimiz", "Har bir detalga eʼtibor"], ["Oltin 585", "Zamonaviy texnologiyalar"],
           ["Yetkazib berish", "Oʻzbekiston boʻylab"], ["Sovgʻa qadoqlash", "Har bir buyurtma uchun"], ["Qulay toʻlov", "Naqd va karta orqali"]],
       // корзина
       cartTitle: "Savat", cartSub: (n, s) => `${n} ta mahsulot, ${s}`, cartEmptySub: "Savatingiz hozircha boʻsh",
       continueShop: "Xaridni davom ettirish", toFav: "Sevimlilarga", remove: "Oʻchirish", removed: "Savatdan olib tashlandi", undo: "Qaytarish",
       removeOne: "Savatdan bir dona olib tashlash",
       qty: "Soni", receive: "Qabul qilish usuli", pickup: "Doʻkondan olib ketish", pickupNote: "Bepul, ertaga tayyor",
-      courier: "Kuryer orqali", courierNote: "Toshkent boʻylab, 1–2 kun", pickStore: "Doʻkon", storeMain: "SOFIZAR, Toshkent markaziy doʻkoni",
+      courier: "Kuryer orqali", courierNote: "Toshkent boʻylab, 1–2 kun", pickStore: "Doʻkon", storeMain: "SOFIZAR, Chorsu filiali",
       address: "Manzil", addressPh: "Koʻcha, uy, xonadon",
       summary: "Buyurtma", subtotal: "Mahsulotlar", discount: "Chegirma", deliveryCost: "Yetkazib berish", free: "Bepul", total: "Jami",
       promo: "Promokod", promoPh: "Masalan, SOFIZAR10", apply: "Qoʻllash", promoOk: "Promokod qoʻllandi: −10%", promoBad: "Bunday promokod yoʻq. Tekshirib qayta kiriting.",
@@ -122,6 +134,12 @@
       logoutDemo: "Namoyish rejimida chiqish oʻchirilgan",
     },
     ru: {
+      branchDetails: "Адрес и часы работы уточняйте по телефону.",
+      officeAddress: "Узбекистан, город Ташкент, Алмазарский район, ул. Чукурскай, 49",
+      taxId: "ИНН",
+      mainOffice: "Главный офис",
+      chorsuBranch: "Филиал Чорсу",
+      callCenter: "Единый колл-центр",
       backTop: "Наверх",
       chooseRegion: "Выберите регион", stores: "Магазины", delivery: "Доставка", payment: "Способы оплаты", warranty: "Гарантия",
       about: "О нас", contact: "Контакты", searchLabel: "Поиск", searchPh: "Кольцо, серьги, цепь...",
@@ -129,13 +147,13 @@
       c_rings: "Кольца", c_earrings: "Серьги", c_bracelets: "Браслеты", c_chains: "Цепи",
       c_pendants: "Подвески", c_sets: "Комплекты", c_gifts: "Подарки",
       newItems: "Новинки", sales: "Акции", info: "Информация",
-      footerAbout: "Jewelry Factory, Узбекистан. Украшения из золота.",
+      footerAbout: "SOFIZAR — ювелирный бренд Узбекистана. Более 25 лет опыта и современные технологии.",
       demo: "",
       p1: "Кольцо-переплетение", p2: "Серьги-капли", p3: "Цепь с подвеской-каплей", p4: "Браслет-цепь",
       gold: "Золото 585", items: "шт.", sum: "сум", size: "Размер",
       addFav: "Добавлено в избранное", delFav: "Убрано из избранного", addCart: "Добавлено в корзину", outOfStock: "Нет в наличии", preorder: "Под заказ · 10 дней", preorderNote: "Нет в наличии — изготовим под заказ за 10 дней", preorderAdded: "Добавлено под заказ: изготовление 10 дней", preorderCart: "В корзине есть изделия под заказ: заказ будет готов через 10 дней.", showMore: (n, left) => `Показать ещё ${n} (осталось ${left})`, goCart: "Перейти в корзину",
       m_yellow: "Жёлтое золото", m_white: "Белое золото", m_rose: "Красное золото", m_silver: "Серебро",
-      fMetal: "Металл", forBuyers: "Покупателям", faq: "Вопросы и ответы", aboutNav: "О заводе", newShort: "Новинки", pending: "",
+      fMetal: "Металл", forBuyers: "Покупателям", faq: "Вопросы и ответы", aboutNav: "О нас", newShort: "Новинки", pending: "",
       months: ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"],
       kicker: "Новая коллекция 2026", heroTitle: "Качество в современном исполнении",
       heroSub: "Украшения из золота 585. Каждое создано на нашем собственном заводе.",
@@ -154,15 +172,15 @@
       collText: "Мягкие формы на каждый день: кольца, браслеты и цепи в одном стиле.",
       factory: "Наш завод",
       factoryText: "Более 25 лет опыта, современные технологии и внимание к ювелирному мастерству. Каждое изделие проходит контроль от производства до витрины.",
-      statYears: "лет опыта", statProbe: "проба золота", statCert: "сертифицировано", aboutFactory: "О заводе",
+      statYears: "лет опыта", statOrigin: "начало нашей истории", statBrand: "SOFIZAR в Узбекистане", aboutFactory: "История SOFIZAR",
       empty: "Ничего не нашлось. Попробуйте другое слово.",
-      b: [["Собственное производство", "Гарантия качества"], ["Золото 585", "Все изделия сертифицированы"],
+      b: [["Собственное производство", "Внимание к деталям"], ["Золото 585", "Современные технологии"],
           ["Доставка", "По всему Узбекистану"], ["Подарочная упаковка", "К каждому заказу"], ["Удобная оплата", "Наличными и картой"]],
       cartTitle: "Корзина", cartSub: (n, s) => `${n} шт. на ${s}`, cartEmptySub: "В корзине пока ничего нет",
       continueShop: "Продолжить покупки", toFav: "В избранное", remove: "Удалить", removed: "Убрано из корзины", undo: "Вернуть",
       removeOne: "Убрать одну штуку из корзины",
       qty: "Количество", receive: "Способ получения", pickup: "Самовывоз из магазина", pickupNote: "Бесплатно, будет готово завтра",
-      courier: "Курьером", courierNote: "По Ташкенту, 1–2 дня", pickStore: "Магазин", storeMain: "SOFIZAR, центральный магазин в Ташкенте",
+      courier: "Курьером", courierNote: "По Ташкенту, 1–2 дня", pickStore: "Магазин", storeMain: "SOFIZAR, филиал Чорсу",
       address: "Адрес", addressPh: "Улица, дом, квартира",
       summary: "Ваш заказ", subtotal: "Товары", discount: "Скидка", deliveryCost: "Доставка", free: "Бесплатно", total: "Итого",
       promo: "Промокод", promoPh: "Например, SOFIZAR10", apply: "Применить", promoOk: "Промокод применён: −10%", promoBad: "Такого промокода нет. Проверьте и введите снова.",
@@ -192,6 +210,12 @@
       logoutDemo: "В демо-режиме выход отключён",
     },
     en: {
+      branchDetails: "Please call to confirm the address and opening hours.",
+      officeAddress: "49 Chuqursoy Street, Olmazor District, Tashkent, Uzbekistan",
+      taxId: "Tax ID",
+      mainOffice: "Head office",
+      chorsuBranch: "Chorsu branch",
+      callCenter: "Central call center",
       backTop: "Back to top",
       chooseRegion: "Choose a region", stores: "Stores", delivery: "Delivery", payment: "Payment", warranty: "Warranty",
       about: "About us", contact: "Contact", searchLabel: "Search", searchPh: "Ring, earrings, chain...",
@@ -199,13 +223,13 @@
       c_rings: "Rings", c_earrings: "Earrings", c_bracelets: "Bracelets", c_chains: "Chains",
       c_pendants: "Pendants", c_sets: "Sets", c_gifts: "Gifts",
       newItems: "New arrivals", sales: "Offers", info: "Information",
-      footerAbout: "Jewelry Factory, Uzbekistan. Gold jewelry.",
+      footerAbout: "SOFIZAR is a jewelry brand from Uzbekistan, bringing together over 25 years of experience and modern technology.",
       demo: "",
       p1: "Twist ring", p2: "Drop hoop earrings", p3: "Drop pendant necklace", p4: "Chain bracelet",
       gold: "585 gold", items: "items", sum: "UZS", size: "Size",
       addFav: "Added to favorites", delFav: "Removed from favorites", addCart: "Added to bag", outOfStock: "Out of stock", preorder: "Made to order · 10 days", preorderNote: "Out of stock — made to order in 10 days", preorderAdded: "Added as a pre-order: made in 10 days", preorderCart: "Your bag has made-to-order pieces: the order will be ready in 10 days.", showMore: (n, left) => `Show ${n} more (${left} left)`, goCart: "Go to bag",
       m_yellow: "Yellow gold", m_white: "White gold", m_rose: "Rose gold", m_silver: "Silver",
-      fMetal: "Metal", forBuyers: "Customer info", faq: "FAQ", aboutNav: "About the factory", newShort: "New in", pending: "",
+      fMetal: "Metal", forBuyers: "Customer info", faq: "FAQ", aboutNav: "About us", newShort: "New in", pending: "",
       months: ["January","February","March","April","May","June","July","August","September","October","November","December"],
       kicker: "New collection 2026", heroTitle: "Quality in a modern form",
       heroSub: "Jewelry in 585 gold. Every piece is made at our own factory.",
@@ -224,15 +248,15 @@
       collText: "Soft shapes for every day: rings, bracelets and chains in one style.",
       factory: "Our factory",
       factoryText: "Over 25 years of experience, modern technology and care for the jeweler's craft. Every piece is checked from production to the showcase.",
-      statYears: "years of experience", statProbe: "gold hallmark", statCert: "certified", aboutFactory: "About the factory",
+      statYears: "years of experience", statOrigin: "our story began", statBrand: "SOFIZAR in Uzbekistan", aboutFactory: "The SOFIZAR story",
       empty: "Nothing found. Try another word.",
-      b: [["Own production", "Quality guarantee"], ["585 gold", "Every piece is certified"],
+      b: [["Own production", "Attention to detail"], ["585 gold", "Modern technology"],
           ["Delivery", "Across Uzbekistan"], ["Gift wrapping", "With every order"], ["Easy payment", "Cash or card"]],
       cartTitle: "Bag", cartSub: (n, s) => `${n} items, ${s}`, cartEmptySub: "Your bag is empty for now",
       continueShop: "Continue shopping", toFav: "Save to favorites", remove: "Remove", removed: "Removed from bag", undo: "Undo",
       removeOne: "Remove one from bag",
       qty: "Quantity", receive: "How to receive", pickup: "Pick up in store", pickupNote: "Free, ready tomorrow",
-      courier: "Courier", courierNote: "Within Tashkent, 1–2 days", pickStore: "Store", storeMain: "SOFIZAR flagship store, Tashkent",
+      courier: "Courier", courierNote: "Within Tashkent, 1–2 days", pickStore: "Store", storeMain: "SOFIZAR, Chorsu branch",
       address: "Address", addressPh: "Street, building, apartment",
       summary: "Your order", subtotal: "Items", discount: "Discount", deliveryCost: "Delivery", free: "Free", total: "Total",
       promo: "Promo code", promoPh: "For example, SOFIZAR10", apply: "Apply", promoOk: "Promo code applied: −10%", promoBad: "This promo code doesn't exist. Check it and try again.",
@@ -427,7 +451,7 @@
       ".gallery > *", ".pd-info > :not(.pd-head, .pd-tabs)", ".pd-tabs > .acc",
       ".cart-main > .panel", ".cart-side > .summary", ".recs > h2", "#cartEmpty > .panel",
       ".acc-nav", ".acc-pane > :not(:has(.products))", ".acc-pane > .panel > .panel-title",
-      ".info-nav", ".info-sec", ".about-intro > *", ".process > .step", ".quality", ".cta-band",
+      ".info-nav", ".info-sec", ".about-lead > *", ".about-section-head > *", ".about-timeline > li", ".about-history-outro", ".about-chapter > *", ".about-documents > *", ".cta-band",
     ].join(", ");
     const observedPages = new WeakSet();
     const observer = new IntersectionObserver((entries) => {
@@ -487,11 +511,11 @@
       </label>
       <nav aria-label="Info">
         <a href="${href("stores")}" data-i18n="stores"></a><a href="${href("delivery")}" data-i18n="delivery"></a>
-        <a href="${href("payment")}" data-i18n="payment"></a><a href="${href("warranty")}" data-i18n="warranty"></a>
+        <a href="${href("payment")}" data-i18n="payment"></a>
         <a href="${href("about")}" data-i18n="about"></a><a href="${href("faq")}" data-i18n="faq"></a>
       </nav>
       <div class="topbar-end">
-        <span class="phone"><svg class="ico"><use href="#i-phone"/></svg><span>+998 55 500-00-00</span></span>
+        <a class="phone" href="tel:${CONTACTS.callCenter.tel}" aria-label="${esc(t("callCenter"))}"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>${CONTACTS.callCenter.display}</span></a>
         <div class="lang" role="group" aria-label="Til / Язык / Language">
           <button data-lang="uz">UZ</button><button data-lang="ru">RU</button><button data-lang="en">EN</button>
         </div>
@@ -529,12 +553,16 @@
           <li><a href="${href("catalog-sale")}" data-i18n="sales"></a></li></ul></div>
         <div><h3 data-i18n="forBuyers"></h3><ul>
           <li><a href="${href("about")}" data-i18n="aboutNav"></a></li><li><a href="${href("delivery")}" data-i18n="delivery"></a></li>
-          <li><a href="${href("payment")}" data-i18n="payment"></a></li><li><a href="${href("warranty")}" data-i18n="warranty"></a></li>
+          <li><a href="${href("payment")}" data-i18n="payment"></a></li>
           <li><a href="${href("faq")}" data-i18n="faq"></a></li></ul></div>
         <div><h3 data-i18n="account"></h3><ul>
           <li><a href="${href("orders")}" data-i18n="orders"></a></li><li><a href="${href("favorites")}" data-i18n="favs"></a></li>
           <li><a href="${href("bonus")}" data-i18n="bonus"></a></li><li><a href="${href("cart")}" data-i18n="cart"></a></li></ul></div>
-        <div><h3 data-i18n="contact"></h3><ul><li>+998 55 500-00-00</li><li>sofizar.uz</li><li><a href="${href("stores")}" data-i18n="stores"></a></li></ul></div>
+        <div class="footer-contact"><h3 data-i18n="contact"></h3><ul>
+          <li><small data-i18n="callCenter"></small><a class="contact-number" data-contact-phone="callCenter"></a></li>
+          <li><small data-i18n="chorsuBranch"></small><a class="contact-number" data-contact-phone="chorsu"></a></li>
+          <li><small data-i18n="mainOffice"></small><a data-office-map target="_blank" rel="noopener" data-i18n="officeAddress"></a></li>
+        </ul></div>
       </div>
       <div class="fineprint"><span>© 2026 SOFIZAR</span><span data-i18n="demo"></span></div>
     </div></footer>
@@ -752,6 +780,7 @@
   /* ---------- Язык ---------- */
   function applyLang() {
     document.documentElement.lang = state.lang;
+    $(".topbar .phone")?.setAttribute("aria-label", t("callCenter") + ": " + CONTACTS.callCenter.display);
     renderRegion();
     $$("[data-i18n]").forEach((el) => { const v = T[state.lang][el.dataset.i18n]; if (typeof v === "string") el.textContent = v; });
     $$("[data-i18n-ph]").forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
@@ -1273,6 +1302,13 @@
     $("#chrome-top").outerHTML = chromeTop();
     $("#chrome-bottom").outerHTML = chromeBottom();
     $$("[data-href]").forEach((el) => { el.href = href(el.dataset.href); });
+    $$("[data-contact-phone]").forEach((link) => {
+      const phone = CONTACTS[link.dataset.contactPhone];
+      if (!phone) return;
+      link.href = "tel:" + phone.tel;
+      link.textContent = phone.display;
+    });
+    $$("[data-office-map]").forEach((link) => { link.href = CONTACTS.officeMap; });
 
     $("#regionSelect").addEventListener("change", (event) => {
       const code = event.target.value;
@@ -1330,7 +1366,7 @@
     syncBadges();
   }
 
-  window.SZ = { SPA, T, t, CATALOG, PRODUCTS, MODELS, CATS, METALS, byId, state, store, money, grams, sizeLabel, spec, catName, date, esc, searchKey, href, pageOf, onRoute, extend, $, $$, toast, fadeSection,
+  window.SZ = { SPA, CONTACTS, T, t, CATALOG, PRODUCTS, MODELS, CATS, METALS, byId, state, store, money, grams, sizeLabel, spec, catName, date, esc, searchKey, href, pageOf, onRoute, extend, $, $$, toast, fadeSection,
     addToCart, removeOneFromCart, toggleFav, saveCart, cartCount, syncBadges, productCard, renderProductCards, onChange: (fn) => listeners.push(fn), applyLang, route };
 
   mount();
