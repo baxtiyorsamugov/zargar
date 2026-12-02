@@ -33,7 +33,7 @@
       thSize: "Size", thDiam: "Diameter, mm", thLen: "Length", thFits: "Fits", fitS: "Slim finger / wrist", fitM: "Average", fitL: "Wide", },
   });
 
-  const local = { id: 1, size: null };
+  const local = { id: 1, size: null, weight: null };
   let renderedGallery;
   let renderedSizes;
   const cur = () => byId(local.id) || PRODUCTS[0];
@@ -47,7 +47,12 @@
     addButton.classList.toggle("added", state.addedProducts.has(p.id));
     count.hidden = quantity === 0;
     $("[data-i18n=addToCart]", addButton).textContent = t("addToCart");
-    const note = $("#pdPreorder", root); note.hidden = !p.preorder; note.textContent = p.preorder ? t("preorderNote") : "";
+    // что получит покупатель: изделие из наличия (вес и цена из 1С) или предзаказ
+    const o = SZ.offer(p, local.size ?? (p.sizes ? undefined : null), local.weight);
+    const chosen = !p.sizes || local.size != null;
+    const isPre = chosen ? o.type === "preorder" : p.preorder;
+    const note = $("#pdPreorder", root); note.hidden = !isPre;
+    note.textContent = !isPre ? "" : p.sizes && local.size != null ? t("preorderSizeNote", sizeLabel(p, local.size)) : t("preorderNote");
     count.textContent = quantity;
     addButton.setAttribute("aria-label", t("addToCart") + (quantity ? " · " + t("cart") + ": " + quantity : ""));
     removeButton.hidden = quantity === 0;
@@ -68,7 +73,17 @@
     $("#pdTags", root).innerHTML = `<span class="pill pill-ready">${t("m_" + p.metal)} ${p.probe}</span>`;
     $("#pdName", root).textContent = t(p.key);
     $("#pdSku", root).textContent = `${t("sku")}: ${p.sku}`;
-    $("#pdPrice", root).innerHTML = `<b>${money(p.price)}</b>${p.old ? `<s>${money(p.old)}</s><span class="save">−${money(p.old - p.price)}</span>` : ""}`;
+    const shownPrice = chosen ? o.price : p.price;
+    $("#pdPrice", root).innerHTML = `<b>${!chosen && p.priceMax > p.price ? t("priceFrom", money(shownPrice)) : money(shownPrice)}</b>${p.old ? `<s>${money(p.old)}</s><span class="save">−${money(p.old - p.price)}</span>` : ""}`;
+
+    // несколько изделий разного веса в наличии — покупатель выбирает вес (по умолчанию самое лёгкое)
+    const wb = $("#pdWeightBlock", root);
+    const ws = chosen && o.type === "stock" && o.variants ? o.variants : [];
+    wb.hidden = ws.length < 2;
+    if (ws.length >= 2) {
+      $("#pdWeightLabel", root).textContent = t("weightLabel");
+      $("#pdWeights", root).innerHTML = ws.map((v) => `<button class="size-chip weight-chip" role="radio" aria-checked="${v.w === o.weight}" data-weight="${v.w}">${grams(v.w)}<small>${money(v.price)}</small></button>`).join("");
+    }
 
     $("#pdMetalName", root).textContent = `${t("m_" + p.metal)} ${p.probe}`;
     $("#pdMetals", root).innerHTML = siblings.map((s) => `<a class="mswatch metal-${s.metal} ${s.id === p.id ? "is-on" : ""}" href="${href("product-" + s.id)}" aria-label="${t("m_" + s.metal)} ${s.probe}" aria-current="${s.id === p.id}">
@@ -79,7 +94,10 @@
     if (hasSizes) {
       $("#pdSizeLabel", root).textContent = p.unit ? t("sizeLen") : t("sizeRing");
       if (renderedSizes !== galleryKey) {
-        $("#pdSizes", root).innerHTML = p.sizes.map((s) => `<button class="size-chip" role="radio" aria-checked="${local.size === s}" data-size="${s}">${sizeLabel(p, s)}</button>`).join("");
+        $("#pdSizes", root).innerHTML = p.sizes.map((s) => {
+          const pre = !(p.sizeInfo?.[s]?.stock > 0) && (p.sizeInfo || p.sizeFromComment);
+          return `<button class="size-chip${pre ? " is-preorder" : ""}" role="radio" aria-checked="${local.size === s}" data-size="${s}"${pre ? ` title="${esc(t("sizePreorder"))}"` : ""}>${sizeLabel(p, s)}</button>`;
+        }).join("");
         renderedSizes = galleryKey;
       } else {
         $$("#pdSizes .size-chip", root).forEach((button) => {
@@ -93,7 +111,7 @@
     const desc = t("d_" + p.key) || "";
     $("#pdDesc", root).textContent = desc;
     $("#pdDesc", root).closest("details").hidden = !desc;
-    const rows = [[t("spCat"), t("c_" + p.cat)], [t("spMetal"), t("m_" + p.metal)], [t("spProbe"), p.probe], [t("spWeight"), "≈ " + grams(p.w)],
+    const rows = [[t("spCat"), t("c_" + p.cat)], [t("spMetal"), t("m_" + p.metal)], [t("spProbe"), p.probe], [t("spWeight"), chosen && o.weight ? grams(o.weight) : "≈ " + grams(p.w)],
       ...(hasSizes ? [[t("spSizes"), p.sizes.map((s) => sizeLabel(p, s)).join(", ")]] : []), [t("sku"), p.sku], [t("spMaker"), t("maker")]];
     $("#pdSpec", root).innerHTML = rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
 
@@ -105,15 +123,17 @@
   onRoute((r) => {
     if (!r.startsWith("product-")) return;
     const found = byId(r.slice(8)) || PRODUCTS[0];
-    if (found.id !== local.id) local.size = null;
+    if (found.id !== local.id) { local.size = null; local.weight = null; }
     local.id = found.id;
     $("#pdSizeErr", root).hidden = true;
     render();
   });
 
   root.addEventListener("click", (e) => {
+    const wt = e.target.closest(".weight-chip");
+    if (wt) { local.weight = +wt.dataset.weight; render(); return; }
     const sz = e.target.closest(".size-chip");
-    if (sz) { local.size = +sz.dataset.size; $("#pdSizeErr", root).hidden = true; render(); }
+    if (sz) { local.size = +sz.dataset.size; local.weight = null; $("#pdSizeErr", root).hidden = true; render(); }
   });
   addButton.addEventListener("click", () => {
     const p = cur();
@@ -121,7 +141,7 @@
       const err = $("#pdSizeErr", root); err.textContent = t("pickSize"); err.hidden = false;
       $("#pdSizes .size-chip", root)?.focus(); return;
     }
-    addToCart(p.id, local.size ?? undefined);
+    addToCart(p.id, local.size ?? undefined, local.weight ?? undefined);
   });
   removeButton.addEventListener("click", () => {
     const restoreFocus = document.activeElement === removeButton;

@@ -97,7 +97,10 @@ try {
       id: p.id, article: p.article, name: p.name, product_type: p.product_type, cat: p.cat, metal: p.metal,
       probe: p.probe, w: p.w, price: p.price, stock: p.stock, inStock: p.inStock, set_id: p.set_id,
       isNew: p.isNew, isBestseller: p.isBestseller, image: p.image,
-      sizes: p.sizes && p.sizes.map((s) => ({ value: s.value, stock: s.stock })),
+      priceMax: p.priceMax, preorderPrice: p.preorderPrice, priority: p.priority,
+      // размер: { value, size_id, stock, v: [[вес, остаток, цена], …] } — компактно, каталог 5+ тыс. товаров
+      sizes: p.sizes && p.sizes.map((s) => ({ value: s.value, size_id: s.size_id, stock: s.stock, v: s.variants.map((x) => [x.weight, x.stock, x.price]) })),
+      v: p.variants && p.variants.map((x) => [x.weight, x.stock, x.price]),
     })),
   };
   writeAtomic(join(cfg.outDir, "catalog.js"), `window.SZ_CATALOG = ${JSON.stringify(slim)};\n`);

@@ -1,14 +1,14 @@
 # Полная выгрузка API 1С без Node.js (curl.exe): все страницы в api-samples/raw, фото — в frontend/data/img.
 # Потом: node sync.mjs --from ..\..\api-samples\raw  (на сервере с Node) — собирает catalog.json.
-param([int]$Images = 60, [switch]$Force, [switch]$All)
+param([int]$Images = 60, [switch]$Force, [switch]$All, [string]$Api = "v2")
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $cfg = @{}
 Get-Content (Join-Path $here ".env") -Encoding UTF8 | ForEach-Object { if ($_ -match '^\s*([A-Z_]+)\s*=\s*(.*)$') { $cfg[$matches[1]] = $matches[2].Trim() } }
 $root = Split-Path -Parent (Split-Path -Parent $here)
-$raw = Join-Path $root "api-samples\raw"; New-Item -ItemType Directory -Force -Path $raw | Out-Null
+$raw = Join-Path $root ("api-samples\raw" + $(if ($Api -eq "v2") { "-v2" } else { "" })); New-Item -ItemType Directory -Force -Path $raw | Out-Null
 $img = Join-Path $here "..\frontend\data\img"; New-Item -ItemType Directory -Force -Path $img | Out-Null
 $log = Join-Path $raw "_log.txt"; "=== $(Get-Date -Format s)" | Set-Content $log -Encoding UTF8
-$base = $cfg.BILLING_URL.TrimEnd('/')
+$base = ($cfg.BILLING_URL.TrimEnd('/')) -replace '/v[12]$', "/$Api"
 $auth = @("-u", "$($cfg.BILLING_USER):$($cfg.BILLING_PASSWORD)", "-H", "X-API-Token: $($cfg.BILLING_TOKEN)")
 function Get-Page($path, $file) {
   Start-Sleep -Milliseconds 1100   # лимит API: 60 запросов в минуту

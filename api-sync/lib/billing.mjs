@@ -34,13 +34,14 @@ export function createClient({ baseUrl, user, password, token }, { timeoutMs = 3
     return url.toString();
   }
 
-  async function request(path, params, extraHeaders = {}) {
+  // POST (только создание заказа) повторяется так же, как GET: 1С не создаст второй заказ с тем же order_id
+  async function request(path, params, extraHeaders = {}, { method = "GET", body } = {}) {
     const url = buildUrl(path, params);
     for (let attempt = 0; ; attempt++) {
       await throttle();
       let res;
       try {
-        res = await fetchImpl(url, { headers: { ...headers, ...extraHeaders }, signal: AbortSignal.timeout(timeoutMs) });
+        res = await fetchImpl(url, { method, body, headers: { ...headers, ...extraHeaders }, signal: AbortSignal.timeout(timeoutMs) });
       } catch (err) {
         if (attempt < retries) { await sleep(2000 * 2 ** attempt); continue; }
         throw new BillingError(`Нет связи с API: ${err.cause?.code || err.message}`, { url });
@@ -101,6 +102,14 @@ export function createClient({ baseUrl, user, password, token }, { timeoutMs = 3
 
   return {
     health: () => getJson("/health"),
+    // заказ: ответ возвращаем как есть (201/200/400/409/500) — разбирает lib/orders.mjs
+    postOrder: async (order) => {
+      const { res } = await request("/orders", {}, { "Content-Type": "application/json; charset=utf-8" }, { method: "POST", body: JSON.stringify(order) });
+      const text = await res.text().catch(() => "");
+      let json = null; try { json = text ? JSON.parse(text.replace(/^\uFEFF/, "")) : null; } catch {}
+      return { status: res.status, body: json };
+    },
+    orderStatus: (orderId) => getJson(`/orders/${encodeURIComponent(orderId)}`),
     categories: (o) => getAll("/categories", o),
     sets: (o) => getAll("/sets", o),
     products: (o) => getAll("/products", o),
