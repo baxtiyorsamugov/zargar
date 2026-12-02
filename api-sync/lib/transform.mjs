@@ -69,17 +69,30 @@ export function buildCatalog({ categories = [], sets = [], products = [], prices
     let metal = Number(p.fineness) === 925 ? "silver" : COLOR_TO_METAL[norm(p.color)] || null;
     if (!metal) warn("UNKNOWN_COLOR", { item_id: p.item_id, color: p.color });
 
-    const rows = stockByItem.get(p.item_id) || [];
-    const sized = rows.filter((r) => r.size_id);
-    const sizes = sized
-      .map((r) => ({ size_id: r.size_id, sku: r.sku, value: sizeFromSku(r.sku, p.article), stock: Number(r.quantity) || 0 }))
+    // API v2: позиция остатка = товар + размер + вес, у каждой своя готовая цена.
+    // В v1 веса и цены в строках нет — тогда позиция одна, цена по среднему весу.
+    const rows = (stockByItem.get(p.item_id) || []).filter((r) => {
+      if (r.weight !== undefined && !(Number(r.weight) > 0 && Number(r.price) > 0)) { warn("NO_PRICE_POSITION", { item_id: p.item_id, sku: r.sku }); return false; }
+      return true;
+    });
+    const variant = (r) => ({ weight: r.weight !== undefined ? Number(r.weight) : null, stock: Number(r.quantity) || 0,
+      price: r.price !== undefined ? Number(r.price) : itemPrice(group.price_per_gram, p.avg_weight) });
+    const bySize = new Map();
+    for (const r of rows.filter((r) => r.size_id)) {
+      if (!bySize.has(r.size_id)) bySize.set(r.size_id, { size_id: r.size_id, sku: r.sku, value: sizeFromSku(r.sku, p.article), variants: [] });
+      bySize.get(r.size_id).variants.push(variant(r));
+    }
+    const sizes = [...bySize.values()]
       .filter((s) => {
         if (s.value === null) warn("BAD_SKU", { item_id: p.item_id, sku: s.sku, article: p.article });
         return s.value !== null;
       })
+      .map((s) => ({ ...s, variants: s.variants.sort((a, b) => (a.weight ?? 0) - (b.weight ?? 0)), stock: s.variants.reduce((n, v) => n + v.stock, 0) }))
       .sort((a, b) => Number(a.value) - Number(b.value));
-    const noSizeStock = rows.filter((r) => !r.size_id).reduce((n, r) => n + (Number(r.quantity) || 0), 0);
-    const totalStock = sizes.reduce((n, s) => n + s.stock, 0) + noSizeStock;
+    const noSize = rows.filter((r) => !r.size_id).map(variant).sort((a, b) => (a.weight ?? 0) - (b.weight ?? 0));
+    const totalStock = sizes.reduce((n, s) => n + s.stock, 0) + noSize.reduce((n, v) => n + v.stock, 0);
+    const available = [...sizes.flatMap((s) => s.variants), ...noSize].filter((v) => v.stock > 0);
+    const preorderPrice = itemPrice(group.price_per_gram, p.avg_weight); // цена предзаказа: цена за грамм × средний вес
 
     out.push({
       id: p.item_id,
@@ -96,11 +109,16 @@ export function buildCatalog({ categories = [], sets = [], products = [], prices
       w: Number(p.avg_weight),
       price_group_id: p.price_group_id,
       price_per_gram: Number(group.price_per_gram),
-      price: itemPrice(group.price_per_gram, p.avg_weight),
+      // в наличии — самая низкая цена среди изделий в наличии («от …»), иначе — цена предзаказа
+      price: available.length ? Math.min(...available.map((v) => v.price)) : preorderPrice,
+      priceMax: available.length ? Math.max(...available.map((v) => v.price)) : preorderPrice,
+      preorderPrice,
       currency: "UZS",
       sizes: sizes.length ? sizes : null,
+      variants: noSize.length ? noSize : null, // позиции товара без размера
       stock: totalStock,
       inStock: totalStock > 0,
+      priority: Number(p.priority) || 0,
       set_id: setByItem.get(p.item_id)?.id ?? null,
       isNew: !!p.is_new,
       isBestseller: !!p.is_bestseller,

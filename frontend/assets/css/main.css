@@ -1416,3 +1416,10 @@ html[data-tab-focus] .price-inputs input:focus { border-color: var(--champagne-g
 
 /* товар без фото из 1С: монограмма-заглушка */
 .media-slot img[src$="sofizar/monogram.webp"] { object-fit: contain; padding: 30%; opacity: .28; background: var(--champagne); }
+
+/* размеры без остатка — под заказ; выбор веса изделия (API 1С v2) */
+.size-chip.is-preorder { border-style: dashed; color: var(--ink-soft); }
+.weight-chip { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; line-height: 1.15; padding-block: 8px; }
+.weight-chip small { font-size: var(--fs-xs); color: var(--ink-soft); font-weight: 500; }
+.cl-weight { display: block; font-size: var(--fs-xs); color: var(--ink-soft); }
+.cl-gone { display: block; margin-top: 4px; font-size: var(--fs-xs); color: var(--champagne-gold); font-weight: 600; }

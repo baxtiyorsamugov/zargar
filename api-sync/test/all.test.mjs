@@ -92,3 +92,80 @@ test("цвета 1С от 29.11: комбинированное золото", (
   assert.equal(COLOR_TO_METAL["желто белый"], "yellow");
   assert.equal(COLOR_TO_METAL["белый"], "white");
 });
+
+test("API v2: остатки по весу, цена позиции, «цена от», предзаказ, priority", () => {
+  const G = "g1", I = "i1", S17 = "s17", S18 = "s18";
+  const c = buildCatalog({
+    categories: [], sets: [],
+    prices: [{ id: G, name: "1", price_per_gram: 950000 }],
+    products: [{ item_id: I, article: "SZ-1", name: "SZ-1 Кольцо (585,5)", product_type: "Кольцо", color: "Красный", fineness: 585,
+      avg_weight: 3.15, price_group_id: G, is_active: true, is_new: false, is_bestseller: false, priority: 120, image_updated_at: null }],
+    stock: [
+      { item_id: I, size_id: S17, weight: 3.3, sku: "SZ-1-17.0", quantity: 2, price: 3135000 },
+      { item_id: I, size_id: S17, weight: 3.2, sku: "SZ-1-17.0", quantity: 1, price: 3040000 },
+      { item_id: I, size_id: S18, weight: 3.4, sku: "SZ-1-18.0", quantity: 0, price: 3230000 },
+      { item_id: I, size_id: S18, weight: 0, sku: "SZ-1-18.0", quantity: 1, price: 0 },
+    ],
+  });
+  const p = c.products[0];
+  assert.equal(p.priority, 120);
+  assert.equal(p.price, 3040000, "цена «от» — самая низкая среди изделий в наличии");
+  assert.equal(p.priceMax, 3135000);
+  assert.equal(p.preorderPrice, 2992500, "предзаказ: 950 000 × 3,15");
+  assert.deepEqual(p.sizes.map((s) => [s.value, s.stock, s.variants.map((v) => [v.weight, v.stock, v.price])]),
+    [["17.0", 3, [[3.2, 1, 3040000], [3.3, 2, 3135000]]], ["18.0", 0, [[3.4, 0, 3230000]]]]);
+  assert.equal(p.stock, 3);
+  assert.ok(c.warnings.some((w) => w.code === "NO_PRICE_POSITION"), "позиция с весом 0 не продаётся");
+});
+
+import { buildOrders, validateOrder, interpretResponse, sendOrders } from "../lib/orders.mjs";
+
+const INFO = { id: "WEB-10045", customer: { name: "Иванова Анна", phone: "+998901234567" }, delivery: { method: "pickup" }, payment: { method: "cash", status: "unpaid" } };
+
+test("заказы v2: смешанная корзина → два заказа, суммы как в документе 1С", () => {
+  const orders = buildOrders([
+    { item_id: "A", size_id: "s17", size: 17, weight: 3.3, quantity: 1, price: 3135000, type: "stock" },
+    { item_id: "A", size_id: "s17", size: 17, weight: 3.3, quantity: 1, price: 3135000, type: "stock" }, // та же позиция → quantity 2
+    { item_id: "A", size_id: "s17", size: 17, weight: 3.2, quantity: 1, price: 3040000, type: "stock" },
+    { item_id: "B", size_id: "s18", size: 18, weight: null, quantity: 2, price: 2992500, type: "preorder" },
+  ], INFO);
+  assert.equal(orders.length, 2);
+  const [st, pre] = orders;
+  assert.equal(st.order_type, "stock"); assert.equal(st.order_id, "WEB-10045-S");
+  assert.deepEqual(st.items, [
+    { item_id: "A", size_id: "s17", quantity: 2, price: 3135000, weight: 3.3 },
+    { item_id: "A", size_id: "s17", quantity: 1, price: 3040000, weight: 3.2 }]);
+  assert.equal(st.total, 9310000, "пример из документа: 9 310 000,00");
+  assert.equal(pre.order_type, "preorder"); assert.equal(pre.order_id, "WEB-10045-P");
+  assert.equal(pre.total, 5985000, "пример из документа: 5 985 000,00");
+  assert.ok(!("weight" in pre.items[0]), "в предзаказе weight не передаётся");
+  assert.deepEqual(validateOrder(st), []); assert.deepEqual(validateOrder(pre), []);
+});
+
+test("заказы v2: копейки без ошибок float и проверка формата", () => {
+  const [o] = buildOrders([{ item_id: "A", size_id: "", weight: 1.85, quantity: 3, price: 1956484.15, type: "stock" }], INFO);
+  assert.equal(o.total, 5869452.45);
+  assert.deepEqual(validateOrder(o), []);
+  const bad = { ...o, order_id: "заказ 1", total: 1, items: [{ item_id: "A", quantity: 0, price: 0 }] };
+  const e = validateOrder(bad).join(" | ");
+  for (const s of ["order_id", "quantity", "price > 0", "weight", "total"]) assert.match(e, new RegExp(s));
+});
+
+test("заказы v2: разбор ответов 1С", () => {
+  assert.deepEqual(interpretResponse(201, { duplicate: false }).ok, true);
+  assert.equal(interpretResponse(200, { duplicate: true }).duplicate, true);
+  const r = interpretResponse(409, { error: { code: "ITEMS_UNAVAILABLE", items: [
+    { index: 1, reason: "price_changed", price: 3230000 }, { index: 0, reason: "out_of_stock", available: 1 }, { index: 2, reason: "not_published" }] } });
+  assert.deepEqual(r.items.map((i) => i.action), ["reprice", "reduce", "remove"]);
+  assert.equal(interpretResponse(503, null).retry, true);
+});
+
+test("заказы v2: отправка повторяет при сбое с тем же order_id", async () => {
+  const seen = [];
+  let n = 0;
+  const client = { postOrder: async (o) => { seen.push(o.order_id); n++; if (n === 1) throw new Error("timeout"); return { status: 200, body: { order_id: o.order_id, duplicate: true, status: "accepted" } }; } };
+  const orders = buildOrders([{ item_id: "A", size_id: "", weight: 2, quantity: 1, price: 100, type: "stock" }], INFO);
+  const res = await sendOrders(client, orders);
+  assert.deepEqual(seen, ["WEB-10045-S", "WEB-10045-S"]);
+  assert.equal(res[0].result.ok, true); assert.equal(res[0].result.duplicate, true);
+});

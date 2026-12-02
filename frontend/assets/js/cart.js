@@ -9,7 +9,7 @@
 
   function totals() {
     let full = 0, price = 0;
-    state.cart.forEach((l) => { const p = byId(l.id); full += (p.old || p.price) * l.qty; price += p.price * l.qty; });
+    state.cart.forEach((l) => { const p = byId(l.id), unit = SZ.lineOffer(l).price; full += (p.old || unit) * l.qty; price += unit * l.qty; });
     const promoOff = local.promo ? price * PROMOS[local.promo] : 0;
     const delivery = local.receive === "courier" ? COURIER_FEE : 0;
     const total = price - promoOff + delivery;
@@ -17,7 +17,7 @@
   }
 
   function lineHTML(l, i) {
-    const p = byId(l.id);
+    const p = byId(l.id), o = SZ.lineOffer(l);
     const sizes = p.sizes ? `
       <label class="mini-field"><span>${t("size")}</span>
         <select data-size="${i}">${p.sizes.map((s) => `<option value="${s}" ${s === l.size ? "selected" : ""}>${sizeLabel(p, s)}</option>`).join("")}</select>
@@ -28,7 +28,9 @@
       <div class="cl-info">
         <a class="cl-name" href="${href("product-" + p.id)}">${t(p.key)}</a>
         <span class="p-meta">${spec(p)}</span>
-        ${p.preorder ? `<span class="cl-preorder">${t("preorder")}</span>` : ""}
+        ${o.weight ? `<span class="cl-weight">${t("lineWeight", grams(o.weight))}</span>` : ""}
+        ${o.type === "preorder" ? `<span class="cl-preorder">${t("preorder")}</span>` : ""}
+        ${o.gone ? `<span class="cl-gone">${t("lineGone")}</span>` : ""}
         <div class="cl-controls">
           ${sizes}
           <div class="stepper" role="group" aria-label="${esc(t("qty"))}">
@@ -39,7 +41,7 @@
         </div>
       </div>
       <div class="cl-side">
-        <span class="cl-price">${p.old ? `<s>${money(p.old * l.qty)}</s>` : ""}<b>${money(p.price * l.qty)}</b></span>
+        <span class="cl-price">${p.old ? `<s>${money(p.old * l.qty)}</s>` : ""}<b>${money(o.price * l.qty)}</b></span>
         <div class="cl-actions">
           <button class="icon-text" data-fav="${p.id}" aria-pressed="${state.favs.has(p.id)}"><svg class="ico"><use href="#i-heart"/></svg><span>${t("toFav")}</span></button>
           <button class="icon-text" data-remove="${i}"><svg class="ico"><use href="#i-trash"/></svg><span>${t("remove")}</span></button>
@@ -57,7 +59,7 @@
 
     $("#cartLines", root).innerHTML = state.cart.map(lineHTML).join("");
     // в заказе есть изделия под заказ — срок получения 10 дней вместо «завтра» / «1–2 дня»
-    const hasPreorder = state.cart.some((l) => SZ.byId(l.id)?.preorder);
+    const hasPreorder = state.cart.some((l) => SZ.lineOffer(l).type === "preorder");
     $("#cartPreorder", root).hidden = !hasPreorder;
     $("#cartPreorder", root).textContent = hasPreorder ? t("preorderCart") : "";
     $$("[data-href]", root).forEach((el) => { el.href = SZ.href(el.dataset.href); });
@@ -79,7 +81,11 @@
   // Количество, размер, удаление
   root.addEventListener("click", (e) => {
     const inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]"), rm = e.target.closest("[data-remove]");
-    if (inc) { state.cart[+inc.dataset.inc].qty++; saveCart(); }
+    if (inc) {
+      // изделий этого веса больше нет — следующее добавится другим весом или под заказ
+      const l = state.cart[+inc.dataset.inc], o = SZ.lineOffer(l);
+      if (o.type === "stock" && o.left != null && l.qty >= o.left) SZ.addToCart(l.id, l.size); else { l.qty++; saveCart(); }
+    }
     if (dec) { const l = state.cart[+dec.dataset.dec]; if (l.qty > 1) { l.qty--; saveCart(); } }
     if (rm) {
       const i = +rm.dataset.remove, [line] = state.cart.splice(i, 1);
@@ -90,8 +96,10 @@
   root.addEventListener("change", (e) => {
     const sel = e.target.closest("[data-size]"); if (!sel) return;
     const i = +sel.dataset.size, l = state.cart[i], size = +sel.value;
-    const twin = state.cart.findIndex((x, j) => j !== i && x.id === l.id && x.size === size);
-    if (twin >= 0) { state.cart[twin].qty += l.qty; state.cart.splice(i, 1); } else l.size = size;
+    // другой размер — другое изделие: подбираем вес в наличии или предзаказ
+    const o = SZ.offer(byId(l.id), size, null);
+    const twin = state.cart.findIndex((x, j) => j !== i && x.id === l.id && x.size === size && (x.type || "stock") === o.type && (x.weight ?? null) === (o.weight ?? null));
+    if (twin >= 0) { state.cart[twin].qty += l.qty; state.cart.splice(i, 1); } else Object.assign(l, { size, weight: o.weight, type: o.type });
     saveCart();
   });
 
@@ -135,12 +143,25 @@
     const orders = store.get("sz-orders", []);
     const id = "SZ-" + (24118 + orders.length);
     const s = totals();
-    orders.unshift({ id, date: new Date().toISOString(), status: "new", receive: local.receive, items: state.cart.map((l) => ({ ...l })), total: s.total });
+    // заказ в формате API 1С v2: корзина делится на «из наличия» и «предзаказ» (1С принимает их раздельно).
+    // Отправляет его сервер сайта; пока сервера нет — заказ сохраняется в браузере вместе с готовыми данными для 1С.
+    const apiOrders = window.SZOrders ? SZOrders.buildOrders(state.cart.map((l) => {
+      const p = byId(l.id), o = SZ.lineOffer(l);
+      return { item_id: p.id, size_id: o.sizeId, size: l.size, weight: o.weight, quantity: l.qty, price: o.price, type: o.type, sizeFromComment: !!p.sizeFromComment };
+    }), {
+      id: "WEB-" + id,
+      customer: { name: name.value.trim(), phone: "+" + phone.value.replace(/\D/g, "") },
+      delivery: local.receive === "courier" ? { method: "courier", address: ($("#addrInput", root)?.value || "").trim() } : { method: "pickup" },
+      payment: { method: "cash", status: "unpaid" },
+      comment: ($("#coComment", root)?.value || "").trim(),
+    }) : [];
+    orders.unshift({ id, date: new Date().toISOString(), status: "new", receive: local.receive, items: state.cart.map((l) => ({ ...l })), total: s.total,
+      api: apiOrders.map((o) => ({ ...o, errors: SZOrders.validateOrder(o) })) });
     store.set("sz-orders", orders);
     const bonus = store.get("sz-bonus-extra", []); bonus.unshift({ id, pts: s.bonus, date: new Date().toISOString() }); store.set("sz-bonus-extra", bonus);
     state.cart.splice(0); local.promo = null;
     $("#coStep", root).hidden = true; $("#coDone", root).hidden = false;
-    $("#coDoneText", root).textContent = t("doneText", id);
+    $("#coDoneText", root).textContent = apiOrders.length > 1 ? t("doneTextSplit", id) : t("doneText", id);
     $$("[data-href]", dlg).forEach((el) => { el.href = SZ.href(el.dataset.href); el.onclick = () => dlg.close(); });
     saveCart();
   });

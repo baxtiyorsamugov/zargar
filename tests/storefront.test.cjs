@@ -126,11 +126,14 @@ test("browser catalog keeps every product and the fields the storefront uses", (
   runInNewContext(script, context);
   const browser = JSON.parse(JSON.stringify(context.window.SZ_CATALOG.products)); // объекты из vm-контекста — в обычные
   assert.equal(browser.length, snapshot.products.length);
-  const FIELDS = ["id", "article", "name", "product_type", "cat", "metal", "probe", "w", "price", "stock", "inStock", "set_id", "isNew", "isBestseller", "image"];
+  const FIELDS = ["id", "article", "name", "product_type", "cat", "metal", "probe", "w", "price", "priceMax", "preorderPrice", "priority", "stock", "inStock", "set_id", "isNew", "isBestseller", "image"];
   browser.forEach((p, i) => {
     const src = snapshot.products[i];
     for (const k of FIELDS) assert.deepEqual(p[k], src[k], `${src.article}: ${k}`);
-    assert.deepEqual(p.sizes, src.sizes && src.sizes.map((s) => ({ value: s.value, stock: s.stock })), `${src.article}: sizes`);
+    // API v2: размер → изделия разного веса [вес, остаток, цена]
+    assert.deepEqual(p.sizes, src.sizes && src.sizes.map((s) => ({ value: s.value, size_id: s.size_id, stock: s.stock, v: s.variants.map((x) => [x.weight, x.stock, x.price]) })), `${src.article}: sizes`);
+    assert.deepEqual(p.v, src.variants && src.variants.map((x) => [x.weight, x.stock, x.price]), `${src.article}: variants`);
   });
-  assert.ok(Buffer.byteLength(script) < Buffer.byteLength(JSON.stringify(snapshot)) / 2, "browser catalog must stay compact");
+  // в v2 у размеров есть изделия по весу — каталог для браузера не больше 60% полного снимка
+  assert.ok(Buffer.byteLength(script) < Buffer.byteLength(JSON.stringify(snapshot)) * 0.6, "browser catalog must stay compact");
 });

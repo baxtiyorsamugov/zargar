@@ -72,7 +72,7 @@
       demo: "",
       p1: "Burama uzuk", p2: "Tomchi sirgʻalar", p3: "Tomchi marjonli zanjir", p4: "Zanjir bilaguzuk",
       gold: "Oltin 585", items: "ta", sum: "soʻm", size: "Razmer",
-      addFav: "Sevimlilarga qoʻshildi", delFav: "Sevimlilardan olib tashlandi", addCart: "Savatga qoʻshildi", outOfStock: "Sotuvda yoʻq", preorder: "Buyurtmaga · 10 kun", preorderNote: "Hozir mavjud emas — buyurtma asosida 10 kunda tayyorlaymiz", preorderAdded: "Buyurtmaga qoʻshildi: tayyorlash 10 kun", preorderCart: "Savatda buyurtma asosidagi buyumlar bor: buyurtma 10 kunda tayyor boʻladi.", showMore: (n, left) => `Yana ${n} ta koʻrsatish (${left})`, goCart: "Savatga oʻtish",
+      addFav: "Sevimlilarga qoʻshildi", delFav: "Sevimlilardan olib tashlandi", addCart: "Savatga qoʻshildi", outOfStock: "Sotuvda yoʻq", preorder: "Buyurtmaga · 10 kun", priceFrom: (s) => `${s} dan`, weightLabel: "Vazni va narxi", sizePreorder: "buyurtmaga", lineWeight: (w) => `vazni ${w}`, lineGone: "Bu vazndagi buyum qolmadi — boshqasini tanlang yoki buyurtma bering", preorderSizeNote: (s) => `Razmer ${s} — buyurtma asosida 10 kunda`, preorderNote: "Hozir mavjud emas — buyurtma asosida 10 kunda tayyorlaymiz", preorderAdded: "Buyurtmaga qoʻshildi: tayyorlash 10 kun", preorderCart: "Savatda buyurtma asosidagi buyumlar bor: buyurtma 10 kunda tayyor boʻladi.", showMore: (n, left) => `Yana ${n} ta koʻrsatish (${left})`, goCart: "Savatga oʻtish",
       m_yellow: "Sariq oltin", m_white: "Oq oltin", m_rose: "Qizil oltin", m_silver: "Kumush",
       fMetal: "Metall", forBuyers: "Xaridorlarga", faq: "Savol-javob", aboutNav: "Biz haqimizda", newShort: "Yangi", pending: "",
       months: ["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"],
@@ -113,7 +113,7 @@
       recommend: "Sizga yoqishi mumkin",
       coTitle: "Buyurtmani tasdiqlash", coName: "Ismingiz", coPhone: "Telefon", coPhoneHint: "Buyurtmani tasdiqlash uchun qoʻngʻiroq qilamiz",
       coPhoneErr: "Raqamni toʻliq kiriting: +998 va 9 ta raqam", coNameErr: "Ismingizni kiriting", coComment: "Izoh", coCommentPh: "Masalan, sovgʻa qadoqlash kerak",
-      cancel: "Bekor qilish", confirm: "Tasdiqlash", doneTitle: "Buyurtma qabul qilindi", doneText: (id) => `Buyurtma raqami ${id}. Menejer 15 daqiqa ichida qoʻngʻiroq qiladi.`,
+      cancel: "Bekor qilish", confirm: "Tasdiqlash", doneTitle: "Buyurtma qabul qilindi", doneTextSplit: (id) => `Buyurtma raqami ${id}. Mavjud buyumlar va buyurtma asosidagilar alohida rasmiylashtiriladi. Menejer 15 daqiqa ichida qoʻngʻiroq qiladi.`, doneText: (id) => `Buyurtma raqami ${id}. Menejer 15 daqiqa ichida qoʻngʻiroq qiladi.`,
       toOrders: "Buyurtmalarimga oʻtish", demoNote: "Namoyish: buyurtma faqat shu brauzerda saqlanadi.",
       // кабинет
       hello: (n) => `Salom, ${n}!`, accSub: "Buyurtmalar, bonuslar va shaxsiy maʼlumotlar bir joyda",
@@ -151,7 +151,7 @@
       demo: "",
       p1: "Кольцо-переплетение", p2: "Серьги-капли", p3: "Цепь с подвеской-каплей", p4: "Браслет-цепь",
       gold: "Золото 585", items: "шт.", sum: "сум", size: "Размер",
-      addFav: "Добавлено в избранное", delFav: "Убрано из избранного", addCart: "Добавлено в корзину", outOfStock: "Нет в наличии", preorder: "Под заказ · 10 дней", preorderNote: "Нет в наличии — изготовим под заказ за 10 дней", preorderAdded: "Добавлено под заказ: изготовление 10 дней", preorderCart: "В корзине есть изделия под заказ: заказ будет готов через 10 дней.", showMore: (n, left) => `Показать ещё ${n} (осталось ${left})`, goCart: "Перейти в корзину",
+      addFav: "Добавлено в избранное", delFav: "Убрано из избранного", addCart: "Добавлено в корзину", outOfStock: "Нет в наличии", preorder: "Под заказ · 10 дней", priceFrom: (s) => `от ${s}`, weightLabel: "Вес и цена", sizePreorder: "под заказ", lineWeight: (w) => `вес ${w}`, lineGone: "Изделия этого веса больше нет — выберите другое или оформите под заказ", preorderSizeNote: (s) => `Размер ${s} — под заказ, изготовим за 10 дней`, preorderNote: "Нет в наличии — изготовим под заказ за 10 дней", preorderAdded: "Добавлено под заказ: изготовление 10 дней", preorderCart: "В корзине есть изделия под заказ: заказ будет готов через 10 дней.", showMore: (n, left) => `Показать ещё ${n} (осталось ${left})`, goCart: "Перейти в корзину",
       m_yellow: "Жёлтое золото", m_white: "Белое золото", m_rose: "Красное золото", m_silver: "Серебро",
       fMetal: "Металл", forBuyers: "Покупателям", faq: "Вопросы и ответы", aboutNav: "О нас", newShort: "Новинки", pending: "",
       months: ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"],
@@ -190,7 +190,7 @@
       recommend: "Вам может понравиться",
       coTitle: "Подтверждение заказа", coName: "Ваше имя", coPhone: "Телефон", coPhoneHint: "Позвоним, чтобы подтвердить заказ",
       coPhoneErr: "Введите номер полностью: +998 и 9 цифр", coNameErr: "Введите имя", coComment: "Комментарий", coCommentPh: "Например, нужна подарочная упаковка",
-      cancel: "Отмена", confirm: "Подтвердить", doneTitle: "Заказ принят", doneText: (id) => `Номер заказа ${id}. Менеджер позвонит в течение 15 минут.`,
+      cancel: "Отмена", confirm: "Подтвердить", doneTitle: "Заказ принят", doneTextSplit: (id) => `Номер заказа ${id}. Изделия в наличии и изделия под заказ оформим отдельно. Менеджер позвонит в течение 15 минут.`, doneText: (id) => `Номер заказа ${id}. Менеджер позвонит в течение 15 минут.`,
       toOrders: "К моим заказам", demoNote: "Демо: заказ сохраняется только в этом браузере.",
       hello: (n) => `Здравствуйте, ${n}!`, accSub: "Заказы, бонусы и личные данные в одном месте",
       overview: "Обзор", orders: "Заказы", bonus: "Бонусы", addresses: "Адреса", profile: "Профиль", logout: "Выйти",
@@ -227,7 +227,7 @@
       demo: "",
       p1: "Twist ring", p2: "Drop hoop earrings", p3: "Drop pendant necklace", p4: "Chain bracelet",
       gold: "585 gold", items: "items", sum: "UZS", size: "Size",
-      addFav: "Added to favorites", delFav: "Removed from favorites", addCart: "Added to bag", outOfStock: "Out of stock", preorder: "Made to order · 10 days", preorderNote: "Out of stock — made to order in 10 days", preorderAdded: "Added as a pre-order: made in 10 days", preorderCart: "Your bag has made-to-order pieces: the order will be ready in 10 days.", showMore: (n, left) => `Show ${n} more (${left} left)`, goCart: "Go to bag",
+      addFav: "Added to favorites", delFav: "Removed from favorites", addCart: "Added to bag", outOfStock: "Out of stock", preorder: "Made to order · 10 days", priceFrom: (s) => `from ${s}`, weightLabel: "Weight and price", sizePreorder: "to order", lineWeight: (w) => `weight ${w}`, lineGone: "No more pieces of this weight — pick another or pre-order", preorderSizeNote: (s) => `Size ${s} — made to order in 10 days`, preorderNote: "Out of stock — made to order in 10 days", preorderAdded: "Added as a pre-order: made in 10 days", preorderCart: "Your bag has made-to-order pieces: the order will be ready in 10 days.", showMore: (n, left) => `Show ${n} more (${left} left)`, goCart: "Go to bag",
       m_yellow: "Yellow gold", m_white: "White gold", m_rose: "Rose gold", m_silver: "Silver",
       fMetal: "Metal", forBuyers: "Customer info", faq: "FAQ", aboutNav: "About us", newShort: "New in", pending: "",
       months: ["January","February","March","April","May","June","July","August","September","October","November","December"],
@@ -266,7 +266,7 @@
       recommend: "You may also like",
       coTitle: "Confirm your order", coName: "Your name", coPhone: "Phone", coPhoneHint: "We'll call to confirm the order",
       coPhoneErr: "Enter the full number: +998 and 9 digits", coNameErr: "Enter your name", coComment: "Comment", coCommentPh: "For example, gift wrapping needed",
-      cancel: "Cancel", confirm: "Confirm", doneTitle: "Order placed", doneText: (id) => `Order number ${id}. A manager will call you within 15 minutes.`,
+      cancel: "Cancel", confirm: "Confirm", doneTitle: "Order placed", doneTextSplit: (id) => `Order number ${id}. In-stock and made-to-order pieces will be processed separately. A manager will call you within 15 minutes.`, doneText: (id) => `Order number ${id}. A manager will call you within 15 minutes.`,
       toOrders: "Go to my orders", demoNote: "Demo: the order is saved in this browser only.",
       hello: (n) => `Hello, ${n}!`, accSub: "Orders, bonuses and personal details in one place",
       overview: "Overview", orders: "Orders", bonus: "Bonuses", addresses: "Addresses", profile: "Profile", logout: "Sign out",
@@ -323,22 +323,28 @@
       // в 1С наименование = вид изделия («Кольцо»), поэтому добавляем артикул, чтобы карточки различались
       const title = c.name === c.product_type ? `${c.name} ${c.article}` : c.name;
       for (const lang of Object.keys(T)) { T[lang][key] = title; T[lang]["d_" + key] = ""; }
-      const all = (c.sizes || []).map((s) => ({ v: Number(s.value), stock: s.stock }));
-      const avail = all.filter((s) => s.stock > 0);
+      // API v2: у размера несколько изделий разного веса, у каждого своя цена: v = [[вес, остаток, цена], …]
+      const variants = (list) => (list || []).map(([w, stock, price]) => ({ w, stock, price }));
+      const sizeInfo = {};
+      (c.sizes || []).forEach((s) => { sizeInfo[Number(s.value)] = { size_id: s.size_id || "", stock: s.stock, v: variants(s.v) }; });
+      const known = Object.keys(sizeInfo).map(Number).sort((a, b) => a - b);
       return {
-        id: c.id, key, name: c.name, cat: c.cat, metal: c.metal, probe: c.probe, w: c.w, price: c.price,
+        id: c.id, key, name: c.name, cat: c.cat, metal: c.metal, probe: c.probe, w: c.w,
+        price: c.price, priceMax: c.priceMax ?? c.price, preorderPrice: c.preorderPrice ?? c.price, priority: c.priority || 0,
         unit: c.cat === "chains" || c.cat === "bracelets" ? "cm" : undefined,
-        // в наличии — только размеры с остатком; под заказ — все известные размеры,
-        // а кольцу без данных о размерах — стандартная сетка 15–22 (завод изготовит любой)
-        sizes: avail.length && c.inStock ? avail.map((s) => s.v) : all.length ? all.map((s) => s.v)
-          : c.cat === "rings" ? RING_SIZES : undefined,
-        sizeStock: Object.fromEntries(all.map((s) => [s.v, s.stock])),
+        // размеры из 1С (в наличии и под заказ); кольцу без размеров в 1С — стандартная сетка 15–22,
+        // такой размер уходит в заказ комментарием (sizeFromComment), т.к. size_id в 1С нет
+        sizes: known.length ? known : c.cat === "rings" ? RING_SIZES : undefined,
+        sizeFromComment: !known.length && c.cat === "rings",
+        sizeInfo: known.length ? sizeInfo : null,
+        noSizeVariants: c.v ? variants(c.v) : null,
         stock: c.stock, inStock: c.inStock, preorder: !c.inStock, sku: c.article, setId: c.set_id,
         // assets/img/ + ../../data/img/<id>.jpg → data/img/<id>.jpg; нет фото — нейтральный плейсхолдер категории
         // нет фото в 1С — нейтральная монограмма, а не демо-фото другого изделия
         img: c.image ? "../../" + c.image : "sofizar/monogram.webp", noPhoto: !c.image,
         tabs: [c.isNew && "new", c.isBestseller && "popular"].filter(Boolean),
-        pop: (c.isBestseller ? 100 : 0) + (c.inStock ? 20 : 0) + (c.image ? 10 : 0),
+        // priority из 1С (больше — выше) главнее всего, дальше — хиты, наличие, фото
+        pop: (c.priority || 0) * 1000 + (c.isBestseller ? 100 : 0) + (c.inStock ? 20 : 0) + (c.image ? 10 : 0),
       };
     });
     PRODUCTS.splice(0, PRODUCTS.length, ...real);
@@ -388,7 +394,8 @@
   const searchKey = (text) => text.toLowerCase().replace(/['‘’ʻʼ\u0060]/g, "'");
   const priceFormat = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });
   const money = (n) => priceFormat.format(Math.round(n)).replace(/\s/g, " ") + " " + t("sum");
-  const grams = (n) => n.toFixed(1).replace(".", state.lang === "en" ? "." : ",") + (state.lang === "ru" ? " г" : " g");
+  // вес: до двух знаков (вес изделий в 1С — 3,44 г), но не меньше одного: 2,4 г, 3,0 г
+  const grams = (n) => n.toFixed(2).replace(/(\.\d)0$/, "$1").replace(".", state.lang === "en" ? "." : ",") + (state.lang === "ru" ? " г" : " g");
   const sizeLabel = (p, s) => (p.unit ? `${s} ${state.lang === "ru" ? "см" : "cm"}` : String(s).replace(".", state.lang === "en" ? "." : ","));
   const spec = (p) => `${t("m_" + p.metal)} ${p.probe}, ${grams(p.w)}`;
   const catName = (c) => t("c_" + c);
@@ -588,15 +595,50 @@
     syncBadges("cart");
     emit();
   }
-  const defaultSize = (product) => product.sizes?.[Math.floor(product.sizes.length / 2)];
+  // размер по умолчанию — средний из размеров в наличии (если таких нет — из всех)
+  const defaultSize = (product) => {
+    if (!product.sizes) return undefined;
+    const inStock = product.sizeInfo ? product.sizes.filter((s) => product.sizeInfo[s]?.stock > 0) : [];
+    const list = inStock.length ? inStock : product.sizes;
+    return list[Math.floor(list.length / 2)];
+  };
+  const sameWeight = (a, b) => (a ?? null) === (b ?? null);
+  const inCartQty = (id, size, weight) => state.cart
+    .filter((l) => l.id === id && l.size === size && l.type !== "preorder" && sameWeight(l.weight, weight)).reduce((n, l) => n + l.qty, 0);
+  const variantsOf = (p, size) => (p.sizes ? p.sizeInfo?.[size]?.v : p.noSizeVariants) || [];
 
-  function addToCart(id, size) {
+  // Что именно покупатель получит при выборе размера (и веса):
+  // из наличия — конкретное изделие (вес и готовая цена из 1С), иначе — предзаказ по цене «за грамм × средний вес».
+  // forAdd: учесть уже лежащее в корзине, чтобы не продать больше, чем есть.
+  function offer(p, size, weight, forAdd = false) {
+    if (!p.sizeInfo && !p.noSizeVariants) {
+      return { type: p.preorder ? "preorder" : "stock", weight: null, price: p.preorder ? p.preorderPrice ?? p.price : p.price, sizeId: "" };
+    }
+    const free = (v) => v.stock - (forAdd ? inCartQty(p.id, size ?? null, v.w) : 0);
+    const avail = variantsOf(p, size).filter((v) => free(v) > 0);
+    const pick = avail.find((v) => sameWeight(v.w, weight)) || avail[0];
+    const sizeId = p.sizes ? p.sizeInfo?.[size]?.size_id || "" : "";
+    if (pick) return { type: "stock", weight: pick.w, price: pick.price, sizeId, left: free(pick), variants: avail };
+    return { type: "preorder", weight: null, price: p.preorderPrice ?? p.price, sizeId };
+  }
+  // цена строки корзины: изделие из наличия — его цена, предзаказ — цена предзаказа
+  function lineOffer(line) {
+    const p = byId(line.id);
+    if (line.type === "preorder") return { type: "preorder", weight: null, price: p.preorderPrice ?? p.price, sizeId: p.sizes ? p.sizeInfo?.[line.size]?.size_id || "" : "" };
+    const v = variantsOf(p, line.size).find((x) => sameWeight(x.w, line.weight));
+    if (!p.sizeInfo && !p.noSizeVariants) return offer(p, line.size);
+    return v ? { type: "stock", weight: v.w, price: v.price, sizeId: p.sizes ? p.sizeInfo[line.size].size_id : "", left: v.stock, gone: v.stock < line.qty }
+      : { type: "stock", weight: line.weight, price: p.price, sizeId: "", left: 0, gone: true };
+  }
+
+  function addToCart(id, size, weight) {
     const p = byId(id); if (!p) return;
     const s = size ?? defaultSize(p);
-    const line = state.cart.find((l) => l.id === p.id && l.size === s);
-    line ? line.qty++ : state.cart.push({ id: p.id, size: s, qty: 1 });
+    const o = offer(p, s, weight, true);
+    const line = state.cart.find((l) => l.id === p.id && l.size === s && (l.type || "stock") === o.type && sameWeight(l.weight, o.weight));
+    line ? line.qty++ : state.cart.push({ id: p.id, size: s, weight: o.weight, type: o.type, qty: 1 });
     state.addedProducts.add(p.id);
-    saveCart(); toast(t(p.preorder ? "preorderAdded" : "addCart"), { label: t("goCart"), href: href("cart") });
+    saveCart(); toast(t(o.type === "preorder" ? "preorderAdded" : "addCart"), { label: t("goCart"), href: href("cart") });
   }
   function removeOneFromCart(id, selectedSize) {
     const product = byId(id); if (!product) return;
@@ -657,7 +699,7 @@
         <a class="p-name" href="${href("product-" + p.id)}">${esc(t(p.key))}</a>
         <span class="p-meta">${spec(p)}</span>
         <div class="p-row">
-          <span class="p-price">${p.old ? `<s>${money(p.old)}</s>` : ""}${money(p.price)}</span>
+          <span class="p-price">${p.old ? `<s>${money(p.old)}</s>` : ""}${p.priceMax > p.price ? t("priceFrom", money(p.price)) : money(p.price)}</span>
           <div class="p-cart-actions">
             ${quantity ? `<button type="button" class="bag-minus" data-remove-one="${p.id}" aria-label="${esc(t("removeOne"))}: ${esc(t(p.key))}">−</button>` : ""}
             <button type="button" class="bag${added ? " added" : ""}" data-add="${p.id}" aria-label="${esc(p.preorder ? t("preorder") : t("cart"))}: ${esc(t(p.key))}${quantity ? " ×" + quantity : ""}">
@@ -1367,7 +1409,7 @@
   }
 
   window.SZ = { SPA, CONTACTS, T, t, CATALOG, PRODUCTS, MODELS, CATS, METALS, byId, state, store, money, grams, sizeLabel, spec, catName, date, esc, searchKey, href, pageOf, onRoute, extend, $, $$, toast, fadeSection,
-    addToCart, removeOneFromCart, toggleFav, saveCart, cartCount, syncBadges, productCard, renderProductCards, onChange: (fn) => listeners.push(fn), applyLang, route };
+    addToCart, removeOneFromCart, offer, lineOffer, defaultSize, toggleFav, saveCart, cartCount, syncBadges, productCard, renderProductCards, onChange: (fn) => listeners.push(fn), applyLang, route };
 
   mount();
   function updateRoute() {
