@@ -1,0 +1,106 @@
+import { fail, hash, textField, rate } from './security.mjs';
+import { orderMessage } from './sms.mjs';
+const CATEGORIES = new Set(['rings', 'earrings', 'bracelets', 'chains']);
+const METALS = new Set(['yellow', 'rose', 'white']);
+export const STATUSES = ['new', 'prep', 'ready', 'way', 'done', 'cancelled', 'review'];
+const rank = { new: 0, prep: 1, ready: 2, way: 3, done: 4 };
+let catalogCache;
+async function catalog(request, env) {
+  if (catalogCache?.until > Date.now()) return catalogCache.products;
+  const response = await env.ASSETS.fetch(new Request(new URL('/data/catalog.json', request.url)));
+  if (!response.ok) fail('CATALOG_UNAVAILABLE', 503);
+  const body = await response.json();
+  if (!Array.isArray(body.products)) fail('CATALOG_UNAVAILABLE', 503);
+  const products = new Map(body.products.filter(p => CATEGORIES.has(p.cat) && METALS.has(p.metal)).map(p => [p.id, p]));
+  catalogCache = { products, until: Date.now() + 60000 };
+  return products;
+}
+export function priceLines(lines, products) {
+  if (!Array.isArray(lines) || !lines.length || lines.length > 50) fail('CART_INVALID');
+  const quantities = new Map();
+  return lines.map(line => {
+    const p = products.get(line.id), qty = line.qty;
+    if (!p || !Number.isInteger(qty) || qty < 1 || qty > 10 || !['stock', 'preorder'].includes(line.type)) fail('CART_INVALID');
+    const size = line.size == null ? null : Number(line.size);
+    const s = p.sizes?.find(s => Number(s.value) === size);
+    const sizeFromComment = !p.sizes?.length && p.cat === 'rings';
+    if (p.sizes?.length && !s || sizeFromComment && !(size >= 15 && size <= 22 && size * 2 % 1 === 0)) fail('SIZE_INVALID');
+    if (!p.sizes?.length && !sizeFromComment && size !== null) fail('SIZE_INVALID');
+    const v = (s?.variants || p.variants || []).find(v => Number(v.weight) === Number(line.weight));
+    const key = [p.id, size, line.type, line.weight].join('|');
+    const quantity = (quantities.get(key) || 0) + qty;
+    quantities.set(key, quantity);
+    if (line.type === 'stock' && (!v || !v.weight || quantity > v.stock)) fail('STOCK_CHANGED', 409);
+    const price = Math.round(Number(line.type === 'stock' ? v.price : p.preorderPrice) * 100);
+    if (!Number.isSafeInteger(price) || price <= 0) fail('PRICE_CHANGED', 409);
+    return { id: p.id, name: `${p.name} ${p.article}`.trim(), article: p.article, image: p.image || 'assets/img/sofizar/monogram.webp',
+      size, sizeId: s?.size_id || '', sizeFromComment, type: line.type, weight: line.type === 'stock' ? v.weight : null, qty, price };
+  });
+}
+export const publicOrder = row => ({ id: row.id, number: row.number, date: new Date(row.created_at * 1000).toISOString(),
+  status: row.status, receive: row.receive, total: row.total / 100, deliveryFee: row.delivery_fee / 100,
+  items: JSON.parse(row.items).map(i => ({ ...i, price: i.price / 100 })), comment: row.comment });
+export async function placeOrder(request, env, user, body, now) {
+  if (!user.first_name || !user.last_name) fail('PROFILE_REQUIRED', 422);
+  const key = request.headers.get('idempotency-key');
+  if (!/^[a-f0-9-]{36}$/.test(key || '')) fail('IDEMPOTENCY_REQUIRED');
+  const digest = await hash(JSON.stringify(body));
+  const existing = await env.DB.prepare('SELECT * FROM orders WHERE user_id=? AND request_key=?').bind(user.id, key).first();
+  if (existing) { if (existing.request_hash !== digest) fail('IDEMPOTENCY_CONFLICT', 409); return { order: publicOrder(existing), duplicate: true }; }
+  await rate(env.DB, 'orders:' + user.id, 10, 3600, now);
+  if (!['pickup', 'courier'].includes(body.receive) || body.promo) fail('ORDER_INVALID');
+  const address = textField(body.address, 400, 'ADDRESS_INVALID');
+  if (body.receive === 'courier' && address.length < 8) fail('ADDRESS_REQUIRED', 422);
+  const comment = textField(body.comment, 700, 'ORDER_INVALID');
+  const lines = priceLines(body.items, await catalog(request, env));
+  const deliveryFee = body.receive === 'courier' ? 3000000 : 0;
+  const total = lines.reduce((n, l) => n + l.price * l.qty, deliveryFee);
+  if (!Number.isSafeInteger(total) || !Number.isFinite(body.expectedTotal) || Math.abs(Math.round(body.expectedTotal * 100) - total) > 1) fail('PRICE_CHANGED', 409);
+  const id = crypto.randomUUID(), number = 'SZ-' + new Date(now * 1000).toISOString().slice(2, 10).replaceAll('-', '') + '-' + id.slice(0, 6).toUpperCase();
+  const customer = { name: `${user.first_name} ${user.last_name}`, phone: user.phone, ...(user.email ? { email: user.email } : {}) };
+  const statements = [env.DB.prepare(`INSERT INTO orders(id,number,user_id,request_key,request_hash,language,receive,total,delivery_fee,customer,items,comment,created_at,updated_at)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(user_id,request_key) DO NOTHING`).bind(id, number, user.id, key, digest, user.language, body.receive, total, deliveryFee, JSON.stringify(customer), JSON.stringify(lines), comment, now, now)];
+  for (const type of ['stock', 'preorder']) {
+    const group = lines.filter(l => l.type === type);
+    if (!group.length) continue;
+    const partId = number + (type === 'stock' ? '-S' : '-P');
+    const payload = { order_id: partId, order_type: type, currency: 'UZS', customer,
+      items: group.map(l => ({ item_id: l.id, size_id: l.sizeId, quantity: l.qty, price: l.price / 100, ...(type === 'stock' ? { weight: l.weight } : {}) })),
+      total: group.reduce((n, l) => n + l.price * l.qty, 0) / 100,
+      delivery: { method: body.receive, ...(body.receive === 'courier' ? { address } : {}) },
+      payment: { method: 'cash', status: 'unpaid' },
+      comment: [comment, ...group.filter(l => l.sizeFromComment).map(l => `${l.article}: размер ${l.size}`)].filter(Boolean).join('; ').slice(0, 1000) };
+    statements.push(env.DB.prepare(`INSERT INTO order_parts(id,order_id,payload,updated_at)
+      SELECT ?,?,?,? WHERE EXISTS(SELECT 1 FROM orders WHERE id=?)`).bind(partId, id, JSON.stringify(payload), now, id));
+  }
+  statements.push(env.DB.prepare(`INSERT INTO sms_outbox(id,order_id,phone,message,created_at)
+    SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM orders WHERE id=?)`).bind(id + ':0', id, user.phone, orderMessage(number, 'new', user.language), now, id));
+  await env.DB.batch(statements);
+  const saved = await env.DB.prepare('SELECT * FROM orders WHERE user_id=? AND request_key=?').bind(user.id, key).first();
+  if (saved.request_hash !== digest) fail('IDEMPOTENCY_CONFLICT', 409);
+  return { order: publicOrder(saved), duplicate: saved.id !== id };
+}
+export async function refreshOrderStatus(env, orderId, now) {
+  const order = await env.DB.prepare('SELECT * FROM orders WHERE id=?').bind(orderId).first();
+  const { results: parts } = await env.DB.prepare('SELECT status FROM order_parts WHERE order_id=?').bind(orderId).all();
+  const values = parts.map(p => p.status);
+  let status = values.every(s => s === 'cancelled') ? 'cancelled' : values.some(s => s === 'review' || s === 'cancelled') ? 'review' : values.reduce((a, b) => rank[a] < rank[b] ? a : b, 'done');
+  if (!parts.length || status === order.status) return;
+  // Compare-and-swap plus transactional outbox: one notification per committed transition.
+  const next = order.status_version + 1;
+  await env.DB.batch([
+    env.DB.prepare('UPDATE orders SET status=?,status_version=?,updated_at=? WHERE id=? AND status_version=?').bind(status, next, now, orderId, order.status_version),
+    env.DB.prepare(`INSERT OR IGNORE INTO sms_outbox(id,order_id,phone,message,sequence,created_at)
+      SELECT ?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM orders WHERE id=? AND status_version=? AND status=?)`).bind(orderId + ':' + next, orderId,
+        JSON.parse(order.customer).phone, orderMessage(order.number, status, order.language), next, now, orderId, next, status),
+  ]);
+}
+export async function setPartStatus(env, part, status, version, now, pollWithoutVersion = false) {
+  if (!STATUSES.includes(status) || !pollWithoutVersion && (!Number.isSafeInteger(version) || version <= 0)) fail('STATUS_INVALID');
+  if (['done', 'cancelled'].includes(part.status) && status !== part.status || rank[status] != null && rank[part.status] != null && rank[status] < rank[part.status]) return false;
+  const row = pollWithoutVersion
+    ? await env.DB.prepare(`UPDATE order_parts SET status=?,updated_at=? WHERE id=? AND status=? AND source_version=? RETURNING order_id`).bind(status, now, part.id, part.status, part.source_version).first()
+    : await env.DB.prepare(`UPDATE order_parts SET status=?,source_version=?,updated_at=? WHERE id=? AND source_version<? RETURNING order_id`).bind(status, version, now, part.id, version).first();
+  if (row) await refreshOrderStatus(env, row.order_id, now);
+  return !!row;
+}

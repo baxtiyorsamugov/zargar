@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/img/sofizar/favicon.png" type="image/png">
   <link rel="preload" href="assets/fonts/ManropeVariable.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/boot.js?v=route-arrival"></script>
-  <link rel="stylesheet" href="assets/css/main.css?v=api-v2-20261202">
+  <link rel="stylesheet" href="assets/css/main.css?v=sms-20261203">
 </head>
 <body data-page="cart">
 <!--BODY-->
@@ -100,13 +100,17 @@
         <p class="modal-sub" id="coSummary"></p>
         <div class="field">
           <label for="coName" data-i18n="coName">Ismingiz</label>
-          <input id="coName" autocomplete="given-name" value="Dilnoza">
+          <input id="coName" autocomplete="given-name" maxlength="70" required>
           <span class="hint" id="coNameHint" hidden></span>
         </div>
         <div class="field">
+          <label for="coLast" data-i18n="lastName">Familiya</label>
+          <input id="coLast" autocomplete="family-name" maxlength="70" required>
+        </div>
+        <div class="field">
           <label for="coPhone" data-i18n="coPhone">Telefon</label>
-          <input id="coPhone" type="tel" inputmode="tel" autocomplete="tel" value="+998 90 123 45 67">
-          <span class="hint" id="coPhoneHint" data-i18n="coPhoneHint">Buyurtmani tasdiqlash uchun qoʻngʻiroq qilamiz</span>
+          <input id="coPhone" type="tel" inputmode="tel" autocomplete="tel" readonly>
+          <span class="hint" id="coPhoneHint" data-i18n="transactionalSms"></span>
         </div>
         <div class="field">
           <label for="coComment" data-i18n="coComment">Izoh</label>
@@ -116,12 +120,13 @@
           <button type="button" class="btn btn-light" id="coCancel" data-i18n="cancel">Bekor qilish</button>
           <button type="submit" class="btn btn-dark" data-i18n="confirm">Tasdiqlash</button>
         </div>
+        <p class="auth-error" id="checkoutError" role="alert"></p>
       </div>
       <div class="done-step" id="coDone" hidden>
         <span class="done-ico"><svg class="ico"><use href="#i-check"/></svg></span>
         <h2 data-i18n="doneTitle">Buyurtma qabul qilindi</h2>
         <p id="coDoneText"></p>
-        <p class="hint" data-i18n="demoNote">Namoyish: buyurtma faqat shu brauzerda saqlanadi.</p>
+        <p class="hint" data-i18n="orderRecorded"></p>
         <a class="btn btn-dark" data-href="orders"><span data-i18n="toOrders">Buyurtmalarimga oʻtish</span><svg class="ico"><use href="#i-arrow"/></svg></a>
       </div>
     </form>
@@ -130,9 +135,10 @@
 <div id="chrome-bottom"></div>
 <!--/BODY-->
 <script src="data/catalog.js?v=api-v2-20261202"></script>
-<script src="assets/js/core.js?v=api-v2-20261202"></script>
+<script src="assets/js/core.js?v=sms-20261203"></script>
 <script src="assets/js/orders.js?v=api-v2-20261202"></script>
-<script src="assets/js/cart.js?v=api-v2-20261202"></script>
+<script src="assets/js/auth.js?v=sms-20261203"></script>
+<script src="assets/js/cart.js?v=sms-20261203"></script>
 <script>SZ.start()</script>
 </body>
 </html>

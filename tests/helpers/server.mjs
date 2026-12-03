@@ -1,0 +1,40 @@
+import { Miniflare, convertV4MiniflareOptions } from 'miniflare';
+import { readFile } from 'node:fs/promises';
+import { createHandler } from '../../server/index.mjs';
+export const product = { id: 'a1111111-1111-4111-8111-111111111111', article: 'R-100', name: 'Ring', cat: 'rings', metal: 'yellow', preorderPrice: 1100000,
+  sizes: [{ size_id: 'size17', value: '17', variants: [{ weight: 2.5, stock: 3, price: 1250000 }] }], image: 'data/img/test.jpg' };
+export const cartBody = () => ({ items: [{ id: product.id, size: 17, weight: 2.5, type: 'stock', qty: 1 }], receive: 'pickup', address: '', comment: '', expectedTotal: 1250000 });
+export async function harness() {
+  const mf = new Miniflare(convertV4MiniflareOptions({ modules: true, script: 'export default { fetch() { return new Response("test"); } };', compatibilityDate: '2026-11-01', d1Databases: ['DB'] }));
+  const DB = await mf.getD1Database('DB');
+  const schema = await readFile(new URL('../../server/migrations/0001.sql', import.meta.url), 'utf8');
+  for (const sql of schema.split(';').filter(s => s.trim())) await DB.prepare(sql).run();
+  let now = 1800000000, smsError = null;
+  const messages = [], billingCalls = [];
+  const env = { DB, AUTH_SECRET: 'test-only-auth-secret-32-bytes-not-a-live-key', ESKIZ_EMAIL: 'test@example.invalid', ESKIZ_PASSWORD: 'test-only',
+    JOB_SECRET: 'test-only-job-secret-32-bytes-not-a-live-key', INTEGRATION_SECRET: 'test-only-integration-secret-32-bytes-not-a-live-key',
+    ASSETS: { fetch: async () => Response.json({ products: [product] }) } };
+  const send = async (_env, phone, message, id) => { messages.push({ phone, message, id }); if (smsError) throw smsError; return 'provider-' + id; };
+  const handler = createHandler({ clock: () => now, send, callBilling: async (_env, path, body) => { billingCalls.push({ path, body }); return { status: body ? 201 : 200, body: { status: 'prep', version: now } }; } });
+  function client() {
+    let cookie = '', csrf = '';
+    return { get cookie() { return cookie; }, get csrf() { return csrf; }, async request(path, body, options = {}) {
+      const tasks = [], method = options.method || (body === undefined ? 'GET' : 'POST');
+      const response = await handler(new Request('https://shop.test/api' + path, { method, headers: { Origin: 'https://shop.test', 'X-SZ-Request': '1', 'CF-Connecting-IP': options.ip || '192.0.2.1',
+        ...(cookie ? { Cookie: cookie } : {}), ...(csrf ? { 'X-CSRF-Token': csrf } : {}), ...(body === undefined ? {} : { 'Content-Type': 'application/json' }), ...options.headers }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) }), env, { waitUntil: promise => tasks.push(promise) });
+      await Promise.all(tasks);
+      if (response.headers.get('set-cookie')) cookie = response.headers.get('set-cookie').split(';')[0];
+      const data = await response.json(); if (data.csrf) csrf = data.csrf;
+      return { status: response.status, headers: response.headers, data };
+    }, async login(phone = '+998901234567') {
+      const requested = await this.request('/auth/request', { phone, lang: 'ru' });
+      if (requested.status !== 200) throw new Error(JSON.stringify(requested.data));
+      const code = messages.at(-1).message.match(/\b\d{6}\b/)[0];
+      const verified = await this.request('/auth/verify', { challengeId: requested.data.challengeId, code, lang: 'ru' });
+      if (verified.status !== 200) throw new Error(JSON.stringify(verified.data));
+      return verified;
+    } };
+  }
+  return { DB, env, messages, billingCalls, handler, send, client, advance: seconds => { now += seconds; }, now: () => now,
+    smsFailure: error => { smsError = error; }, close: () => mf.dispose() };
+}

@@ -1,0 +1,18 @@
+# Copy to .dev.vars (ignored by Git). Never put these values in frontend/.
+AUTH_SECRET=
+ESKIZ_EMAIL=
+ESKIZ_PASSWORD=
+ESKIZ_FROM=4546
+SMS_DAILY_LIMIT=200
+JOB_SECRET=
+INTEGRATION_SECRET=
+# Full HTTPS base URL ending in /v2 for 1C orders and status lookup.
+ORDER_API_URL=
+ORDER_API_USER=
+ORDER_API_PASSWORD=
+ORDER_API_TOKEN=
+# Optional bot verification; configure both values together.
+TURNSTILE_SITE_KEY=
+TURNSTILE_SECRET=
+# Optional JSON mapping of actual 1C status values to the documented website statuses.
+BILLING_STATUS_MAP={}

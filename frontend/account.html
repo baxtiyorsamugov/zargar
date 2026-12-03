@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/img/sofizar/favicon.png" type="image/png">
   <link rel="preload" href="assets/fonts/ManropeVariable.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/boot.js?v=route-arrival"></script>
-  <link rel="stylesheet" href="assets/css/main.css?v=api-v2-20261202">
+  <link rel="stylesheet" href="assets/css/main.css?v=sms-20261203">
 </head>
 <body data-page="account">
 <!--BODY-->
@@ -20,14 +20,18 @@
         <h1 id="hello">Salom!</h1>
         <p data-i18n="accSub">Buyurtmalar, bonuslar va shaxsiy maʼlumotlar bir joyda</p>
       </div>
-      <span class="band-chip" id="levelChip"><svg class="ico"><use href="#i-star"/></svg><span></span></span>
+      <span class="band-chip" id="levelChip" hidden><svg class="ico"><use href="#i-star"/></svg><span></span></span>
     </div>
   </section>
 
-  <section class="wrap acc-layout">
+  <div class="wrap account-loading" id="accountLoading" role="status" data-i18n="authLoading"></div>
+  <section class="wrap" id="accountLogin" hidden>
+    <div class="panel account-login"><h2 data-i18n="guestAccount"></h2><p data-i18n="loginNeeded"></p><button type="button" class="btn btn-dark" id="accountSignIn" data-i18n="signIn"></button></div>
+  </section>
+  <section class="wrap acc-layout" id="accountLayout" hidden>
     <aside class="acc-nav">
       <div class="acc-user">
-        <span class="avatar" id="avatar">DK</span>
+        <span class="avatar" id="avatar"></span>
         <span><b id="accName"></b><small id="accPhone"></small></span>
       </div>
       <nav class="acc-menu" id="accMenu">
@@ -83,13 +87,13 @@
           <div>
             <small data-i18n="bonusPts">Bonus ballar</small>
             <b id="bonusBig"></b>
-            <span class="bonus-level"><span data-i18n="level">Daraja</span>: <span id="bonusLevel"></span></span>
+            <span class="bonus-level" id="bonusLevel"></span>
           </div>
           <div class="bonus-progress">
             <div class="bar"><span id="bonusBar"></span></div>
             <small id="bonusNext"></small>
           </div>
-          <p data-i18n="bonusHint"></p>
+          <p data-i18n="bonusUnavailable"></p>
         </div>
         <div class="panel">
           <h2 class="panel-title" data-i18n="bonusHistory">Ballar tarixi</h2>
@@ -118,17 +122,14 @@
           <div class="form-grid">
             <div class="field"><label for="pFirst" data-i18n="firstName">Ism</label><input id="pFirst" autocomplete="given-name"></div>
             <div class="field"><label for="pLast" data-i18n="lastName">Familiya</label><input id="pLast" autocomplete="family-name"></div>
-            <div class="field"><label for="pPhone" data-i18n="coPhone">Telefon</label><input id="pPhone" type="tel" autocomplete="tel"></div>
+            <div class="field"><label for="pPhone" data-i18n="coPhone">Telefon</label><input id="pPhone" type="tel" autocomplete="tel" readonly></div>
             <div class="field"><label for="pEmail" data-i18n="email">Email</label><input id="pEmail" type="email" autocomplete="email"></div>
             <div class="field"><label for="pBday" data-i18n="bday">Tugʻilgan sana</label><input id="pBday" type="date" autocomplete="bday"></div>
             <div class="field"><label for="pLang" data-i18n="lang">Til</label>
               <select id="pLang"><option value="uz">Oʻzbekcha</option><option value="ru">Русский</option><option value="en">English</option></select></div>
           </div>
-          <fieldset class="toggles">
-            <legend data-i18n="notify">Xabarnomalar</legend>
-            <label class="switch"><input type="checkbox" id="pSms"><span class="track"></span><span data-i18n="notifySms"></span></label>
-            <label class="switch"><input type="checkbox" id="pTg"><span class="track"></span><span data-i18n="notifyTg"></span></label>
-          </fieldset>
+          <p class="hint" data-i18n="transactionalSms"></p>
+          <p class="auth-error" id="profileError" role="alert"></p>
           <button class="btn btn-dark" type="submit" data-i18n="saveProfile">Oʻzgarishlarni saqlash</button>
         </form>
       </div>
@@ -138,8 +139,9 @@
 <div id="chrome-bottom"></div>
 <!--/BODY-->
 <script src="data/catalog.js?v=api-v2-20261202"></script>
-<script src="assets/js/core.js?v=api-v2-20261202"></script>
-<script src="assets/js/account.js?v=fast-repeat"></script>
+<script src="assets/js/core.js?v=sms-20261203"></script>
+<script src="assets/js/auth.js?v=sms-20261203"></script>
+<script src="assets/js/account.js?v=sms-20261203"></script>
 <script>SZ.start()</script>
 </body>
 </html>

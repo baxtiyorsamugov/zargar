@@ -1,0 +1,9 @@
+# Local development only. Production configuration/bindings are set separately.
+name = "sofizar-local"
+pages_build_output_dir = "./frontend"
+compatibility_date = "2026-11-01"
+[[d1_databases]]
+binding = "DB"
+database_name = "sofizar-local"
+database_id = "00000000-0000-0000-0000-000000000001"
+migrations_dir = "./server/migrations"

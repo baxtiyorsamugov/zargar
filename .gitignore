@@ -5,3 +5,16 @@ frontend/assets/fonts/*.woff2
 # Local Python preview and test caches.
 __pycache__/
 *.py[cod]
+
+# Local credentials, databases and build tooling.
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+node_modules/
+.wrangler/
+wrangler.local.toml
+*.sqlite*
+coverage/

@@ -562,6 +562,14 @@ html[data-tab-focus] .action:focus .action-tooltip { opacity: 1; visibility: vis
 .footer a:hover { color: var(--champagne-gold); text-decoration: underline; }
 .footer-contact small { display: block; color: var(--ink-soft); font-size: var(--fs-xs); margin-bottom: 2px; }
 .contact-number { display: inline-block; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.social-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.social-link { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; max-width: 100%; padding: 10px 14px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--ink); font-size: var(--fs-s); transition: background .2s var(--ease), color .2s var(--ease); }
+.social-link .ico { width: 18px; height: 18px; }
+.social-link:hover { background: var(--control-hover); color: var(--champagne-gold); }
+.social-link:focus-visible { outline: 2px solid var(--champagne-gold); outline-offset: 3px; }
+.social-handle { color: var(--ink-soft); font-size: var(--fs-xs); }
+.footer-contact .social-links { margin-top: 18px; }
+.footer .social-link:hover { text-decoration: none; }
 .fineprint { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--champagne-line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--ink-soft); }
 @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-grid > :first-child { grid-column: 1 / -1; } }
 
@@ -1179,6 +1187,25 @@ html[data-tab-focus] .price-inputs input:focus { border-color: var(--champagne-g
 .contact-card { display: grid; align-content: start; justify-items: start; gap: 14px; padding: 22px; border: 1px solid var(--line); border-radius: var(--r-m); }
 .contact-card h3, .contact-copy h3 { font-size: 1rem; font-weight: 600; }
 .contact-card .contact-number { font-weight: 600; }
+.contact-socials { display: grid; gap: 14px; margin-top: 24px; }
+.contact-socials h3 { font-size: 1rem; font-weight: 600; }
+.auth-modal { width: min(100% - 24px, 490px); }
+.auth-modal .modal-body { position: relative; }
+.auth-modal .modal-body > form { display: grid; gap: 16px; padding: 28px; }
+.auth-modal .auth-error { margin: 0; padding: 0 28px 24px; }
+.auth-close { position: absolute; top: 14px; right: 14px; }
+.auth-modal h2 { padding-right: 24px; }
+.auth-modal form > .btn-block { margin-top: 6px; }
+.auth-secondary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 18px; font-size: var(--fs-s); }
+.auth-error { color: #9b3528; font-size: var(--fs-s); line-height: 1.6; margin-top: 14px; }
+.auth-error:empty { display: none; }
+.otp-input { text-align: center; letter-spacing: .35em; font-size: 24px; font-variant-numeric: tabular-nums; }
+.account-login { max-width: 540px; margin-inline: auto; text-align: center; }
+.account-login p { margin: 14px 0 24px; color: var(--ink-soft); }
+.account-loading { padding-block: 50px; text-align: center; color: var(--ink-soft); }
+.pill-review { background: var(--control-hover); color: var(--champagne-gold); }
+.pill-cancelled { background: var(--surface-2); color: var(--ink-soft); }
+input[readonly] { background: var(--surface-2); color: var(--ink-soft); }
 @media (max-width: 600px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } .office-card, .contact-card { padding: 18px; } }
 .faq { display: grid; gap: 10px; }
 @media (max-width: 960px) {

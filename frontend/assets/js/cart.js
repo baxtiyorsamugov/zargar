@@ -1,10 +1,10 @@
-// SOFIZAR — корзина. Оформление сохраняет заказ в браузере (демо); позже — POST в API → 1С/Битрикс.
+// SOFIZAR — cart and authenticated, idempotent server checkout.
 (() => {
   const { t, PRODUCTS, byId, state, store, money, grams, sizeLabel, spec, href, esc, $, $$, toast, saveCart, cartCount, renderProductCards, onChange } = SZ;
   const root = $('main[data-page="cart"]'); if (!root) return;
 
   const COURIER_FEE = 30000;
-  const PROMOS = { SOFIZAR10: 0.10 };
+  const PROMOS = {}; // Only configured server promotions may reduce a real order.
   const local = { promo: null, receive: "pickup" };
 
   function totals() {
@@ -70,7 +70,7 @@
     $("#sumDel", root).textContent = s.delivery ? money(s.delivery) : t("free");
     $("#sumDel", root).classList.toggle("free", !s.delivery);
     $("#sumTotal", root).textContent = money(s.total);
-    $("#bonusEarn", root).textContent = t("bonusEarn", s.bonus.toLocaleString("ru-RU").replace(/\s/g, " "));
+    $("#bonusEarn", root).hidden = true;
 
     const inCart = new Set(state.cart.map((l) => l.id));
     const recs = PRODUCTS.filter((p) => !inCart.has(p.id)).sort((a, b) => b.pop - a.pop);
@@ -123,47 +123,66 @@
 
   // Оформление
   const dlg = $("#checkout", root);
-  $("#checkoutBtn", root).addEventListener("click", () => {
+  const auth = SZAuth;
+  let pending = null, sending = false;
+  const pendingKey = () => 'sz-pending-order:' + auth.user?.id;
+  function loadPending() {
+    try { pending = JSON.parse(sessionStorage.getItem(pendingKey())) || null; } catch { pending = null; }
+  }
+  function savePending(value) {
+    pending = value;
+    try { value ? sessionStorage.setItem(pendingKey(), JSON.stringify(value)) : sessionStorage.removeItem(pendingKey()); } catch { /* In-memory retries still use the same key. */ }
+  }
+  function lockCheckout(locked) { $$("#coForm input:not([readonly])", root).forEach(input => { input.readOnly = locked; }); }
+  $("#checkoutBtn", root).addEventListener("click", async (event) => {
+    const button = event.currentTarget; button.disabled = true;
+    let user;
+    try { user = await auth.require(); } finally { button.disabled = false; }
+    if (!user) return;
+    loadPending();
+    if (pending) $("#coComment", root).value = pending.body.comment;
+    $("#coName", root).value = user.first; $("#coLast", root).value = user.last; $("#coPhone", root).value = user.phone;
+    if (!$("#addrInput", root).value && user.addresses[0]) $("#addrInput", root).value = user.addresses[0].text;
+    $("#checkoutError", root).textContent = pending ? t('orderRetry') : '';
+    lockCheckout(!!pending);
     $("#coStep", root).hidden = false; $("#coDone", root).hidden = true;
-    $("#coSummary", root).textContent = `${t("cartSub", cartCount(), money(totals().total))}. ${t(local.receive === "pickup" ? "pickup" : "courier")}.`;
+    $("#coSummary", root).textContent = `${t("cartSub", pending ? pending.body.items.reduce((n, l) => n + l.qty, 0) : cartCount(), money(pending ? pending.body.expectedTotal : totals().total))}. ${t((pending?.body.receive || local.receive) === "pickup" ? "pickup" : "courier")}.`;
     dlg.showModal();
   });
   $("#coCancel", root).addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
-  $("#coForm", root).addEventListener("submit", (e) => {
+  $("#coForm", root).addEventListener("submit", async (e) => {
     e.preventDefault();
-    const name = $("#coName", root), phone = $("#coPhone", root);
-    const nameHint = $("#coNameHint", root), phoneHint = $("#coPhoneHint", root);
-    nameHint.hidden = !!name.value.trim(); nameHint.textContent = t("coNameErr"); nameHint.classList.add("err");
-    const okPhone = phone.value.replace(/\D/g, "").length === 12;
-    phoneHint.textContent = okPhone ? t("coPhoneHint") : t("coPhoneErr"); phoneHint.classList.toggle("err", !okPhone);
-    if (!name.value.trim()) return name.focus();
-    if (!okPhone) return phone.focus();
-
-    const orders = store.get("sz-orders", []);
-    const id = "SZ-" + (24118 + orders.length);
-    const s = totals();
-    // заказ в формате API 1С v2: корзина делится на «из наличия» и «предзаказ» (1С принимает их раздельно).
-    // Отправляет его сервер сайта; пока сервера нет — заказ сохраняется в браузере вместе с готовыми данными для 1С.
-    const apiOrders = window.SZOrders ? SZOrders.buildOrders(state.cart.map((l) => {
-      const p = byId(l.id), o = SZ.lineOffer(l);
-      return { item_id: p.id, size_id: o.sizeId, size: l.size, weight: o.weight, quantity: l.qty, price: o.price, type: o.type, sizeFromComment: !!p.sizeFromComment };
-    }), {
-      id: "WEB-" + id,
-      customer: { name: name.value.trim(), phone: "+" + phone.value.replace(/\D/g, "") },
-      delivery: local.receive === "courier" ? { method: "courier", address: ($("#addrInput", root)?.value || "").trim() } : { method: "pickup" },
-      payment: { method: "cash", status: "unpaid" },
-      comment: ($("#coComment", root)?.value || "").trim(),
-    }) : [];
-    orders.unshift({ id, date: new Date().toISOString(), status: "new", receive: local.receive, items: state.cart.map((l) => ({ ...l })), total: s.total,
-      api: apiOrders.map((o) => ({ ...o, errors: SZOrders.validateOrder(o) })) });
-    store.set("sz-orders", orders);
-    const bonus = store.get("sz-bonus-extra", []); bonus.unshift({ id, pts: s.bonus, date: new Date().toISOString() }); store.set("sz-bonus-extra", bonus);
-    state.cart.splice(0); local.promo = null;
-    $("#coStep", root).hidden = true; $("#coDone", root).hidden = false;
-    $("#coDoneText", root).textContent = apiOrders.length > 1 ? t("doneTextSplit", id) : t("doneText", id);
-    $$("[data-href]", dlg).forEach((el) => { el.href = SZ.href(el.dataset.href); el.onclick = () => dlg.close(); });
-    saveCart();
+    if (sending) return;
+    const errorBox = $("#checkoutError", root), first = $("#coName", root), last = $("#coLast", root);
+    errorBox.textContent = '';
+    if (!auth.user) { dlg.close(); return; }
+    if (!pending && (!first.value.trim() || !last.value.trim())) { errorBox.textContent = t('profileRequired'); return (!first.value.trim() ? first : last).focus(); }
+    if (!pending && local.receive === 'courier' && $("#addrInput", root).value.trim().length < 8) { errorBox.textContent = t('addressRequired'); return; }
+    const submit = $('[type="submit"]', e.target); sending = true; submit.disabled = true;
+    try {
+      if (!pending) {
+        await auth.saveProfile({ first: first.value.trim(), last: last.value.trim() });
+        savePending({ key: crypto.randomUUID(), body: { items: state.cart.map(l => ({ id: l.id, size: l.size ?? null, weight: l.weight ?? null, type: l.type || 'stock', qty: l.qty })),
+          receive: local.receive, address: $("#addrInput", root).value.trim(), comment: $("#coComment", root).value.trim(), expectedTotal: totals().total } });
+      }
+      lockCheckout(true);
+      const result = await auth.api('/orders', { method: 'POST', body: pending.body, headers: { 'Idempotency-Key': pending.key } });
+      // Preserve any extra products added while a previous request was being retried.
+      for (const bought of pending.body.items) {
+        const index = state.cart.findIndex(l => l.id === bought.id && (l.size ?? null) === bought.size && (l.weight ?? null) === bought.weight && (l.type || 'stock') === bought.type);
+        if (index >= 0) { state.cart[index].qty -= bought.qty; if (state.cart[index].qty <= 0) state.cart.splice(index, 1); }
+      }
+      savePending(null); local.promo = null;
+      $("#coStep", root).hidden = true; $("#coDone", root).hidden = false;
+      $("#coDoneText", root).textContent = result.order.number;
+      $$("[data-href]", dlg).forEach(el => { el.href = SZ.href(el.dataset.href); el.onclick = () => dlg.close(); });
+      saveCart();
+    } catch (error) {
+      if (error.uncertain && pending) errorBox.textContent = t('orderRetry');
+      else { if (error.status && error.status !== 401) savePending(null); errorBox.textContent = auth.errorMessage(error); }
+      lockCheckout(!!pending);
+    } finally { sending = false; submit.disabled = false; }
   });
 
   onChange(render);

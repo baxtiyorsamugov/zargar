@@ -1,0 +1,8 @@
+# Copy to ../wrangler.scheduler.toml; JOB_SECRET is a Worker secret, never a var here.
+name = "sofizar-jobs"
+main = "./server/scheduler.mjs"
+compatibility_date = "2026-11-01"
+[vars]
+SITE_URL = "https://sofizar.pages.dev"
+[triggers]
+crons = ["*/2 * * * *"]
