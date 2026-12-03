@@ -1,0 +1,168 @@
+// Server-backed identity. Session tokens stay in an HttpOnly cookie, never in browser storage.
+(() => {
+  const { $, t, esc, state, extend } = SZ;
+  extend({
+    ru: {
+      signIn: 'Войти по SMS', authTitle: 'Вход в личный кабинет', authIntro: 'Введите номер телефона. Отправим код для входа — пароль не нужен.',
+      sendCode: 'Получить код', verifyCode: 'Подтвердить', smsCode: 'Код из SMS', codeSent: p => `Отправили код на ${p}`, resendCode: 'Отправить ещё раз', resendIn: s => `Повторить через ${s} с`, changePhone: 'Изменить номер',
+      welcomeProfile: 'Давайте познакомимся', optionalProfile: 'Можно заполнить сейчас или вернуться к этому позже. Имя и фамилия понадобятся для заказа.', later: 'Позже', saveContinue: 'Сохранить и продолжить',
+      authLoading: 'Загружаем личный кабинет…', guestAccount: 'Личный кабинет', loginNeeded: 'Войдите, чтобы видеть свои заказы, адреса и профиль.', customer: 'Покупатель', profileOptional: 'Необязательно',
+      authUnavailable: 'Вход по SMS пока недоступен. Пожалуйста, попробуйте позже или свяжитесь с нами.', codeInvalid: 'Неверный код. Проверьте SMS и попробуйте ещё раз.', codeExpired: 'Код истёк или закончились попытки. Запросите новый код.',
+      phoneInvalid: 'Введите номер Узбекистана: +998 и 9 цифр.', rateLimit: 'Слишком много попыток. Подождите перед повторной отправкой.', authGeneric: 'Не удалось выполнить запрос. Проверьте соединение и попробуйте ещё раз.',
+      profileInvalid: 'Проверьте данные профиля.', emailInvalid: 'Проверьте email.', birthdayInvalid: 'Проверьте дату рождения.', profileRequired: 'Для заказа укажите имя и фамилию.',
+      addressRequired: 'Укажите полный адрес доставки.', cartChanged: 'Цена или наличие изменились. Обновите корзину перед оформлением.', orderRetry: 'Не удалось получить ответ. Повторите отправку — второй заказ не создастся.',
+      transactionalSms: 'SMS о ваших заказах приходят на подтверждённый номер.', orderRecorded: 'Заказ сохранён в вашем кабинете. О статусе сообщим по SMS.',
+      bonusUnavailable: 'Бонусных начислений пока нет.', accountLoadError: 'Не удалось загрузить заказы.', retry: 'Повторить', st_cancelled: 'Отменён', st_review: 'Уточняем детали',
+      captchaRequired: 'Подтвердите проверку перед отправкой SMS.', codeExpires: 'Код действует 5 минут. Никому его не сообщайте.',
+      smsPending: p => `Запрос кода для ${p} отправлен. Если SMS не придёт, запросите код ещё раз через минуту.`,
+    },
+    uz: {
+      signIn: 'SMS orqali kirish', authTitle: 'Shaxsiy kabinetga kirish', authIntro: 'Telefon raqamingizni kiriting. Kirish kodini yuboramiz — parol kerak emas.',
+      sendCode: 'Kodni olish', verifyCode: 'Tasdiqlash', smsCode: 'SMS kodi', codeSent: p => `Kod ${p} raqamiga yuborildi`, resendCode: 'Qayta yuborish', resendIn: s => `${s} soniyadan keyin takrorlash`, changePhone: 'Raqamni oʻzgartirish',
+      welcomeProfile: 'Keling, tanishamiz', optionalProfile: 'Hozir toʻldirishingiz yoki keyinroq qaytishingiz mumkin. Buyurtma uchun ism va familiya kerak boʻladi.', later: 'Keyinroq', saveContinue: 'Saqlash va davom etish',
+      authLoading: 'Shaxsiy kabinet yuklanmoqda…', guestAccount: 'Shaxsiy kabinet', loginNeeded: 'Buyurtmalar, manzillar va profilingizni koʻrish uchun kiring.', customer: 'Xaridor', profileOptional: 'Ixtiyoriy',
+      authUnavailable: 'SMS orqali kirish hozircha ishlamayapti. Keyinroq urinib koʻring yoki biz bilan bogʻlaning.', codeInvalid: 'Kod notoʻgʻri. SMSni tekshirib, qayta urinib koʻring.', codeExpired: 'Kod muddati yoki urinishlar tugadi. Yangi kod oling.',
+      phoneInvalid: 'Oʻzbekiston raqamini kiriting: +998 va 9 ta raqam.', rateLimit: 'Urinishlar juda koʻp. Qayta yuborishdan oldin kuting.', authGeneric: 'Soʻrov bajarilmadi. Ulanishni tekshirib, qayta urinib koʻring.',
+      profileInvalid: 'Profil maʼlumotlarini tekshiring.', emailInvalid: 'Emailni tekshiring.', birthdayInvalid: 'Tugʻilgan sanani tekshiring.', profileRequired: 'Buyurtma uchun ism va familiyangizni kiriting.',
+      addressRequired: 'Yetkazib berish manzilini toʻliq kiriting.', cartChanged: 'Narx yoki mavjudlik oʻzgardi. Savatni yangilang.', orderRetry: 'Javob olinmadi. Qayta yuboring — ikkinchi buyurtma yaratilmaydi.',
+      transactionalSms: 'Buyurtmalaringiz haqidagi SMS tasdiqlangan raqamga keladi.', orderRecorded: 'Buyurtma kabinetingizda saqlandi. Holati haqida SMS orqali xabar beramiz.',
+      bonusUnavailable: 'Hozircha bonuslar yoʻq.', accountLoadError: 'Buyurtmalar yuklanmadi.', retry: 'Takrorlash', st_cancelled: 'Bekor qilindi', st_review: 'Tafsilotlar aniqlanmoqda',
+      captchaRequired: 'SMS yuborishdan oldin tekshiruvdan oʻting.', codeExpires: 'Kod 5 daqiqa amal qiladi. Uni hech kimga bermang.',
+      smsPending: p => `${p} uchun kod soʻraldi. SMS kelmasa, bir daqiqadan keyin yangi kod soʻrang.`,
+    },
+    en: {
+      signIn: 'Sign in by SMS', authTitle: 'Sign in to your account', authIntro: 'Enter your phone number. We will send a sign-in code — no password needed.',
+      sendCode: 'Get code', verifyCode: 'Verify', smsCode: 'SMS code', codeSent: p => `Code sent to ${p}`, resendCode: 'Send again', resendIn: s => `Resend in ${s}s`, changePhone: 'Change number',
+      welcomeProfile: 'Let’s get acquainted', optionalProfile: 'Fill this in now or come back later. Your first and last name are required for an order.', later: 'Later', saveContinue: 'Save and continue',
+      authLoading: 'Loading your account…', guestAccount: 'Your account', loginNeeded: 'Sign in to see your orders, addresses and profile.', customer: 'Customer', profileOptional: 'Optional',
+      authUnavailable: 'SMS sign-in is currently unavailable. Please try again later or contact us.', codeInvalid: 'Incorrect code. Check the SMS and try again.', codeExpired: 'The code has expired or the attempt limit was reached. Request a new code.',
+      phoneInvalid: 'Enter an Uzbekistan number: +998 and 9 digits.', rateLimit: 'Too many attempts. Please wait before trying again.', authGeneric: 'The request failed. Check your connection and try again.',
+      profileInvalid: 'Check your profile details.', emailInvalid: 'Check your email.', birthdayInvalid: 'Check your date of birth.', profileRequired: 'Enter your first and last name to place an order.',
+      addressRequired: 'Enter your full delivery address.', cartChanged: 'Price or availability has changed. Refresh your cart.', orderRetry: 'No response received. Retry safely — a second order will not be created.',
+      transactionalSms: 'Order status messages are sent to your verified phone number.', orderRecorded: 'Your order is saved in your account. We will send status updates by SMS.',
+      bonusUnavailable: 'No bonus points earned yet.', accountLoadError: 'Could not load your orders.', retry: 'Retry', st_cancelled: 'Cancelled', st_review: 'Confirming details',
+      captchaRequired: 'Complete the verification before requesting an SMS.', codeExpires: 'The code is valid for 5 minutes. Do not share it.',
+      smsPending: p => `A code was requested for ${p}. If the SMS does not arrive, request another code in a minute.`,
+    },
+  });
+  let user = null, csrf = null, refreshPromise, dialog, complete, cooldownTimer, challenge, cooldown = 0, widget, turnstileToken = '';
+  const listeners = new Set();
+  const broadcast = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('sz-identity') : null;
+  const notify = () => listeners.forEach(fn => fn(user));
+  const errorMessage = error => {
+    const key = ({ PHONE_INVALID: 'phoneInvalid', CODE_INVALID: 'codeInvalid', CODE_EXPIRED: 'codeExpired', RATE_LIMIT: 'rateLimit',
+      PROFILE_REQUIRED: 'profileRequired', PROFILE_INVALID: 'profileInvalid', EMAIL_INVALID: 'emailInvalid', BIRTHDAY_INVALID: 'birthdayInvalid',
+      ADDRESS_REQUIRED: 'addressRequired', ADDRESS_INVALID: 'addressRequired', STOCK_CHANGED: 'cartChanged', PRICE_CHANGED: 'cartChanged',
+      SMS_UNAVAILABLE: 'authUnavailable', SERVICE_UNAVAILABLE: 'authUnavailable', CAPTCHA_REQUIRED: 'captchaRequired', AUTH_REQUIRED: 'loginNeeded' })[error?.code];
+    return t(key || 'authGeneric');
+  };
+  async function api(path, { method = 'GET', body, headers = {} } = {}) {
+    let response, data;
+    try {
+      response = await fetch('/api' + path, { method, credentials: 'same-origin', cache: 'no-store', headers: { 'X-SZ-Request': '1', ...(body ? { 'Content-Type': 'application/json' } : {}), ...(csrf ? { 'X-CSRF-Token': csrf } : {}), ...headers }, ...(body ? { body: JSON.stringify(body) } : {}), signal: AbortSignal.timeout(40000) });
+      data = await response.json();
+    } catch { throw Object.assign(new Error('NETWORK'), { code: 'NETWORK', uncertain: method === 'POST' }); }
+    if (!response.ok) {
+      if (response.status === 401) { user = null; csrf = null; notify(); }
+      throw Object.assign(new Error(data.error?.code || 'API_ERROR'), { ...data.error, status: response.status, uncertain: response.status >= 500 });
+    }
+    return data;
+  }
+  async function refresh() {
+    if (refreshPromise) return refreshPromise;
+    refreshPromise = api('/session').then(data => { user = data.user; csrf = data.csrf; notify(); return user; }).finally(() => { refreshPromise = null; });
+    return refreshPromise;
+  }
+  const ready = refresh().catch(() => { notify(); return null; });
+  async function saveProfile(values) {
+    const result = await api('/profile', { method: 'PUT', body: { ...user, ...values } });
+    user = result.user; notify(); return user;
+  }
+  function setError(error) { $('#authError', dialog).textContent = error ? errorMessage(error) : ''; }
+  function step(name) {
+    $('[data-auth-step="phone"]', dialog).hidden = name !== 'phone';
+    $('[data-auth-step="code"]', dialog).hidden = name !== 'code';
+    $('[data-auth-step="profile"]', dialog).hidden = name !== 'profile';
+    setError(null);
+  }
+  function finish() { const resolve = complete; complete = null; dialog.close(); resolve?.(user); }
+  function updateCooldown() {
+    const left = Math.max(0, Math.ceil((cooldown - Date.now()) / 1000)), button = $('#authResend', dialog);
+    button.disabled = left > 0; button.textContent = left ? t('resendIn', left) : t('resendCode');
+  }
+  async function sendCode(form) {
+    const result = await api('/auth/request', { method: 'POST', body: { phone: $('#authPhone', dialog).value, lang: state.lang, turnstile: turnstileToken } });
+    challenge = result; cooldown = Date.now() + result.retryAfter * 1000;
+    $('#authDestination', dialog).textContent = t(result.smsPending ? 'smsPending' : 'codeSent', result.phone);
+    $('#authCode', dialog).value = ''; step('code'); updateCooldown();
+    clearInterval(cooldownTimer); cooldownTimer = setInterval(updateCooldown, 1000);
+    $('#authCode', dialog).focus();
+    if (widget != null) window.turnstile?.reset(widget);
+    turnstileToken = '';
+  }
+  async function busy(form, action) {
+    const buttons = [...form.querySelectorAll('button')];
+    form.setAttribute('aria-busy', 'true'); buttons.forEach(b => { b.disabled = true; }); setError(null);
+    try { await action(); } catch (error) { if (error.retryAfter) cooldown = Date.now() + error.retryAfter * 1000; setError(error); }
+    finally { form.removeAttribute('aria-busy'); buttons.forEach(b => { b.disabled = false; }); if (challenge) updateCooldown(); }
+  }
+  async function mount() {
+    if (dialog) return;
+    document.body.insertAdjacentHTML('beforeend', `<dialog class="modal auth-modal" id="authDialog" aria-labelledby="authTitle">
+      <div class="modal-body"><button type="button" class="icon-btn auth-close" aria-label="${esc(t('cancel'))}"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <form data-auth-step="phone" novalidate><h2 id="authTitle">${t('authTitle')}</h2><p class="modal-sub">${t('authIntro')}</p>
+        <div class="field"><label for="authPhone">${t('coPhone')}</label><input id="authPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67" maxlength="24" required></div>
+        <div id="authCaptcha"></div><button class="btn btn-dark btn-block" type="submit">${t('sendCode')}</button></form>
+      <form data-auth-step="code" hidden novalidate><h2>${t('smsCode')}</h2><p class="modal-sub" id="authDestination"></p>
+        <div class="field"><label class="sr" for="authCode">${t('smsCode')}</label><input id="authCode" class="otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required><small class="hint">${t('codeExpires')}</small></div>
+        <button class="btn btn-dark btn-block" type="submit">${t('verifyCode')}</button>
+        <div class="auth-secondary"><button type="button" class="btn-text" id="authResend"></button><button type="button" class="btn-text" id="authChange">${t('changePhone')}</button></div></form>
+      <form data-auth-step="profile" hidden novalidate><h2>${t('welcomeProfile')}</h2><p class="modal-sub">${t('optionalProfile')}</p>
+        <div class="form-grid"><div class="field"><label for="authFirst">${t('firstName')}</label><input id="authFirst" autocomplete="given-name" maxlength="70"></div>
+        <div class="field"><label for="authLast">${t('lastName')}</label><input id="authLast" autocomplete="family-name" maxlength="70"></div>
+        <div class="field"><label for="authEmail">${t('email')}</label><input id="authEmail" type="email" autocomplete="email" maxlength="150"></div>
+        <div class="field"><label for="authBirthday">${t('bday')}</label><input id="authBirthday" type="date" autocomplete="bday"></div></div>
+        <div class="modal-actions"><button type="button" class="btn btn-light" id="authLater">${t('later')}</button><button type="submit" class="btn btn-dark">${t('saveContinue')}</button></div></form>
+      <p class="auth-error" id="authError" role="alert" aria-live="polite"></p></div></dialog>`);
+    dialog = $('#authDialog');
+    dialog.addEventListener('close', () => { clearInterval(cooldownTimer); const resolve = complete; complete = null; resolve?.(null); });
+    $('.auth-close', dialog).addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+    $('[data-auth-step="phone"]', dialog).addEventListener('submit', e => { e.preventDefault(); busy(e.target, () => sendCode(e.target)); });
+    $('[data-auth-step="code"]', dialog).addEventListener('submit', e => {
+      e.preventDefault(); busy(e.target, async () => {
+        const result = await api('/auth/verify', { method: 'POST', body: { challengeId: challenge.challengeId, code: $('#authCode', dialog).value.trim(), lang: state.lang } });
+        user = result.user; csrf = result.csrf; notify(); broadcast?.postMessage('changed');
+        if (result.isNew) { step('profile'); $('#authFirst', dialog).focus(); } else finish();
+      });
+    });
+    $('#authResend', dialog).addEventListener('click', e => {
+      if (widget != null && !turnstileToken) { step('phone'); return; }
+      busy(e.target.closest('form'), () => sendCode(e.target.closest('form')));
+    });
+    $('#authChange', dialog).addEventListener('click', () => { challenge = null; clearInterval(cooldownTimer); step('phone'); $('#authPhone', dialog).focus(); });
+    $('[data-auth-step="profile"]', dialog).addEventListener('submit', e => { e.preventDefault(); busy(e.target, async () => {
+      await saveProfile({ first: $('#authFirst', dialog).value, last: $('#authLast', dialog).value, email: $('#authEmail', dialog).value, bday: $('#authBirthday', dialog).value, lang: state.lang }); finish();
+    }); });
+    $('#authLater', dialog).addEventListener('click', e => busy(e.target.closest('form'), async () => { await saveProfile({}); finish(); }));
+    const config = await api('/config').catch(() => ({}));
+    if (config.turnstileSiteKey) {
+      const script = document.createElement('script'); script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; script.async = true;
+      script.onload = () => { widget = window.turnstile.render('#authCaptcha', { sitekey: config.turnstileSiteKey, action: 'sms-login', callback: value => { turnstileToken = value; }, 'expired-callback': () => { turnstileToken = ''; } }); };
+      document.head.append(script);
+    }
+  }
+  async function requireUser() {
+    await ready;
+    if (user) return user;
+    await mount();
+    if (dialog.open) return null;
+    challenge = null; step('phone'); dialog.showModal(); $('#authPhone', dialog).focus();
+    return new Promise(resolve => { complete = resolve; });
+  }
+  async function logout() { await api('/auth/logout', { method: 'POST' }); user = null; csrf = null; notify(); broadcast?.postMessage('changed'); }
+  broadcast?.addEventListener('message', () => { refresh().catch(() => {}); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh().catch(() => {}); });
+  addEventListener('pageshow', event => { if (event.persisted) refresh().catch(() => {}); });
+  window.SZAuth = { get user() { return user; }, ready, require: requireUser, api, refresh, saveProfile, logout, errorMessage, onChange: fn => { listeners.add(fn); return () => listeners.delete(fn); } };
+})();

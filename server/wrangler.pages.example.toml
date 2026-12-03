@@ -1,0 +1,9 @@
+# Copy to ../wrangler.local.toml and replace the database ID after creating D1.
+name = "sofizar"
+pages_build_output_dir = "./frontend"
+compatibility_date = "2026-11-01"
+[[d1_databases]]
+binding = "DB"
+database_name = "sofizar-store"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "./server/migrations"

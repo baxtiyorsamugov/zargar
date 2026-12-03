@@ -1,0 +1,80 @@
+import { fail, token } from './security.mjs';
+import { refreshOrderStatus, setPartStatus, STATUSES } from './orders.mjs';
+export async function billing(env, path, body) {
+  const base = env.ORDER_API_URL?.replace(/\/+$/, '');
+  if (!base || !env.ORDER_API_USER || !env.ORDER_API_PASSWORD || !env.ORDER_API_TOKEN) fail('BILLING_UNAVAILABLE', 503);
+  if (new URL(base).protocol !== 'https:') fail('BILLING_HTTPS_REQUIRED', 503);
+  const basic = btoa(String.fromCharCode(...new TextEncoder().encode(`${env.ORDER_API_USER}:${env.ORDER_API_PASSWORD}`)));
+  const response = await fetch(base + path, { method: body ? 'POST' : 'GET', headers: {
+    Authorization: 'Basic ' + basic, 'X-API-Token': env.ORDER_API_TOKEN, Accept: 'application/json', ...(body ? { 'Content-Type': 'application/json; charset=utf-8' } : {}),
+  }, ...(body ? { body: JSON.stringify(body) } : {}), signal: AbortSignal.timeout(8000) });
+  const data = await response.json().catch(() => null);
+  return { status: response.status, body: data };
+}
+export async function drainSms(env, now, send, limit = 3) {
+  const { results } = await env.DB.prepare(`SELECT * FROM sms_outbox s WHERE state='pending' AND next_attempt<=? AND lease_until<=?
+    AND NOT EXISTS(SELECT 1 FROM sms_outbox older WHERE older.order_id=s.order_id AND older.sequence<s.sequence AND older.state IN ('pending','sending'))
+    ORDER BY created_at,sequence,id LIMIT ?`).bind(now, now, limit).all();
+  for (const row of results) {
+    const claimed = await env.DB.prepare(`UPDATE sms_outbox SET state='sending',attempts=attempts+1,lease_until=?
+      WHERE id=? AND state='pending' AND lease_until<=? RETURNING id`).bind(now + 120, row.id, now).first();
+    if (!claimed) continue;
+    try {
+      const providerId = await send(env, row.phone, row.message, row.id);
+      await env.DB.prepare(`UPDATE sms_outbox SET state='sent',provider_id=?,sent_at=?,lease_until=0,last_error=NULL WHERE id=?`).bind(providerId, now, row.id).run();
+    } catch (error) {
+      // A timeout can mean Eskiz accepted the SMS. Never blindly send it a second time.
+      const uncertain = !error.code || error.code === 'SMS_UNCERTAIN';
+      const state = uncertain ? 'uncertain' : row.attempts >= 4 ? 'failed' : 'pending';
+      await env.DB.prepare('UPDATE sms_outbox SET state=?,next_attempt=?,lease_until=0,last_error=? WHERE id=?')
+        .bind(state, now + Math.min(3600, 60 * 2 ** row.attempts), error.code || 'SMS_UNCERTAIN', row.id).run();
+    }
+  }
+}
+export async function tick(env, now, send, callBilling = billing) {
+  const owner = token();
+  const lock = await env.DB.prepare(`INSERT INTO job_locks(name,owner,expires_at) VALUES ('tick',?,?)
+    ON CONFLICT(name) DO UPDATE SET owner=excluded.owner,expires_at=excluded.expires_at WHERE job_locks.expires_at<=? RETURNING owner`).bind(owner, now + 240, now).first();
+  if (!lock || lock.owner !== owner) return { busy: true };
+  try {
+    // A process may have died after sending. Keep these for provider reconciliation, not automatic resend.
+    await env.DB.prepare("UPDATE sms_outbox SET state='uncertain',last_error='SEND_INTERRUPTED' WHERE state='sending' AND lease_until<?").bind(now).run();
+    if (env.ORDER_API_URL) {
+      const { results: parts } = await env.DB.prepare(`SELECT * FROM order_parts WHERE next_attempt<=? AND lease_until<=?
+        AND status NOT IN ('done','cancelled','review') ORDER BY next_attempt LIMIT 3`).bind(now, now).all();
+      for (const part of parts) {
+        await env.DB.prepare('UPDATE order_parts SET lease_until=? WHERE id=?').bind(now + 90, part.id).run();
+        try {
+          const response = await callBilling(env, '/orders' + (part.submitted ? '/' + encodeURIComponent(part.id) : ''), part.submitted ? undefined : JSON.parse(part.payload));
+          if ([200, 201].includes(response.status)) {
+            await env.DB.prepare('UPDATE order_parts SET submitted=1,attempts=0,next_attempt=?,lease_until=0,last_error=NULL WHERE id=?').bind(now + 120, part.id).run();
+            const raw = response.body?.status ?? response.body?.data?.status;
+            let mapping = {}; try { mapping = JSON.parse(env.BILLING_STATUS_MAP || '{}'); } catch { /* Unknown statuses stay unchanged. */ }
+            const status = mapping[raw] || raw;
+            // Monotonic provider version; polling without it still refuses backwards transitions.
+            const version = Number(response.body?.version ?? response.body?.data?.version);
+            if (STATUSES.includes(status)) await setPartStatus(env, part, status, version, now, !version);
+          } else if ([400, 409, 422].includes(response.status)) {
+            await env.DB.prepare("UPDATE order_parts SET status='review',lease_until=0,last_error=? WHERE id=?").bind('BILLING_' + response.status, part.id).run();
+            await refreshOrderStatus(env, part.order_id, now);
+          } else throw new Error('BILLING_' + response.status);
+        } catch {
+          // Same part ID is always reused: a retry after an ambiguous 1C response is idempotent.
+          await env.DB.prepare('UPDATE order_parts SET attempts=attempts+1,next_attempt=?,lease_until=0,last_error=? WHERE id=?')
+            .bind(now + Math.min(3600, 60 * 2 ** Math.min(part.attempts, 6)), 'BILLING_RETRY', part.id).run();
+        }
+      }
+    }
+    // Repair a transition interrupted between the provider update and aggregate/outbox update.
+    const { results: active } = await env.DB.prepare("SELECT id FROM orders WHERE status NOT IN ('done','cancelled') ORDER BY updated_at LIMIT 100").all();
+    for (const order of active) await refreshOrderStatus(env, order.id, now);
+    await drainSms(env, now, send);
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM sessions WHERE expires_at<?').bind(now),
+      env.DB.prepare('DELETE FROM otp_challenges WHERE expires_at<?').bind(now - 3600),
+      env.DB.prepare('DELETE FROM rate_limits WHERE expires_at<?').bind(now - 86400),
+      env.DB.prepare('DELETE FROM integration_events WHERE created_at<?').bind(now - 30 * 86400),
+    ]);
+    return { ok: true };
+  } finally { await env.DB.prepare("DELETE FROM job_locks WHERE name='tick' AND owner=?").bind(owner).run(); }
+}

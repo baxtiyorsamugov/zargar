@@ -4,8 +4,12 @@
   const SPA = !!window.SZ_SPA; // превью-сборка: все страницы в одном файле, переходы по #
 
   const CONTACTS = {
-    callCenter: { display: "+998 93 711-99-99", tel: "+998937119999" },
-    chorsu: { display: "+998 93 919-99-93", tel: "+998939199993" },
+    sales: { display: "+998 93 919-99-93", tel: "+998939199993" },
+    information: { display: "+998 93 919-99-94", tel: "+998939199994" },
+    socials: {
+      instagram: "https://www.instagram.com/sofizar_uz/",
+      telegram: "https://t.me/sofizarjewellery",
+    },
     officeMap: "https://yandex.uz/maps/org/sofizar/122487375595/?ll=69.235063%2C41.374612&z=15",
   };
 
@@ -14,6 +18,8 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.6 4.2-2.2 1.4a11 11 0 0 0 6.5 6.5l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24"><path d="m21 4-3.5 16-5.8-4.5-3.2 3v-5.3L21 4 3 11l5.5 2.2"/><path d="m8.5 18.5 3.2-3 5.8-6.3"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.2-3.8 4.3-5.5 8-5.5s6.8 1.7 8 5.5"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/></symbol>
@@ -55,12 +61,12 @@
   /* ---------- Переводы ---------- */
   const T = {
     uz: {
-      branchDetails: "Manzil va ish vaqtini telefon orqali aniqlashtiring.",
+      socialMedia: "Ijtimoiy tarmoqlar",
       officeAddress: "Oʻzbekiston, Toshkent shahri, Olmazor tumani, Chuqursoy koʻchasi, 49-uy",
       taxId: "STIR",
       mainOffice: "Bosh ofis",
-      chorsuBranch: "Chorsu filiali",
-      callCenter: "Yagona qoʻngʻiroqlar markazi",
+      salesDepartment: "Savdo boʻlimi",
+      informationPhone: "Maʼlumot uchun",
       backTop: "Sahifa boshiga",
       chooseRegion: "Hududni tanlang", stores: "Doʻkonlar", delivery: "Yetkazib berish", payment: "Toʻlov usullari", warranty: "Kafolat",
       about: "Biz haqimizda", contact: "Aloqa", searchLabel: "Qidiruv", searchPh: "Uzuk, sirgʻa, zanjir...",
@@ -134,12 +140,12 @@
       logoutDemo: "Namoyish rejimida chiqish oʻchirilgan",
     },
     ru: {
-      branchDetails: "Адрес и часы работы уточняйте по телефону.",
+      socialMedia: "Социальные сети",
       officeAddress: "Узбекистан, город Ташкент, Алмазарский район, ул. Чукурскай, 49",
       taxId: "ИНН",
       mainOffice: "Главный офис",
-      chorsuBranch: "Филиал Чорсу",
-      callCenter: "Единый колл-центр",
+      salesDepartment: "Отдел продаж",
+      informationPhone: "Для информации",
       backTop: "Наверх",
       chooseRegion: "Выберите регион", stores: "Магазины", delivery: "Доставка", payment: "Способы оплаты", warranty: "Гарантия",
       about: "О нас", contact: "Контакты", searchLabel: "Поиск", searchPh: "Кольцо, серьги, цепь...",
@@ -210,12 +216,12 @@
       logoutDemo: "В демо-режиме выход отключён",
     },
     en: {
-      branchDetails: "Please call to confirm the address and opening hours.",
+      socialMedia: "Social media",
       officeAddress: "49 Chuqursoy Street, Olmazor District, Tashkent, Uzbekistan",
       taxId: "Tax ID",
       mainOffice: "Head office",
-      chorsuBranch: "Chorsu branch",
-      callCenter: "Central call center",
+      salesDepartment: "Sales department",
+      informationPhone: "Information",
       backTop: "Back to top",
       chooseRegion: "Choose a region", stores: "Stores", delivery: "Delivery", payment: "Payment", warranty: "Warranty",
       about: "About us", contact: "Contact", searchLabel: "Search", searchPh: "Ring, earrings, chain...",
@@ -522,7 +528,7 @@
         <a href="${href("about")}" data-i18n="about"></a><a href="${href("faq")}" data-i18n="faq"></a>
       </nav>
       <div class="topbar-end">
-        <a class="phone" href="tel:${CONTACTS.callCenter.tel}" aria-label="${esc(t("callCenter"))}"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>${CONTACTS.callCenter.display}</span></a>
+        <a class="phone" href="tel:${CONTACTS.information.tel}" aria-label="${esc(t("informationPhone"))}"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>${CONTACTS.information.display}</span></a>
         <div class="lang" role="group" aria-label="Til / Язык / Language">
           <button data-lang="uz">UZ</button><button data-lang="ru">RU</button><button data-lang="en">EN</button>
         </div>
@@ -566,10 +572,14 @@
           <li><a href="${href("orders")}" data-i18n="orders"></a></li><li><a href="${href("favorites")}" data-i18n="favs"></a></li>
           <li><a href="${href("bonus")}" data-i18n="bonus"></a></li><li><a href="${href("cart")}" data-i18n="cart"></a></li></ul></div>
         <div class="footer-contact"><h3 data-i18n="contact"></h3><ul>
-          <li><small data-i18n="callCenter"></small><a class="contact-number" data-contact-phone="callCenter"></a></li>
-          <li><small data-i18n="chorsuBranch"></small><a class="contact-number" data-contact-phone="chorsu"></a></li>
+          <li><small data-i18n="salesDepartment"></small><a class="contact-number" data-contact-phone="sales"></a></li>
+          <li><small data-i18n="informationPhone"></small><a class="contact-number" data-contact-phone="information"></a></li>
           <li><small data-i18n="mainOffice"></small><a data-office-map target="_blank" rel="noopener" data-i18n="officeAddress"></a></li>
-        </ul></div>
+        </ul>
+        <div class="social-links">
+          <a class="social-link" data-social-link="instagram" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg><span>Instagram</span></a>
+          <a class="social-link" data-social-link="telegram" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-telegram"/></svg><span>Telegram</span></a>
+        </div></div>
       </div>
       <div class="fineprint"><span>© 2026 SOFIZAR</span><span data-i18n="demo"></span></div>
     </div></footer>
@@ -822,7 +832,7 @@
   /* ---------- Язык ---------- */
   function applyLang() {
     document.documentElement.lang = state.lang;
-    $(".topbar .phone")?.setAttribute("aria-label", t("callCenter") + ": " + CONTACTS.callCenter.display);
+    $(".topbar .phone")?.setAttribute("aria-label", t("informationPhone") + ": " + CONTACTS.information.display);
     renderRegion();
     $$("[data-i18n]").forEach((el) => { const v = T[state.lang][el.dataset.i18n]; if (typeof v === "string") el.textContent = v; });
     $$("[data-i18n-ph]").forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
@@ -1351,6 +1361,7 @@
       link.textContent = phone.display;
     });
     $$("[data-office-map]").forEach((link) => { link.href = CONTACTS.officeMap; });
+    $$("[data-social-link]").forEach((link) => { link.href = CONTACTS.socials[link.dataset.socialLink]; });
 
     $("#regionSelect").addEventListener("change", (event) => {
       const code = event.target.value;
