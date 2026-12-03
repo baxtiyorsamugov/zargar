@@ -31,7 +31,7 @@ export async function sendSms(env, phone, message, id) {
   }
   throw new ApiError('SMS_UNAVAILABLE', 503);
 }
-export const otpMessage = code => `SOFIZAR: Kirish kodi: ${code}. Kodni hech kimga bermang. Amal qilish muddati: 5 daqiqa.`;
+export const otpMessage = code => `Ваш код подтверждения на сайте sofizar.uz: ${code}`;
 const statuses = {
   uz: { new: 'qabul qilindi', prep: 'tayyorlanmoqda', ready: 'olib ketishga tayyor', way: 'yetkazib berilmoqda', done: 'yakunlandi', cancelled: 'bekor qilindi', review: 'aniqlashtirish kerak. Siz bilan bogʻlanamiz' },
   ru: { new: 'принят', prep: 'готовится', ready: 'готов к выдаче', way: 'в пути', done: 'завершён', cancelled: 'отменён', review: 'требует уточнения. Мы свяжемся с вами' },

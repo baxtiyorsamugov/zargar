@@ -135,7 +135,7 @@ async function sendSms(env, phone, message, id) {
   }
   throw new ApiError("SMS_UNAVAILABLE", 503);
 }
-var otpMessage = (code) => `SOFIZAR: Kirish kodi: ${code}. Kodni hech kimga bermang. Amal qilish muddati: 5 daqiqa.`;
+var otpMessage = (code) => `\u0412\u0430\u0448 \u043A\u043E\u0434 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043D\u0438\u044F \u043D\u0430 \u0441\u0430\u0439\u0442\u0435 sofizar.uz: ${code}`;
 var statuses = {
   uz: { new: "qabul qilindi", prep: "tayyorlanmoqda", ready: "olib ketishga tayyor", way: "yetkazib berilmoqda", done: "yakunlandi", cancelled: "bekor qilindi", review: "aniqlashtirish kerak. Siz bilan bog\u02BBlanamiz" },
   ru: { new: "\u043F\u0440\u0438\u043D\u044F\u0442", prep: "\u0433\u043E\u0442\u043E\u0432\u0438\u0442\u0441\u044F", ready: "\u0433\u043E\u0442\u043E\u0432 \u043A \u0432\u044B\u0434\u0430\u0447\u0435", way: "\u0432 \u043F\u0443\u0442\u0438", done: "\u0437\u0430\u0432\u0435\u0440\u0448\u0451\u043D", cancelled: "\u043E\u0442\u043C\u0435\u043D\u0451\u043D", review: "\u0442\u0440\u0435\u0431\u0443\u0435\u0442 \u0443\u0442\u043E\u0447\u043D\u0435\u043D\u0438\u044F. \u041C\u044B \u0441\u0432\u044F\u0436\u0435\u043C\u0441\u044F \u0441 \u0432\u0430\u043C\u0438" },
