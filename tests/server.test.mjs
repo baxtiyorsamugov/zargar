@@ -129,6 +129,14 @@ test('notifications preserve per-order sequence even when two transitions share 
   h.advance(61); await drainSms(h.env, h.now(), h.send); await drainSms(h.env, h.now(), h.send);
   assert.match(h.messages.at(-2).message, /принят/); assert.match(h.messages.at(-1).message, /готов к выдаче/);
 });
+test('waiting for a moderated template preserves the notification without consuming send attempts', async t => {
+  const h = await using(t), c = await profiled(h); h.smsFailure(new ApiError('SMS_TEMPLATE_PENDING', 503));
+  await c.request('/orders', cartBody(), { headers: { 'Idempotency-Key': randomUUID() } });
+  for (let i=0;i<6;i++) { h.advance(301); await drainSms(h.env,h.now(),h.send); }
+  const waiting = await h.DB.prepare('SELECT * FROM sms_outbox').first(); assert.equal(waiting.state,'pending'); assert.equal(waiting.attempts,0);
+  h.advance(301); h.smsFailure(null); await drainSms(h.env,h.now(),h.send);
+  const sent = await h.DB.prepare('SELECT * FROM sms_outbox').first(); assert.equal(sent.state,'sent'); assert.equal(sent.attempts,1);
+});
 test('daily SMS budget is shared across numbers and an unconfigured backend fails closed', async t => {
   const h = await using(t), c = h.client(); h.env.SMS_DAILY_LIMIT = '1';
   assert.equal((await c.request('/auth/request', { phone: '+998901234567' })).status, 200);

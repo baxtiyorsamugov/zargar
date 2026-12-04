@@ -1,10 +1,10 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { otpMessage, orderMessage } from '../server/sms.mjs';
+import { otpMessage, orderMessage, templateSignature } from '../server/sms.mjs';
 import { STATUSES } from '../server/orders.mjs';
 
-export const templateSignature = text => String(text || '').normalize('NFC').replace(/\s+/g, ' ').trim().replace(/\d+/g, '%d');
+export { templateSignature };
 export function desiredTemplates() {
   return [{ key: 'auth', text: otpMessage('123456') }, ...['uz', 'ru', 'en'].flatMap(lang => STATUSES.map(status => ({
     key: `${lang}:${status}`, text: orderMessage('SZ-261204-123456789012345', status, lang),
@@ -34,7 +34,8 @@ async function main() {
       const response = await fetch('https://notify.eskiz.uz/api/user/template', { method: 'POST', headers, body, signal: AbortSignal.timeout(15000) });
       if (!response.ok) {
         const failure = await response.json().catch(() => null);
-        const reason = typeof failure?.message === 'string' ? failure.message.slice(0, 400) : 'No details supplied';
+        const message = [failure?.data?.message, failure?.message, failure?.error].find(value => typeof value === 'string');
+        const reason = message ? message.slice(0, 400) : 'No details supplied';
         throw new Error(`Template ${item.key} submission failed (HTTP ${response.status}): ${reason}. Re-run a read-only check before retrying`);
       }
       // Only safe metadata is printed. No tokens, passwords or SMS recipients are logged.

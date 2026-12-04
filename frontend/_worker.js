@@ -93,6 +93,8 @@ function profileData(body) {
 
 // server/sms.mjs
 var cached = null;
+var approvedTemplates = null;
+var templateSignature = (text) => String(text || "").normalize("NFC").replace(/\s+/g, " ").trim().replace(/\d+/g, "%d");
 function smsConfigured(env) {
   return !!(env.ESKIZ_EMAIL && env.ESKIZ_PASSWORD);
 }
@@ -116,6 +118,23 @@ async function getToken(env, refresh = false) {
 async function sendSms(env, phone, message, id) {
   for (let attempt = 0; attempt < 2; attempt++) {
     const bearer = await getToken(env, attempt > 0);
+    if (!approvedTemplates || approvedTemplates.email !== env.ESKIZ_EMAIL || approvedTemplates.expires <= Date.now()) {
+      let response2;
+      try {
+        response2 = await fetch("https://notify.eskiz.uz/api/user/templates", { headers: { Authorization: "Bearer " + bearer }, signal: AbortSignal.timeout(1e4) });
+      } catch {
+        throw new ApiError("SMS_UNAVAILABLE", 503);
+      }
+      if (response2.status === 401) cached = null;
+      const templates = await response2.json().catch(() => null);
+      if (!response2.ok || !Array.isArray(templates?.result)) throw new ApiError("SMS_UNAVAILABLE", 503);
+      approvedTemplates = {
+        email: env.ESKIZ_EMAIL,
+        expires: Date.now() + 3e5,
+        signatures: new Set(templates.result.filter((row) => row.status === "service").map((row) => templateSignature(row.original_text)))
+      };
+    }
+    if (!approvedTemplates.signatures.has(templateSignature(message))) throw new ApiError("SMS_TEMPLATE_PENDING", 503);
     const form = new FormData();
     form.set("mobile_phone", phone.replace(/^\+/, ""));
     form.set("message", message);
@@ -409,8 +428,9 @@ async function drainSms(env, now, send, limit = 3) {
       await env.DB.prepare(`UPDATE sms_outbox SET state='sent',provider_id=?,sent_at=?,lease_until=0,last_error=NULL WHERE id=?`).bind(providerId, now, row.id).run();
     } catch (error) {
       const uncertain = !error.code || error.code === "SMS_UNCERTAIN";
-      const state = uncertain ? "uncertain" : row.attempts >= 4 ? "failed" : "pending";
-      await env.DB.prepare("UPDATE sms_outbox SET state=?,next_attempt=?,lease_until=0,last_error=? WHERE id=?").bind(state, now + Math.min(3600, 60 * 2 ** row.attempts), error.code || "SMS_UNCERTAIN", row.id).run();
+      const awaitingTemplate = error.code === "SMS_TEMPLATE_PENDING";
+      const state = awaitingTemplate ? "pending" : uncertain ? "uncertain" : row.attempts >= 4 ? "failed" : "pending";
+      await env.DB.prepare("UPDATE sms_outbox SET state=?,next_attempt=?,attempts=attempts-?,lease_until=0,last_error=? WHERE id=?").bind(state, now + (awaitingTemplate ? 300 : Math.min(3600, 60 * 2 ** row.attempts)), awaitingTemplate ? 1 : 0, error.code || "SMS_UNCERTAIN", row.id).run();
     }
   }
 }
