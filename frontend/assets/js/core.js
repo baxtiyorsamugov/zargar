@@ -1347,27 +1347,31 @@
     const wall = document.createElement("div");
     wall.id = "sofizar-parallax-wall";
     wall.setAttribute("aria-hidden", "true");
+    const threads = [
+      { offset: -22, width: .7, tones: ["#b5a080", "#e3d1af", "#c3a16c"], phase: 0, rate: .88 },
+      { offset: -7, width: 2.8, tones: ["#d4ad6a", "#ac7c3f", "#f0dfb8"], phase: .8, rate: 1.05 },
+      { offset: 12, width: 8.5, tones: ["#cba87a", "#e9d8b9", "#b48b52"], phase: 1.7, rate: .78 },
+      { offset: 28, width: 1, tones: ["#e3c891", "#c29c60", "#f1e5cf"], phase: 2.5, rate: 1.18 },
+    ];
     const art = (side) => `<div class="sofizar-side sofizar-side--${side}">
       <svg viewBox="0 0 200 600" preserveAspectRatio="none" focusable="false">
         <defs>
-          <linearGradient id="sz-thread-${side}" x1="0" y1="0" x2=".65" y2="1">
-            <stop stop-color="#cba96e" stop-opacity="0"/>
-            <stop offset=".24" stop-color="#b88f52" stop-opacity=".4"/>
-            <stop offset=".54" stop-color="#c8a46c" stop-opacity=".62"/>
-            <stop offset=".8" stop-color="#d9bd8f" stop-opacity=".32"/>
-            <stop offset="1" stop-color="#cba96e" stop-opacity="0"/>
-          </linearGradient>
+          ${threads.map((thread, index) => `<linearGradient id="sz-thread-${side}-${index}" x1="0" y1="0" x2="${.35 + index * .2}" y2="1">
+            <stop stop-color="${thread.tones[0]}" stop-opacity=".12"/>
+            <stop offset=".28" stop-color="${thread.tones[1]}" stop-opacity=".6"/>
+            <stop offset=".55" stop-color="${thread.tones[2]}" stop-opacity=".35"/>
+            <stop offset=".76" stop-color="${thread.tones[0]}" stop-opacity=".48"/>
+            <stop offset="1" stop-color="${thread.tones[1]}" stop-opacity=".08"/>
+          </linearGradient>`).join("")}
           <radialGradient id="sz-wash-${side}">
-            <stop stop-color="#dfc391" stop-opacity=".12"/>
+            <stop stop-color="#dfc391" stop-opacity=".09"/>
             <stop offset="1" stop-color="#fff" stop-opacity="0"/>
           </radialGradient>
         </defs>
         <ellipse cx="60" cy="300" rx="135" ry="285" fill="url(#sz-wash-${side})"/>
-        <g fill="none" stroke="url(#sz-thread-${side})" stroke-linecap="round">
-          <g class="sofizar-filament"><path d="M18 -24 C183 84 184 181 96 273 C8 365 32 467 151 624" stroke-width="1.3" vector-effect="non-scaling-stroke"/></g>
-          <g class="sofizar-filament"><path d="M-6 -24 C151 91 159 184 75 274 C-7 361 15 476 125 624" stroke-width=".7" vector-effect="non-scaling-stroke"/></g>
-          <g class="sofizar-filament"><path d="M47 -24 C203 81 208 185 121 282 C40 373 62 470 177 624" stroke-width=".65" vector-effect="non-scaling-stroke"/></g>
-        </g>
+        ${threads.map((thread, index) => `<path class="sofizar-filament" ${thread.width > 1
+          ? `fill="url(#sz-thread-${side}-${index})"`
+          : `fill="none" stroke="url(#sz-thread-${side}-${index})" stroke-width="${thread.width}" vector-effect="non-scaling-stroke"`} stroke-linecap="round"/>`).join("")}
       </svg>
     </div>`;
     wall.innerHTML = art("left") + art("right");
@@ -1381,6 +1385,40 @@
     let frame = 0;
     let progress = null;
     let lastTime = 0;
+    let previousScroll = scrollY;
+    let phase = 0;
+    let drift = 0;
+    let energy = 0;
+    const point = ([x, y]) => `${x.toFixed(2)},${y.toFixed(1)}`;
+    const curve = (points, command = "M") => {
+      let path = command + point(points[0]);
+      for (let i = 1; i < points.length - 1; i++) {
+        const [x, y] = points[i], [nextX, nextY] = points[i + 1];
+        path += `Q${point(points[i])} ${point([(x + nextX) / 2, (y + nextY) / 2])}`;
+      }
+      return path + "T" + point(points[points.length - 1]);
+    };
+    const drawWaves = (amplitude) => strands.forEach((strand, index) => {
+      const thread = threads[index % threads.length];
+      const sidePhase = index < threads.length ? 0 : .9;
+      const centers = [], outer = [], inner = [];
+      // Only eight small paths change, with 24 samples each; no filters or layout changes.
+      for (let sample = 0; sample <= 24; sample++) {
+        const u = sample / 24;
+        const envelope = Math.sin(Math.PI * u);
+        const wave = Math.sin(u * Math.PI * 2.8 - phase * thread.rate + thread.phase + sidePhase);
+        const ripple = Math.sin(u * Math.PI * 5.2 + phase * .65 + thread.phase) * .24;
+        const x = 75 + thread.offset + Math.sin(u * Math.PI * 2.6 - .9 + thread.phase * .12) * 43
+          + (wave + ripple) * amplitude * envelope;
+        const halfWidth = thread.width * (.35 + envelope * .65) / 2;
+        centers.push([x, u * 600]);
+        outer.push([x + halfWidth, u * 600]);
+        inner.push([x - halfWidth, u * 600]);
+      }
+      strand.setAttribute("d", thread.width > 1
+        ? curve(outer) + curve(inner.reverse(), "L") + "Z"
+        : curve(centers));
+    });
     const render = (time) => {
       frame = 0;
       // Read geometry together, before any writes. Fixed art cannot affect layout.
@@ -1391,23 +1429,26 @@
       const range = Math.max(1, footerTop + scrollY - innerHeight + 24);
       const target = reduced.matches ? 0 : Math.min(1, Math.max(0, scrollY / range));
       if (progress === null) progress = target;
-      const step = 1 - Math.exp(-Math.min(time - lastTime || 16, 64) / 85);
+      const dt = Math.max(1, Math.min(time - lastTime || 16, 64));
+      const step = 1 - Math.exp(-dt / 85);
       progress += (target - progress) * step;
       if (Math.abs(target - progress) < .0001) progress = target;
       lastTime = time;
+      const delta = scrollY - previousScroll;
+      previousScroll = scrollY;
+      const speed = reduced.matches ? 0 : Math.min(3, Math.max(-3, delta / dt));
+      drift += (speed - drift) * (1 - Math.exp(-dt / 90));
+      energy += (Math.abs(speed) - energy) * (1 - Math.exp(-dt / 140));
+      if (!reduced.matches) phase += delta * .008 + drift * dt * .003;
       const travel = Math.max(0, innerHeight - height - 16 - top);
       const y = Math.min(top + (reduced.matches ? 0 : progress) * travel, bottom - height);
       wall.style.setProperty("--art-top", `${top.toFixed(1)}px`);
       wall.style.setProperty("--art-bottom", `${Math.max(0, innerHeight - bottom).toFixed(1)}px`);
       left.style.transform = right.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`;
-      const unfolding = reduced.matches ? 0 : Math.sin(progress * Math.PI);
-      strands.forEach((strand, index) => {
-        const thread = index % 3 - 1;
-        const side = index < 3 ? 1 : -1;
-        const spread = thread * unfolding;
-        strand.style.transform = `translate(${(spread * 11).toFixed(2)}px,0) rotate(${(side * (progress - .5) * thread * 7).toFixed(2)}deg) skewX(${(spread * 2).toFixed(2)}deg)`;
-      });
-      if (!reduced.matches && progress !== target) frame = requestAnimationFrame(render);
+      drawWaves(reduced.matches ? 0 : 6 + Math.min(1, energy / 1.4) * 22);
+      if (!reduced.matches && (progress !== target || Math.abs(drift) > .004 || energy > .004)) {
+        frame = requestAnimationFrame(render);
+      }
     };
     const update = () => {
       if (!frame) frame = requestAnimationFrame(render);
@@ -1419,6 +1460,9 @@
       frame = 0;
       progress = null;
       lastTime = 0;
+      previousScroll = scrollY;
+      phase = reduced.matches ? 0 : scrollY * .008;
+      drift = energy = 0;
       if (wide.matches && !document.hidden) {
         addEventListener("resize", update);
         if (!reduced.matches) addEventListener("scroll", update, { passive: true });
