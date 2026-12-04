@@ -72,7 +72,7 @@
       about: "Biz haqimizda", contact: "Aloqa", searchLabel: "Qidiruv", searchPh: "Uzuk, sirgʻa, zanjir...",
       account: "Kabinet", favs: "Sevimlilar", cart: "Savat", catalog: "Katalog", home: "Bosh sahifa",
       c_rings: "Uzuklar", c_earrings: "Sirgʻalar", c_bracelets: "Bilaguzuklar", c_chains: "Zanjirlar",
-      c_pendants: "Taqinchoqlar", c_sets: "Toʻplamlar", c_gifts: "Sovgʻalar",
+      c_pendants: "Kulonlar", c_sets: "Toʻplamlar", c_gifts: "Sovgʻalar",
       newItems: "Yangi mahsulotlar", sales: "Aksiyalar", info: "Maʼlumot",
       footerAbout: "SOFIZAR — Oʻzbekistonning zargarlik brendi. 25 yildan ortiq tajriba va zamonaviy texnologiyalar.",
       demo: "",
@@ -151,7 +151,7 @@
       about: "О нас", contact: "Контакты", searchLabel: "Поиск", searchPh: "Кольцо, серьги, цепь...",
       account: "Кабинет", favs: "Избранное", cart: "Корзина", catalog: "Каталог", home: "Главная",
       c_rings: "Кольца", c_earrings: "Серьги", c_bracelets: "Браслеты", c_chains: "Цепи",
-      c_pendants: "Подвески", c_sets: "Комплекты", c_gifts: "Подарки",
+      c_pendants: "Кулоны", c_sets: "Комплекты", c_gifts: "Подарки",
       newItems: "Новинки", sales: "Акции", info: "Информация",
       footerAbout: "SOFIZAR — ювелирный бренд Узбекистана. Более 25 лет опыта и современные технологии.",
       demo: "",
@@ -315,7 +315,7 @@
     P(10, "p4", "white", 3.7, 6490000, { pop: 55 }),
   ];
   PRODUCTS.forEach((p) => { p.sku = `SZ-${({ rings: "R", earrings: "E", chains: "N", bracelets: "B" })[p.cat]}${String(p.id).padStart(4, "0")}`; });
-  const CATS = ["rings", "earrings", "bracelets", "chains"];
+  const CATS = ["rings", "earrings", "bracelets", "chains", "pendants"];
   const METALS = ["yellow", "white", "rose"]; // серебра в ассортименте нет (решение 29.11.2026)
 
   /* ---------- Каталог из 1С: data/catalog.js (window.SZ_CATALOG) собирает zargar/api-sync ---------- */
@@ -325,6 +325,8 @@
     const RING_SIZES = Array.from({ length: 15 }, (_, i) => 15 + i / 2);
     const skipped = [];
     const real = CATALOG.products.filter((c) => (CATS.includes(c.cat) && METALS.includes(c.metal)) || (skipped.push(c), false)).map((c, i) => {
+      // Older catalog snapshots grouped pendants with chains.
+      const cat = c.cat === "chains" && /^(подвеск|кулон)/i.test(c.product_type || c.name || "") ? "pendants" : c.cat;
       const key = "x" + i;
       // в 1С наименование = вид изделия («Кольцо»), поэтому добавляем артикул, чтобы карточки различались
       const title = c.name === c.product_type ? `${c.name} ${c.article}` : c.name;
@@ -335,9 +337,9 @@
       (c.sizes || []).forEach((s) => { sizeInfo[Number(s.value)] = { size_id: s.size_id || "", stock: s.stock, v: variants(s.v) }; });
       const known = Object.keys(sizeInfo).map(Number).sort((a, b) => a - b);
       return {
-        id: c.id, key, name: c.name, cat: c.cat, metal: c.metal, probe: c.probe, w: c.w,
+        id: c.id, key, name: c.name, cat, metal: c.metal, probe: c.probe, w: c.w,
         price: c.price, priceMax: c.priceMax ?? c.price, preorderPrice: c.preorderPrice ?? c.price, priority: c.priority || 0,
-        unit: c.cat === "chains" || c.cat === "bracelets" ? "cm" : undefined,
+        unit: cat === "chains" || cat === "bracelets" ? "cm" : undefined,
         // размеры из 1С (в наличии и под заказ); кольцу без размеров в 1С — стандартная сетка 15–22,
         // такой размер уходит в заказ комментарием (sizeFromComment), т.к. size_id в 1С нет
         sizes: known.length ? known : c.cat === "rings" ? RING_SIZES : undefined,

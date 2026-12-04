@@ -3,6 +3,8 @@ import { readFile } from 'node:fs/promises';
 import { createHandler } from '../../server/index.mjs';
 export const product = { id: 'a1111111-1111-4111-8111-111111111111', article: 'R-100', name: 'Ring', cat: 'rings', metal: 'yellow', preorderPrice: 1100000,
   sizes: [{ size_id: 'size17', value: '17', variants: [{ weight: 2.5, stock: 3, price: 1250000 }] }], image: 'data/img/test.jpg' };
+export const pendant = { ...product, id: 'b1111111-1111-4111-8111-111111111111', article: 'P-100', name: 'Pendant', cat: 'pendants',
+  sizes: null, variants: [{ weight: 1.4, stock: 2, price: 1400000 }] };
 export const cartBody = () => ({ items: [{ id: product.id, size: 17, weight: 2.5, type: 'stock', qty: 1 }], receive: 'pickup', address: '', comment: '', expectedTotal: 1250000 });
 export async function harness() {
   const mf = new Miniflare(convertV4MiniflareOptions({ modules: true, script: 'export default { fetch() { return new Response("test"); } };', compatibilityDate: '2026-11-01', d1Databases: ['DB'] }));
@@ -13,7 +15,7 @@ export async function harness() {
   const messages = [], billingCalls = [];
   const env = { DB, AUTH_SECRET: 'test-only-auth-secret-32-bytes-not-a-live-key', ESKIZ_EMAIL: 'test@example.invalid', ESKIZ_PASSWORD: 'test-only',
     JOB_SECRET: 'test-only-job-secret-32-bytes-not-a-live-key', INTEGRATION_SECRET: 'test-only-integration-secret-32-bytes-not-a-live-key',
-    ASSETS: { fetch: async () => Response.json({ products: [product] }) } };
+    ASSETS: { fetch: async () => Response.json({ products: [product, pendant] }) } };
   const send = async (_env, phone, message, id) => { messages.push({ phone, message, id }); if (smsError) throw smsError; return 'provider-' + id; };
   const handler = createHandler({ clock: () => now, send, callBilling: async (_env, path, body) => { billingCalls.push({ path, body }); return { status: body ? 201 : 200, body: { status: 'prep', version: now } }; } });
   function client() {

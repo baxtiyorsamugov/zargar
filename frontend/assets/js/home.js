@@ -4,7 +4,7 @@
   const root = $('main[data-page="home"]'); if (!root) return;
 
   const CATS = [
-    "rings", "earrings", "bracelets", "chains",
+    "rings", "earrings", "bracelets", "chains", "pendants",
   ];
   const BENEFIT_ICONS = ["i-gem", "i-shield", "i-truck", "i-gift", "i-card"];
   const state = { tab: "new" };

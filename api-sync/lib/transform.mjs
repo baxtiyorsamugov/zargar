@@ -8,7 +8,8 @@ export const PRODUCT_TYPE_RULES = [
   [/^(кольц|печатк)/, "rings"],
   [/^(серьг|пусет|конго)/, "earrings"],
   [/^браслет/, "bracelets"],
-  [/^(цеп|колье|подвеск|кулон|ожерель)/, "chains"],
+  [/^(подвеск|кулон)/, "pendants"],
+  [/^(цеп|колье|ожерель)/, "chains"],
 ];
 export const catFromType = (t) => PRODUCT_TYPE_RULES.find(([re]) => re.test(norm(t)))?.[1] || null;
 export const COLOR_TO_METAL = {

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { harness, cartBody } from './helpers/server.mjs';
+import { harness, cartBody, pendant } from './helpers/server.mjs';
 import { ApiError, normalizePhone } from '../server/security.mjs';
 import { tick, drainSms } from '../server/jobs.mjs';
 import { setPartStatus } from '../server/orders.mjs';
@@ -74,6 +74,15 @@ test('checkout derives prices and identity on the server, and requires complete 
   assert.equal((await c.request('/orders', body, options)).data.error.code, 'STOCK_CHANGED');
   const result = await c.request('/orders', { ...cartBody(), customer: { phone: '+998991111111' } }, options); assert.equal(result.status, 201);
   const stored = await h.DB.prepare('SELECT customer FROM orders').first(); assert.equal(JSON.parse(stored.customer).phone, '+998901234567');
+});
+test('checkout accepts the separate pendant category without requiring a ring size', async t => {
+  const h = await using(t), c = await profiled(h);
+  const body = { ...cartBody(), items: [{ id: pendant.id, size: null, weight: 1.4, type: 'stock', qty: 1 }], expectedTotal: 1400000 };
+  const result = await c.request('/orders', body, { headers: { 'Idempotency-Key': randomUUID() } });
+  assert.equal(result.status, 201);
+  assert.equal(result.data.order.items[0].article, 'P-100');
+  assert.equal(result.data.order.items[0].size, null);
+  assert.equal(result.data.order.total, 1400000);
 });
 test('concurrent checkout retries create one order and one SMS; changed payload cannot reuse the key', async t => {
   const h = await using(t), c = await profiled(h), key = randomUUID(), options = { headers: { 'Idempotency-Key': key } }, body = cartBody();

@@ -82,7 +82,7 @@ test("клиент: Basic + X-API-Token, пагинация, различени�
 test("реальные значения 1С: названия и типы", () => {
   assert.equal(cleanName("181001926 Кольцо (585,5)", "181001926"), "Кольцо");
   assert.equal(cleanName("Кольцо из белого золота", "SZ-1"), "Кольцо из белого золота");
-  for (const [t, c] of [["Кольцо", "rings"], ["Кольцо обручальное", "rings"], ["Серьги", "earrings"], ["Подвеска", "chains"],
+  for (const [t, c] of [["Кольцо", "rings"], ["Кольцо обручальное", "rings"], ["Серьги", "earrings"], ["Подвеска", "pendants"], ["Кулон", "pendants"],
     ["Цепь руное плетение", "chains"], ["Браслет с размерами", "bracelets"], ["Браслет цеп. с размерами", "bracelets"], ["Брошь", null]])
     assert.equal(catFromType(t), c, t);
 });

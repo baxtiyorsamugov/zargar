@@ -1,6 +1,6 @@
 import { fail, hash, textField, rate } from './security.mjs';
 import { orderMessage } from './sms.mjs';
-const CATEGORIES = new Set(['rings', 'earrings', 'bracelets', 'chains']);
+const CATEGORIES = new Set(['rings', 'earrings', 'bracelets', 'chains', 'pendants']);
 const METALS = new Set(['yellow', 'rose', 'white']);
 export const STATUSES = ['new', 'prep', 'ready', 'way', 'done', 'cancelled', 'review'];
 export function orderNumber(id, now) {

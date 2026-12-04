@@ -258,7 +258,7 @@ async function updateProfile(env, user, body, now) {
 }
 
 // server/orders.mjs
-var CATEGORIES = /* @__PURE__ */ new Set(["rings", "earrings", "bracelets", "chains"]);
+var CATEGORIES = /* @__PURE__ */ new Set(["rings", "earrings", "bracelets", "chains", "pendants"]);
 var METALS = /* @__PURE__ */ new Set(["yellow", "rose", "white"]);
 var STATUSES = ["new", "prep", "ready", "way", "done", "cancelled", "review"];
 function orderNumber(id, now) {
