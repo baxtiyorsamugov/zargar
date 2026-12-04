@@ -1348,10 +1348,10 @@
     wall.id = "sofizar-parallax-wall";
     wall.setAttribute("aria-hidden", "true");
     const threads = [
-      { offset: -22, width: .7, tones: ["#b5a080", "#e3d1af", "#c3a16c"], phase: 0, rate: .88 },
-      { offset: -7, width: 2.8, tones: ["#d4ad6a", "#ac7c3f", "#f0dfb8"], phase: .8, rate: 1.05 },
-      { offset: 12, width: 8.5, tones: ["#cba87a", "#e9d8b9", "#b48b52"], phase: 1.7, rate: .78 },
-      { offset: 28, width: 1, tones: ["#e3c891", "#c29c60", "#f1e5cf"], phase: 2.5, rate: 1.18 },
+      { offset: -24, width: .65, bend: 40, turns: 2.45, taper: 1, opacity: .85, tones: ["#b5a080", "#e3d1af", "#c3a16c"], phase: 0, rate: .88 },
+      { offset: -8, width: 4.2, bend: 46, turns: 2.75, taper: 1.3, opacity: .85, tones: ["#d4ad6a", "#ac7c3f", "#f0dfb8"], phase: .8, rate: 1.05 },
+      { offset: 12, width: 9, bend: 34, turns: 2.35, taper: 2.2, opacity: .65, tones: ["#cba87a", "#e9d8b9", "#b48b52"], phase: 1.7, rate: .78 },
+      { offset: 29, width: 17, bend: 29, turns: 2.6, taper: .7, opacity: .55, tones: ["#dfc28e", "#cba56e", "#ead4ac"], phase: 2.5, rate: 1.18 },
     ];
     const art = (side) => `<div class="sofizar-side sofizar-side--${side}">
       <svg viewBox="0 0 200 600" preserveAspectRatio="none" focusable="false">
@@ -1369,7 +1369,7 @@
           </radialGradient>
         </defs>
         <ellipse cx="60" cy="300" rx="135" ry="285" fill="url(#sz-wash-${side})"/>
-        ${threads.map((thread, index) => `<path class="sofizar-filament" ${thread.width > 1
+        ${threads.map((thread, index) => `<path class="sofizar-filament" opacity="${thread.opacity}" ${thread.width > 1
           ? `fill="url(#sz-thread-${side}-${index})"`
           : `fill="none" stroke="url(#sz-thread-${side}-${index})" stroke-width="${thread.width}" vector-effect="non-scaling-stroke"`} stroke-linecap="round"/>`).join("")}
       </svg>
@@ -1408,9 +1408,9 @@
         const envelope = Math.sin(Math.PI * u);
         const wave = Math.sin(u * Math.PI * 2.8 - phase * thread.rate + thread.phase + sidePhase);
         const ripple = Math.sin(u * Math.PI * 5.2 + phase * .65 + thread.phase) * .24;
-        const x = 75 + thread.offset + Math.sin(u * Math.PI * 2.6 - .9 + thread.phase * .12) * 43
+        const x = 75 + thread.offset + Math.sin(u * Math.PI * thread.turns - .9 + thread.phase * .12) * thread.bend
           + (wave + ripple) * amplitude * envelope;
-        const halfWidth = thread.width * (.35 + envelope * .65) / 2;
+        const halfWidth = thread.width * (.2 + Math.pow(envelope, thread.taper) * .8) / 2;
         centers.push([x, u * 600]);
         outer.push([x + halfWidth, u * 600]);
         inner.push([x - halfWidth, u * 600]);
@@ -1437,9 +1437,9 @@
       const delta = scrollY - previousScroll;
       previousScroll = scrollY;
       const speed = reduced.matches ? 0 : Math.min(3, Math.max(-3, delta / dt));
-      drift += (speed - drift) * (1 - Math.exp(-dt / 90));
-      energy += (Math.abs(speed) - energy) * (1 - Math.exp(-dt / 140));
-      if (!reduced.matches) phase += delta * .008 + drift * dt * .003;
+      drift += (speed - drift) * (1 - Math.exp(-dt / 160));
+      energy += (Math.abs(speed) - energy) * (1 - Math.exp(-dt / 220));
+      if (!reduced.matches) phase += delta * .004 + drift * dt * .0015;
       const travel = Math.max(0, innerHeight - height - 16 - top);
       const y = Math.min(top + (reduced.matches ? 0 : progress) * travel, bottom - height);
       wall.style.setProperty("--art-top", `${top.toFixed(1)}px`);
@@ -1461,7 +1461,7 @@
       progress = null;
       lastTime = 0;
       previousScroll = scrollY;
-      phase = reduced.matches ? 0 : scrollY * .008;
+      phase = reduced.matches ? 0 : scrollY * .004;
       drift = energy = 0;
       if (wide.matches && !document.hidden) {
         addEventListener("resize", update);
