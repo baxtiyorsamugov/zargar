@@ -108,20 +108,22 @@ html[data-tab-focus] :focus { outline: 2px solid var(--champagne-gold); outline-
   #sofizar-parallax-wall {
     position: fixed; inset: 0; z-index: 1; display: block;
     overflow: hidden; pointer-events: none; contain: layout paint;
+    clip-path: inset(var(--art-top, 190px) 0 var(--art-bottom, 0px));
   }
   .sofizar-side {
-    position: absolute; top: -80px; bottom: -80px;
-    width: max(56px, calc((100% - var(--wrap)) / 2));
-    background-repeat: no-repeat; background-size: 100% 100%; opacity: .86;
+    position: absolute; top: 0; height: min(400px, 38vh);
+    width: min(200px, max(56px, calc((100% - var(--wrap)) / 2)));
+    contain: layout paint;
   }
-  .sofizar-side--left { left: 0; background-image: url('../img/sofizar/side-left.svg'); }
-  .sofizar-side--right { right: 0; background-image: url('../img/sofizar/side-right.svg'); }
+  .sofizar-side--left { left: 0; }
+  .sofizar-side--right { right: 0; }
+  .sofizar-side svg { display: block; width: 100%; height: 100%; overflow: hidden; }
+  .sofizar-side--right svg { transform: scaleX(-1); }
+  .sofizar-filament { transform-origin: 90px 300px; }
+  .footer { position: relative; z-index: 2; }
 }
 @media (min-width: 1440px) and (prefers-reduced-motion: no-preference) {
   .sofizar-side { will-change: transform; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sofizar-side { transform: none !important; }
 }
 .section { padding-block: clamp(40px, 6vw, 72px) 0; }
 .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-6); margin-bottom: var(--space-6); }
