@@ -1339,6 +1339,43 @@
     });
   }
 
+  /* One shared, non-interactive layer; no scroll work on small screens. */
+  function mountSideDecoration() {
+    if (document.getElementById("sofizar-parallax-wall")) return;
+    const wall = document.createElement("div");
+    wall.id = "sofizar-parallax-wall";
+    wall.setAttribute("aria-hidden", "true");
+    wall.innerHTML = '<div class="sofizar-side sofizar-side--left"></div><div class="sofizar-side sofizar-side--right"></div>';
+    document.body.appendChild(wall);
+    const [left, right] = wall.children;
+    const wide = matchMedia("(min-width: 1440px)");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    const render = () => {
+      frame = 0;
+      const movement = Math.sin(scrollY / 930) * 42;
+      left.style.transform = `translate3d(0,${movement.toFixed(1)}px,0)`;
+      right.style.transform = `translate3d(0,${(-movement * .8).toFixed(1)}px,0)`;
+    };
+    const update = () => {
+      if (!frame) frame = requestAnimationFrame(render);
+    };
+    const configure = () => {
+      removeEventListener("scroll", update);
+      cancelAnimationFrame(frame);
+      frame = 0;
+      if (wide.matches && !reduced.matches) {
+        addEventListener("scroll", update, { passive: true });
+        render();
+      } else {
+        left.style.transform = right.style.transform = "";
+      }
+    };
+    wide.addEventListener("change", configure);
+    reduced.addEventListener("change", configure);
+    configure();
+  }
+
   /* ---------- Монтирование ---------- */
   function mount() {
     let isFirstVisit = false;
@@ -1353,6 +1390,7 @@
     document.body.insertAdjacentHTML("afterbegin", ICONS);
     $("#chrome-top").outerHTML = chromeTop();
     $("#chrome-bottom").outerHTML = chromeBottom();
+    mountSideDecoration();
     $$("[data-href]").forEach((el) => { el.href = href(el.dataset.href); });
     $$("[data-contact-phone]").forEach((link) => {
       const phone = CONTACTS[link.dataset.contactPhone];
