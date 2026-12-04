@@ -242,6 +242,10 @@ async function updateProfile(env, user, body, now) {
 var CATEGORIES = /* @__PURE__ */ new Set(["rings", "earrings", "bracelets", "chains"]);
 var METALS = /* @__PURE__ */ new Set(["yellow", "rose", "white"]);
 var STATUSES = ["new", "prep", "ready", "way", "done", "cancelled", "review"];
+function orderNumber(id, now) {
+  const suffix = Number.parseInt(id.replaceAll("-", "").slice(0, 12), 16).toString(10).padStart(15, "0");
+  return "SZ-" + new Date(now * 1e3).toISOString().slice(2, 10).replaceAll("-", "") + "-" + suffix;
+}
 var rank = { new: 0, prep: 1, ready: 2, way: 3, done: 4 };
 var catalogCache;
 async function catalog(request, env) {
@@ -317,7 +321,7 @@ async function placeOrder(request, env, user, body, now) {
   const deliveryFee = body.receive === "courier" ? 3e6 : 0;
   const total = lines.reduce((n, l) => n + l.price * l.qty, deliveryFee);
   if (!Number.isSafeInteger(total) || !Number.isFinite(body.expectedTotal) || Math.abs(Math.round(body.expectedTotal * 100) - total) > 1) fail("PRICE_CHANGED", 409);
-  const id = crypto.randomUUID(), number = "SZ-" + new Date(now * 1e3).toISOString().slice(2, 10).replaceAll("-", "") + "-" + id.slice(0, 6).toUpperCase();
+  const id = crypto.randomUUID(), number = orderNumber(id, now);
   const customer = { name: `${user.first_name} ${user.last_name}`, phone: user.phone, ...user.email ? { email: user.email } : {} };
   const statements = [env.DB.prepare(`INSERT INTO orders(id,number,user_id,request_key,request_hash,language,receive,total,delivery_fee,customer,items,comment,created_at,updated_at)
     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(user_id,request_key) DO NOTHING`).bind(id, number, user.id, key, digest, user.language, body.receive, total, deliveryFee, JSON.stringify(customer), JSON.stringify(lines), comment, now, now)];

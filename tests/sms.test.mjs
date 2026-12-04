@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { sendSms, otpMessage, orderMessage } from '../server/sms.mjs';
+import { orderNumber } from '../server/orders.mjs';
+import { desiredTemplates, templateSignature } from '../scripts/eskiz-templates.mjs';
+import ordersApi from '../frontend/assets/js/orders.js';
 test('Eskiz adapter authenticates on the server and sends normalized number, approved sender and stable message ID', async t => {
   const calls = [], env = { ESKIZ_EMAIL: 'adapter-test@example.invalid', ESKIZ_PASSWORD: 'test-password', ESKIZ_FROM: 'SOFIZAR' };
   t.mock.method(globalThis, 'fetch', async (url, options) => {
@@ -42,4 +45,17 @@ test('every supported status has a transactional message in all site languages',
   for (const lang of ['uz', 'ru', 'en']) for (const status of ['new', 'prep', 'ready', 'way', 'done', 'cancelled', 'review']) {
     const text = orderMessage('SZ-123', status, lang); assert.match(text, /SOFIZAR/); assert.match(text, /SZ-123/); assert.ok(!text.includes('undefined'));
   }
+});
+test('new order references match Eskiz numeric template variables and the 1C order-ID contract', () => {
+  const number = orderNumber('abcdefab-cdef-4fff-afff-ffffffffffff', 1800000000);
+  assert.match(number, /^SZ-\d{6}-\d{15}$/);
+  const sample = 'SZ-261204-123456789012345';
+  for (const lang of ['uz', 'ru', 'en']) for (const status of ['new', 'prep', 'ready', 'way', 'done', 'cancelled', 'review']) {
+    assert.equal(templateSignature(orderMessage(number, status, lang)), templateSignature(orderMessage(sample, status, lang)));
+  }
+  const payload = ordersApi.buildOrders([{ item_id: 'test-item', size_id: 'test-size', type: 'stock', weight: 2.5, quantity: 1, price: 1250000 }], {
+    id: number, customer: { name: 'Test Customer', phone: '+998901234567' },
+  })[0];
+  assert.deepEqual(ordersApi.validateOrder(payload), []);
+  const templates = desiredTemplates(); assert.equal(templates.length, 22); assert.equal(new Set(templates.map(item => templateSignature(item.text))).size, 22);
 });
