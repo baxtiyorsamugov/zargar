@@ -1,5 +1,7 @@
 import { ApiError, fail } from './security.mjs';
 let cached = null;
+let approvedTemplates = null;
+export const templateSignature = text => String(text || '').normalize('NFC').replace(/\s+/g, ' ').trim().replace(/\d+/g, '%d');
 export function smsConfigured(env) { return !!(env.ESKIZ_EMAIL && env.ESKIZ_PASSWORD); }
 async function getToken(env, refresh = false) {
   if (!smsConfigured(env)) fail('SMS_UNAVAILABLE', 503);
@@ -17,6 +19,17 @@ async function getToken(env, refresh = false) {
 export async function sendSms(env, phone, message, id) {
   for (let attempt = 0; attempt < 2; attempt++) {
     const bearer = await getToken(env, attempt > 0);
+    if (!approvedTemplates || approvedTemplates.email !== env.ESKIZ_EMAIL || approvedTemplates.expires <= Date.now()) {
+      let response;
+      try { response = await fetch('https://notify.eskiz.uz/api/user/templates', { headers: { Authorization: 'Bearer ' + bearer }, signal: AbortSignal.timeout(10000) }); }
+      catch { throw new ApiError('SMS_UNAVAILABLE', 503); }
+      if (response.status === 401) cached = null;
+      const templates = await response.json().catch(() => null);
+      if (!response.ok || !Array.isArray(templates?.result)) throw new ApiError('SMS_UNAVAILABLE', 503);
+      approvedTemplates = { email: env.ESKIZ_EMAIL, expires: Date.now() + 300000,
+        signatures: new Set(templates.result.filter(row => row.status === 'service').map(row => templateSignature(row.original_text))) };
+    }
+    if (!approvedTemplates.signatures.has(templateSignature(message))) throw new ApiError('SMS_TEMPLATE_PENDING', 503);
     const form = new FormData();
     form.set('mobile_phone', phone.replace(/^\+/, '')); form.set('message', message);
     form.set('from', env.ESKIZ_FROM || '4546'); form.set('user_sms_id', id);

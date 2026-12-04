@@ -25,9 +25,10 @@ export async function drainSms(env, now, send, limit = 3) {
     } catch (error) {
       // A timeout can mean Eskiz accepted the SMS. Never blindly send it a second time.
       const uncertain = !error.code || error.code === 'SMS_UNCERTAIN';
-      const state = uncertain ? 'uncertain' : row.attempts >= 4 ? 'failed' : 'pending';
-      await env.DB.prepare('UPDATE sms_outbox SET state=?,next_attempt=?,lease_until=0,last_error=? WHERE id=?')
-        .bind(state, now + Math.min(3600, 60 * 2 ** row.attempts), error.code || 'SMS_UNCERTAIN', row.id).run();
+      const awaitingTemplate = error.code === 'SMS_TEMPLATE_PENDING';
+      const state = awaitingTemplate ? 'pending' : uncertain ? 'uncertain' : row.attempts >= 4 ? 'failed' : 'pending';
+      await env.DB.prepare('UPDATE sms_outbox SET state=?,next_attempt=?,attempts=attempts-?,lease_until=0,last_error=? WHERE id=?')
+        .bind(state, now + (awaitingTemplate ? 300 : Math.min(3600, 60 * 2 ** row.attempts)), awaitingTemplate ? 1 : 0, error.code || 'SMS_UNCERTAIN', row.id).run();
     }
   }
 }

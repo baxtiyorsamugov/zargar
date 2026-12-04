@@ -6,6 +6,7 @@
     "build": "node scripts/build-server.mjs",
     "dev": "wrangler pages dev --config wrangler.dev.toml --persist-to .wrangler/state",
     "dev:test": "node scripts/dev-test.mjs",
+    "sms:templates": "node scripts/eskiz-templates.mjs",
     "test": "node --test tests/*.test.cjs tests/*.test.mjs api-sync/test/all.test.mjs",
     "test:server": "node --test tests/server.test.mjs",
     "db:local": "wrangler d1 migrations apply sofizar-local --local --config wrangler.dev.toml --persist-to .wrangler/state"
