@@ -110,8 +110,17 @@ html[data-tab-focus] :focus { outline: 2px solid var(--champagne-gold); outline-
     overflow: hidden; pointer-events: none; contain: layout paint;
     clip-path: inset(var(--art-top, 190px) 0 var(--art-bottom, 0px));
   }
+  #sofizar-parallax-wall::before, #sofizar-parallax-wall::after {
+    content: ""; position: absolute; z-index: 0;
+    top: var(--art-top, 190px); bottom: var(--art-bottom, 0px);
+    width: min(200px, max(56px, calc((100% - var(--wrap)) / 2)));
+    background: radial-gradient(ellipse 100% 50% at 0 50%,
+      rgba(215,180,124,.18), rgba(232,211,179,.07) 50%, rgba(248,240,226,0) 100%);
+  }
+  #sofizar-parallax-wall::before { left: 0; }
+  #sofizar-parallax-wall::after { right: 0; transform: scaleX(-1); }
   .sofizar-side {
-    position: absolute; top: 0; height: min(400px, 38vh);
+    position: absolute; z-index: 1; top: 0; height: min(400px, 38vh);
     width: min(200px, max(56px, calc((100% - var(--wrap)) / 2)));
     contain: layout paint;
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 76%, transparent);
