@@ -1341,40 +1341,97 @@
     });
   }
 
-  /* One shared, non-interactive layer; no scroll work on small screens. */
+  /* Gold filaments follow the reading journey, between navigation and footer. */
   function mountSideDecoration() {
     if (document.getElementById("sofizar-parallax-wall")) return;
     const wall = document.createElement("div");
     wall.id = "sofizar-parallax-wall";
     wall.setAttribute("aria-hidden", "true");
-    wall.innerHTML = '<div class="sofizar-side sofizar-side--left"></div><div class="sofizar-side sofizar-side--right"></div>';
+    const art = (side) => `<div class="sofizar-side sofizar-side--${side}">
+      <svg viewBox="0 0 200 600" preserveAspectRatio="none" focusable="false">
+        <defs>
+          <linearGradient id="sz-thread-${side}" x1="0" y1="0" x2=".65" y2="1">
+            <stop stop-color="#cba96e" stop-opacity="0"/>
+            <stop offset=".24" stop-color="#b88f52" stop-opacity=".4"/>
+            <stop offset=".54" stop-color="#c8a46c" stop-opacity=".62"/>
+            <stop offset=".8" stop-color="#d9bd8f" stop-opacity=".32"/>
+            <stop offset="1" stop-color="#cba96e" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="sz-wash-${side}">
+            <stop stop-color="#dfc391" stop-opacity=".12"/>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="60" cy="300" rx="135" ry="285" fill="url(#sz-wash-${side})"/>
+        <g fill="none" stroke="url(#sz-thread-${side})" stroke-linecap="round">
+          <g class="sofizar-filament"><path d="M18 -24 C183 84 184 181 96 273 C8 365 32 467 151 624" stroke-width="1.3" vector-effect="non-scaling-stroke"/></g>
+          <g class="sofizar-filament"><path d="M-6 -24 C151 91 159 184 75 274 C-7 361 15 476 125 624" stroke-width=".7" vector-effect="non-scaling-stroke"/></g>
+          <g class="sofizar-filament"><path d="M47 -24 C203 81 208 185 121 282 C40 373 62 470 177 624" stroke-width=".65" vector-effect="non-scaling-stroke"/></g>
+        </g>
+      </svg>
+    </div>`;
+    wall.innerHTML = art("left") + art("right");
     document.body.appendChild(wall);
     const [left, right] = wall.children;
+    const strands = [...wall.querySelectorAll(".sofizar-filament")];
+    const header = document.getElementById("header");
+    const footer = document.querySelector(".footer");
     const wide = matchMedia("(min-width: 1440px)");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
-    const render = () => {
+    let progress = null;
+    let lastTime = 0;
+    const render = (time) => {
       frame = 0;
-      const movement = Math.sin(scrollY / 930) * 42;
-      left.style.transform = `translate3d(0,${movement.toFixed(1)}px,0)`;
-      right.style.transform = `translate3d(0,${(-movement * .8).toFixed(1)}px,0)`;
+      // Read geometry together, before any writes. Fixed art cannot affect layout.
+      const top = Math.max(0, header.getBoundingClientRect().bottom) + 12;
+      const footerTop = footer.getBoundingClientRect().top;
+      const bottom = Math.min(innerHeight - 16, footerTop - 24);
+      const height = left.offsetHeight;
+      const range = Math.max(1, footerTop + scrollY - innerHeight + 24);
+      const target = reduced.matches ? 0 : Math.min(1, Math.max(0, scrollY / range));
+      if (progress === null) progress = target;
+      const step = 1 - Math.exp(-Math.min(time - lastTime || 16, 64) / 85);
+      progress += (target - progress) * step;
+      if (Math.abs(target - progress) < .0001) progress = target;
+      lastTime = time;
+      const travel = Math.max(0, innerHeight - height - 16 - top);
+      const y = Math.min(top + (reduced.matches ? 0 : progress) * travel, bottom - height);
+      wall.style.setProperty("--art-top", `${top.toFixed(1)}px`);
+      wall.style.setProperty("--art-bottom", `${Math.max(0, innerHeight - bottom).toFixed(1)}px`);
+      left.style.transform = right.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`;
+      const unfolding = reduced.matches ? 0 : Math.sin(progress * Math.PI);
+      strands.forEach((strand, index) => {
+        const thread = index % 3 - 1;
+        const side = index < 3 ? 1 : -1;
+        const spread = thread * unfolding;
+        strand.style.transform = `translate(${(spread * 11).toFixed(2)}px,0) rotate(${(side * (progress - .5) * thread * 7).toFixed(2)}deg) skewX(${(spread * 2).toFixed(2)}deg)`;
+      });
+      if (!reduced.matches && progress !== target) frame = requestAnimationFrame(render);
     };
     const update = () => {
       if (!frame) frame = requestAnimationFrame(render);
     };
     const configure = () => {
       removeEventListener("scroll", update);
+      removeEventListener("resize", update);
       cancelAnimationFrame(frame);
       frame = 0;
-      if (wide.matches && !reduced.matches) {
-        addEventListener("scroll", update, { passive: true });
-        render();
-      } else {
-        left.style.transform = right.style.transform = "";
+      progress = null;
+      lastTime = 0;
+      if (wide.matches && !document.hidden) {
+        addEventListener("resize", update);
+        if (!reduced.matches) addEventListener("scroll", update, { passive: true });
+        update();
       }
     };
+    // Product filtering and accordion changes can move the footer without scrolling.
+    if (window.ResizeObserver) new ResizeObserver(() => {
+      if (wide.matches && !document.hidden) update();
+    }).observe(document.body);
     wide.addEventListener("change", configure);
     reduced.addEventListener("change", configure);
+    document.addEventListener("visibilitychange", configure);
     configure();
   }
 
