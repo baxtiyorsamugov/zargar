@@ -60,7 +60,7 @@ export async function placeOrder(request, env, user, body, now) {
   const comment = textField(body.comment, 700, 'ORDER_INVALID');
   const location = deliveryPoint(body.location);
   const lines = priceLines(body.items, await catalog(request, env));
-  const deliveryFee = body.receive === 'courier' ? 3000000 : 0;
+  const deliveryFee = 0; // доставка по Узбекистану бесплатная (самовывоз и курьер)
   const total = lines.reduce((n, l) => n + l.price * l.qty, deliveryFee);
   if (!Number.isSafeInteger(total) || !Number.isFinite(body.expectedTotal) || Math.abs(Math.round(body.expectedTotal * 100) - total) > 1) fail('PRICE_CHANGED', 409);
   const id = crypto.randomUUID(), number = orderNumber(id, now);
