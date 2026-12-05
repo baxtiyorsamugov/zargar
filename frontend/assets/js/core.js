@@ -68,7 +68,7 @@
       salesDepartment: "Savdo boʻlimi",
       informationPhone: "Maʼlumot uchun",
       backTop: "Sahifa boshiga",
-      chooseRegion: "Hududni tanlang", stores: "Doʻkonlar", delivery: "Yetkazib berish", payment: "Toʻlov usullari", warranty: "Kafolat",
+      chooseRegion: "Hududni tanlang", stores: "Doʻkonlar", delivery: "Yetkazib berish", payment: "Toʻlov usullari", warranty: "Parvarish va kafolat",
       about: "Biz haqimizda", contact: "Aloqa", searchLabel: "Qidiruv", searchPh: "Uzuk, sirgʻa, zanjir...",
       account: "Kabinet", favs: "Sevimlilar", cart: "Savat", catalog: "Katalog", home: "Bosh sahifa",
       c_rings: "Uzuklar", c_earrings: "Sirgʻalar", c_bracelets: "Bilaguzuklar", c_chains: "Zanjirlar",
@@ -147,7 +147,7 @@
       salesDepartment: "Отдел продаж",
       informationPhone: "Для информации",
       backTop: "Наверх",
-      chooseRegion: "Выберите регион", stores: "Магазины", delivery: "Доставка", payment: "Способы оплаты", warranty: "Гарантия",
+      chooseRegion: "Выберите регион", stores: "Магазины", delivery: "Доставка", payment: "Способы оплаты", warranty: "Уход и гарантия",
       about: "О нас", contact: "Контакты", searchLabel: "Поиск", searchPh: "Кольцо, серьги, цепь...",
       account: "Кабинет", favs: "Избранное", cart: "Корзина", catalog: "Каталог", home: "Главная",
       c_rings: "Кольца", c_earrings: "Серьги", c_bracelets: "Браслеты", c_chains: "Цепи",
@@ -223,7 +223,7 @@
       salesDepartment: "Sales department",
       informationPhone: "Information",
       backTop: "Back to top",
-      chooseRegion: "Choose a region", stores: "Stores", delivery: "Delivery", payment: "Payment", warranty: "Warranty",
+      chooseRegion: "Choose a region", stores: "Stores", delivery: "Delivery", payment: "Payment", warranty: "Care & warranty",
       about: "About us", contact: "Contact", searchLabel: "Search", searchPh: "Ring, earrings, chain...",
       account: "Account", favs: "Favorites", cart: "Bag", catalog: "Catalog", home: "Home",
       c_rings: "Rings", c_earrings: "Earrings", c_bracelets: "Bracelets", c_chains: "Chains",
@@ -569,6 +569,7 @@
         <div><h3 data-i18n="forBuyers"></h3><ul>
           <li><a href="${href("about")}" data-i18n="aboutNav"></a></li><li><a href="${href("delivery")}" data-i18n="delivery"></a></li>
           <li><a href="${href("payment")}" data-i18n="payment"></a></li>
+          <li><a href="${href("warranty")}" data-i18n="warranty"></a></li>
           <li><a href="${href("faq")}" data-i18n="faq"></a></li></ul></div>
         <div><h3 data-i18n="account"></h3><ul>
           <li><a href="${href("orders")}" data-i18n="orders"></a></li><li><a href="${href("favorites")}" data-i18n="favs"></a></li>
