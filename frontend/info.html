@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/img/sofizar/favicon.png" type="image/png">
   <link rel="preload" href="assets/fonts/ManropeVariable.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/boot.js?v=route-arrival"></script>
-  <link rel="stylesheet" href="assets/css/main.css?v=tall-gold-wash-20261204">
+  <link rel="stylesheet" href="assets/css/main.css?v=care-20261205">
 </head>
 <body data-page="info">
 <!--BODY-->
@@ -27,6 +27,7 @@
     <nav class="info-nav" id="infoNav">
       <a data-sec="delivery"><svg class="ico"><use href="#i-truck"/></svg><span data-i18n="delivery"></span></a>
       <a data-sec="payment"><svg class="ico"><use href="#i-card"/></svg><span data-i18n="payment"></span></a>
+      <a data-sec="warranty"><svg class="ico"><use href="#i-shield"/></svg><span data-i18n="careWarranty"></span></a>
       <a data-sec="stores"><svg class="ico"><use href="#i-store"/></svg><span data-i18n="stores"></span></a>
       <a data-sec="faq"><svg class="ico"><use href="#i-spark"/></svg><span data-i18n="faq"></span></a>
     </nav>
@@ -41,6 +42,14 @@
       <section class="panel info-sec" id="payment">
         <h2 class="panel-title" data-i18n="payment">Toʻlov usullari</h2>
         <div class="info-cards info-cards-3" id="paymentCards"></div>
+      </section>
+
+      <section class="panel info-sec" id="warranty">
+        <h2 class="panel-title" data-i18n="careWarranty">Parvarish va kafolat</h2>
+        <h3 class="care-title" id="careTitle"></h3>
+        <p class="care-intro" id="careIntro"></p>
+        <div class="care-key" id="careKey"></div>
+        <div class="care-list" id="careList"></div>
       </section>
 
       <section class="panel info-sec" id="stores">
@@ -85,7 +94,7 @@
 <!--/BODY-->
 <script src="data/catalog.js?v=api-v2-20261202"></script>
 <script src="assets/js/core.js?v=waves-refined-20261204"></script>
-<script src="assets/js/pages.js?v=api-v2-20261202"></script>
+<script src="assets/js/pages.js?v=care-20261205"></script>
 <script>SZ.start()</script>
 </body>
 </html>

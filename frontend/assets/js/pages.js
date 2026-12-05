@@ -2,9 +2,236 @@
 (() => {
   const { t, CONTACTS, extend, onRoute, toast, $, $$, onChange } = SZ;
 
+  // Правила эксплуатации, хранения и гарантийные условия — текст компании (SOFIZAR_Jewelry_Care_Warranty_RU_UZ_EN.docx), без изменений
+  const CARE = {
+    "ru": {
+      "title": "Правила эксплуатации, хранения и гарантийные условия ювелирных изделий",
+      "greet": "Уважаемые покупатели!",
+      "intro": "Ювелирные изделия требуют бережного обращения и соблюдения определённых правил эксплуатации и хранения. Чтобы сохранить первоначальный внешний вид, качество и красоту ваших украшений, рекомендуем ознакомиться со следующими рекомендациями.",
+      "sections": [
+        [
+          "Правила эксплуатации",
+          [
+            [
+              "1.1",
+              "Избегайте механических повреждений ювелирных изделий, ударов, падений, деформации и других воздействий, которые могут повлиять на их внешний вид и целостность."
+            ],
+            [
+              "1.2",
+              "Рекомендуется снимать ювелирные изделия перед сном; при выполнении бытовых, садово-огородных, ремонтных и других физических работ; при посещении бассейна, бани, сауны и во время водных процедур."
+            ],
+            [
+              "1.3",
+              "Избегайте контакта украшений с водой, кислотами, щелочами, моющими и стиральными средствами, веществами, содержащими хлор, йод, ртуть и серу, а также с парфюмерией, дезодорантами, косметикой, скрабами и другими химическими веществами. Особое внимание следует уделять полым цепям и замкам: попадание и скопление воды внутри таких элементов может привести к изменению их цвета и внешнего вида."
+            ],
+            [
+              "1.4",
+              "Не подвергайте ювелирные изделия воздействию открытого огня, высоких температур и иных неблагоприятных излучений. Избегайте чрезмерного трения отдельных элементов украшений."
+            ],
+            [
+              "1.5",
+              "Изделия с природными и синтетическими вставками требуют особенно бережного обращения. Камни могут быть хрупкими и повреждаться или раскалываться даже при сильном ударе."
+            ]
+          ]
+        ],
+        [
+          "Правила хранения и ухода",
+          [
+            [
+              "2.1",
+              "Храните ювелирные изделия в индивидуальных футлярах или шкатулках с мягкой внутренней обивкой."
+            ],
+            [
+              "2.2",
+              "Не рекомендуется хранить несколько украшений вместе без индивидуальной защиты, поскольку при соприкосновении они могут царапать и повреждать друг друга."
+            ],
+            [
+              "2.3",
+              "Не оставляйте ювелирные изделия вблизи отопительных приборов, батарей, а также в помещениях с повышенной влажностью, в том числе в ванной комнате."
+            ],
+            [
+              "2.4",
+              "При регулярном ношении рекомендуется проводить бережную чистку ювелирных изделий один раз в 2–3 месяца с учётом особенностей материала и наличия вставок."
+            ]
+          ]
+        ],
+        [
+          "Гарантийные условия",
+          [
+            [
+              "3.1",
+              "Гарантийный срок на выявление заводских (производственных) недостатков ювелирных изделий составляет 7 (семь) календарных дней с момента передачи товара Покупателю."
+            ],
+            [
+              "3.2",
+              "Гарантия распространяется исключительно на заводские (производственные) недостатки, возникшие по вине Продавца. При обнаружении таких недостатков Покупатель вправе обратиться с требованием о безвозмездном устранении недостатков либо замене изделия."
+            ],
+            [
+              "3.3",
+              "Для рассмотрения гарантийного обращения необходимо соблюдение следующих условий: бирка изделия с прикреплённой заводской пломбой должна быть сохранена, не утеряна и не оторвана от изделия; изделие не должно иметь следов эксплуатации (ношения), механических повреждений или иных повреждений, возникших после передачи Покупателю; выявленный недостаток должен иметь производственный характер и не являться следствием неправильной эксплуатации или хранения изделия."
+            ],
+            [
+              "3.4",
+              "Гарантия не распространяется на повреждения, возникшие вследствие нарушения правил эксплуатации и хранения, механических воздействий, контакта с химическими веществами, а также естественного износа изделия."
+            ]
+          ]
+        ]
+      ]
+    },
+    "uz": {
+      "title": "Zargarlik buyumlaridan foydalanish, ularni saqlash va kafolat shartlari",
+      "greet": "Hurmatli xaridorlar!",
+      "intro": "Zargarlik buyumlari o‘zining dastlabki ko‘rinishi, sifati va chiroyini saqlab qolishi uchun ulardan ehtiyotkorlik bilan foydalanish hamda to‘g‘ri saqlash talab etiladi. Shu sababli quyidagi tavsiyalar bilan tanishib chiqishingizni so‘raymiz.",
+      "sections": [
+        [
+          "Foydalanish qoidalari",
+          [
+            [
+              "1.1",
+              "Zargarlik buyumlarini zarba, tushib ketish, deformatsiya, ortiqcha ishqalanish va boshqa mexanik shikastlanishlardan asrang."
+            ],
+            [
+              "1.2",
+              "Quyidagi holatlarda zargarlik buyumlarini yechib qo‘yish tavsiya etiladi: uxlashdan oldin; uy-ro‘zg‘or, bog‘-tomorqa, ta’mirlash va boshqa jismoniy ishlarni bajarish vaqtida; basseyn, hammom, sauna va boshqa suv bilan bog‘liq joylarga tashrif buyurganda."
+            ],
+            [
+              "1.3",
+              "Zargarlik buyumlarini suv, kislotalar, ishqorlar, yuvish va kir yuvish vositalari, xlor, yod, simob va oltingugurt saqlovchi moddalar, shuningdek, atir-upa, dezodorant, kosmetika, skrab va boshqa kimyoviy vositalar bilan kontaktda bo‘lishidan saqlang. Ayniqsa, ichi bo‘sh zanjirlar va ularning qulflariga e’tibor bering. Bunday qismlarning ichiga suv kirishi va to‘planishi buyum rangining hamda tashqi ko‘rinishining o‘zgarishiga olib kelishi mumkin."
+            ],
+            [
+              "1.4",
+              "Zargarlik buyumlarini ochiq olov, yuqori harorat va mahsulotga zarar yetkazishi mumkin bo‘lgan boshqa nurlanishlar ta’siridan saqlang. Buyum qismlarining ortiqcha ishqalanishiga yo‘l qo‘ymang."
+            ],
+            [
+              "1.5",
+              "Tabiiy va sintetik toshlar bilan bezatilgan zargarlik buyumlari alohida ehtiyotkorlikni talab qiladi. Toshlar mo‘rt bo‘lishi mumkin va kuchli zarba natijasida shikastlanishi yoki yorilishi ehtimoli mavjud."
+            ]
+          ]
+        ],
+        [
+          "Saqlash va parvarish qilish qoidalari",
+          [
+            [
+              "2.1",
+              "Zargarlik buyumlarini ichki qismi yumshoq material bilan qoplangan alohida qutilarda yoki maxsus futlyarlarda saqlang."
+            ],
+            [
+              "2.2",
+              "Bir nechta zargarlik buyumlarini alohida himoyasiz bitta qutida saqlash tavsiya etilmaydi. Chunki ular bir-biriga tegishi natijasida tirnalishi yoki shikastlanishi mumkin."
+            ],
+            [
+              "2.3",
+              "Zargarlik buyumlarini isitish moslamalari, radiatorlar yaqinida hamda namligi yuqori bo‘lgan xonalarda, jumladan, hammomda qoldirmang."
+            ],
+            [
+              "2.4",
+              "Zargarlik buyumlaridan muntazam foydalanilganda, ularni material xususiyatlari va toshlarning mavjudligini hisobga olgan holda har 2–3 oyda bir marta ehtiyotkorlik bilan tozalash tavsiya etiladi."
+            ]
+          ]
+        ],
+        [
+          "Kafolat shartlari",
+          [
+            [
+              "3.1",
+              "Zargarlik buyumlaridagi zavod (ishlab chiqarish) nuqsonlarini aniqlash uchun kafolat muddati tovar Xaridorga topshirilgan kundan boshlab 7 (yetti) kalendar kunni tashkil etadi."
+            ],
+            [
+              "3.2",
+              "Kafolat faqat Sotuvchining aybi bilan yuzaga kelgan zavod (ishlab chiqarish) nuqsonlariga nisbatan qo‘llaniladi. Bunday nuqsonlar aniqlangan taqdirda, Xaridor nuqsonlarni bepul bartaraf etishni yoki buyumni almashtirishni talab qilish huquqiga ega."
+            ],
+            [
+              "3.3",
+              "Kafolat bo‘yicha murojaat ko‘rib chiqilishi uchun quyidagi shartlarga rioya qilinishi lozim: buyumga biriktirilgan zavod plombali yorlig‘i saqlangan, yo‘qolmagan va buyumdan uzib olinmagan bo‘lishi kerak; buyumdan foydalanilmagan (taqilmagan), unda mexanik yoki Xaridorga topshirilgandan keyin yuzaga kelgan boshqa shikastlanishlar bo‘lmasligi kerak; aniqlangan nuqson ishlab chiqarish bilan bog‘liq bo‘lishi va buyumdan noto‘g‘ri foydalanish yoki uni noto‘g‘ri saqlash oqibatida yuzaga kelmagan bo‘lishi kerak."
+            ],
+            [
+              "3.4",
+              "Foydalanish va saqlash qoidalariga rioya qilmaslik, mexanik ta’sirlar, kimyoviy moddalar bilan aloqa qilish yoki buyumning tabiiy eskirishi natijasida yuzaga kelgan shikastlanishlarga kafolat tatbiq etilmaydi."
+            ]
+          ]
+        ]
+      ]
+    },
+    "en": {
+      "title": "Jewelry care, storage and warranty conditions",
+      "greet": "Dear Customers,",
+      "intro": "Jewelry requires proper care and careful handling to maintain its original appearance, quality and beauty. To help preserve your jewelry in the best possible condition, please follow the recommendations below.",
+      "sections": [
+        [
+          "Jewelry Care and Usage Guidelines",
+          [
+            [
+              "1.1",
+              "Avoid exposing jewelry to impacts, drops, deformation, excessive friction or any other mechanical damage that may affect its appearance or integrity."
+            ],
+            [
+              "1.2",
+              "We recommend removing your jewelry before going to sleep; when performing household, gardening, repair or other physical activities; and before visiting swimming pools, baths, saunas or engaging in water-related activities."
+            ],
+            [
+              "1.3",
+              "Avoid contact with water, acids, alkalis, cleaning and laundry detergents, substances containing chlorine, iodine, mercury or sulfur, as well as perfumes, deodorants, cosmetics, scrubs and other chemical products. Special care should be taken with hollow chains and their clasps. Water entering and accumulating inside these components may cause discoloration and changes in their appearance."
+            ],
+            [
+              "1.4",
+              "Do not expose jewelry to open flames, high temperatures or other harmful radiation. Avoid excessive friction between the individual components of your jewelry."
+            ],
+            [
+              "1.5",
+              "Jewelry featuring natural or synthetic gemstones requires particularly careful handling. Gemstones may be fragile and can become damaged or crack as a result of strong impacts."
+            ]
+          ]
+        ],
+        [
+          "Storage and Maintenance Guidelines",
+          [
+            [
+              "2.1",
+              "Store jewelry in individual cases or jewelry boxes lined with soft material."
+            ],
+            [
+              "2.2",
+              "Avoid storing multiple jewelry pieces together without individual protection, as they may scratch or damage one another when in contact."
+            ],
+            [
+              "2.3",
+              "Keep jewelry away from heating appliances, radiators and areas with high humidity, including bathrooms."
+            ],
+            [
+              "2.4",
+              "For jewelry worn regularly, gentle cleaning is recommended once every 2–3 months, taking into account the material and any gemstones or decorative elements."
+            ]
+          ]
+        ],
+        [
+          "Warranty Conditions",
+          [
+            [
+              "3.1",
+              "The warranty period for identifying manufacturing defects in jewelry is 7 (seven) calendar days from the date the goods are delivered to the Buyer."
+            ],
+            [
+              "3.2",
+              "The warranty applies exclusively to manufacturing defects attributable to the Seller. If such defects are identified, the Buyer is entitled to request free correction of the defects or replacement of the jewelry item."
+            ],
+            [
+              "3.3",
+              "The following conditions must be met for a warranty claim to be considered: the original product tag with its attached factory seal must be retained, must not be lost or detached from the jewelry item; the jewelry item must be unworn and unused, with no mechanical damage or other damage occurring after delivery to the Buyer; the identified defect must be of a manufacturing nature and must not have resulted from improper use or storage of the jewelry item."
+            ],
+            [
+              "3.4",
+              "The warranty does not cover damage resulting from failure to follow the usage and storage guidelines, mechanical impact, contact with chemical substances or normal wear and tear."
+            ]
+          ]
+        ]
+      ]
+    }
+  };
+
   extend({
     uz: {
-      infoSub: "Yetkazib berish, toʻlov va aloqa maʼlumotlari",
+      infoSub: "Yetkazib berish, toʻlov, kafolat va aloqa maʼlumotlari",
+      careWarranty: "Parvarish va kafolat", warrantyDays: "kun", warrantyKey: "Zavod nuqsonlariga kafolat — buyum topshirilgan kundan boshlab. Buyumga biriktirilgan plombali yorliqni saqlang.",
       deliveryCards: [["i-store", "Doʻkondan olib ketish", "Bepul", "Ertaga tayyor. Buyurtma 48 soat saqlanadi."], ["i-truck", "Kuryer, Toshkent", "30 000 soʻm", "1–2 kun ichida, qulay vaqtda."]],
       deliveryNote: "Viloyatlarga yetkazib berish tez orada.",
       paymentCards: [["i-cash", "Naqd pul", "Doʻkonda yoki kuryerga."], ["i-card", "Bank kartasi", "Uzcard, Humo, Visa — doʻkonda va kuryerda terminal orqali."], ["i-qr", "Onlayn toʻlov", "Tez orada: saytda karta yoki QR orqali."]],
@@ -13,10 +240,12 @@
         ["Buyurtmani qancha vaqt saqlaysiz?", "Doʻkondan olib ketish uchun buyurtma 48 soat saqlanadi."],
         ["Saytda onlayn toʻlash mumkinmi?", "Hozircha toʻlov doʻkonda yoki kuryerga. Onlayn toʻlov tez orada qoʻshiladi."],
         ["Bonus ballar qanday ishlaydi?", "Har bir xariddan 1% ball qaytadi. Ballar bilan keyingi buyurtmaning 30% gacha toʻlash mumkin."],
-        ["Sovgʻa qadoqlash bormi?", "Ha, har bir buyurtma bepul sovgʻa qutisida beriladi."]],
+        ["Sovgʻa qadoqlash bormi?", "Ha, har bir buyurtma bepul sovgʻa qutisida beriladi."],
+        ["Kafolat bormi?", "Ha, zavod (ishlab chiqarish) nuqsonlariga buyum topshirilgan kundan boshlab 7 kalendar kun. Buyumga biriktirilgan zavod plombali yorliq saqlangan va buyum taqilmagan boʻlishi kerak. Batafsil — «Parvarish va kafolat» boʻlimida."]],
     },
     ru: {
-      infoSub: "Доставка, оплата и контакты",
+      infoSub: "Доставка, оплата, гарантия и контакты",
+      careWarranty: "Уход и гарантия", warrantyDays: "дней", warrantyKey: "Гарантия на заводские недостатки — с момента передачи изделия. Сохраняйте бирку с заводской пломбой.",
       deliveryCards: [["i-store", "Самовывоз из магазина", "Бесплатно", "Готово завтра. Заказ ждёт 48 часов."], ["i-truck", "Курьер по Ташкенту", "30 000 сум", "За 1–2 дня, в удобное время."]],
       deliveryNote: "Доставка в регионы — скоро.",
       paymentCards: [["i-cash", "Наличные", "В магазине или курьеру."], ["i-card", "Банковская карта", "Uzcard, Humo, Visa — через терминал в магазине и у курьера."], ["i-qr", "Онлайн-оплата", "Скоро: картой или по QR прямо на сайте."]],
@@ -25,10 +254,12 @@
         ["Сколько хранится заказ?", "Заказ на самовывоз ждёт в магазине 48 часов."],
         ["Можно оплатить на сайте?", "Пока оплата в магазине или курьеру. Онлайн-оплата появится скоро."],
         ["Как работают бонусы?", "С каждой покупки возвращаем 1% баллами. Баллами можно оплатить до 30% следующего заказа."],
-        ["Есть подарочная упаковка?", "Да, каждый заказ бесплатно упаковываем в подарочную коробку."]],
+        ["Есть подарочная упаковка?", "Да, каждый заказ бесплатно упаковываем в подарочную коробку."],
+        ["Есть ли гарантия?", "Да, на заводские (производственные) недостатки — 7 календарных дней с момента передачи изделия. Бирка с заводской пломбой должна быть сохранена, а изделие — без следов ношения. Подробнее — в разделе «Уход и гарантия»."]],
     },
     en: {
-      infoSub: "Delivery, payment and contact details",
+      infoSub: "Delivery, payment, warranty and contact details",
+      careWarranty: "Care & warranty", warrantyDays: "days", warrantyKey: "Warranty on manufacturing defects — from the day the item is delivered. Keep the tag with the factory seal.",
       deliveryCards: [["i-store", "Store pickup", "Free", "Ready tomorrow. We hold the order for 48 hours."], ["i-truck", "Courier in Tashkent", "30,000 UZS", "Within 1–2 days, at a time that suits you."]],
       deliveryNote: "Delivery to other regions is coming soon.",
       paymentCards: [["i-cash", "Cash", "In store or to the courier."], ["i-card", "Bank card", "Uzcard, Humo, Visa — by terminal in store and with the courier."], ["i-qr", "Online payment", "Coming soon: by card or QR on the website."]],
@@ -37,7 +268,8 @@
         ["How long do you hold an order?", "Pickup orders wait in the store for 48 hours."],
         ["Can I pay online?", "For now, pay in store or to the courier. Online payment is coming soon."],
         ["How do bonus points work?", "Get 1% back in points on every purchase. Points can cover up to 30% of your next order."],
-        ["Do you offer gift wrapping?", "Yes, every order comes in a free gift box."]],
+        ["Do you offer gift wrapping?", "Yes, every order comes in a free gift box."],
+        ["Is there a warranty?", "Yes, on manufacturing defects — 7 calendar days from the day the item is delivered. The tag with the factory seal must be kept and the item must be unworn. See “Care & warranty” for details."]],
     },
   });
 
@@ -47,10 +279,27 @@
   onChange(() => {
     const card = ([ico, h, s, p]) => `<div class="info-card"><span class="choice-ico"><svg class="ico"><use href="#${ico}"/></svg></span><span><b>${h}</b>${p ? `<em>${s}</em><small>${p}</small>` : `<small>${s}</small>`}</span></div>`;
     $("#deliveryCards", info).innerHTML = t("deliveryCards").map(card).join("");
+    renderCare();
     $("#paymentCards", info).innerHTML = t("paymentCards").map(([i, h, s]) => card([i, h, s])).join("");
     const open = $$("#faqList details[open]", info).map((d) => d.dataset.i);
     $("#faqList", info).innerHTML = t("faqs").map(([q, a], i) => `<details class="acc" data-i="${i}" ${open.includes(String(i)) || (!open.length && i === 0) ? "open" : ""}><summary>${q}</summary><p>${a}</p></details>`).join("");
   });
+  // «Уход и гарантия»: ключевой факт (7 дней) и три раздела правил аккордеоном
+  function renderCare() {
+    const c = CARE[SZ.state.lang] || CARE.ru;
+    const open = $$("#careList details[open]", info).map((d) => d.dataset.i);
+    // перечисления «…: а; б; в» показываем списком, текст не меняем
+    const item = ([n, text]) => {
+      const colon = text.indexOf(": ");
+      const parts = colon > 0 && text.includes("; ") ? text.slice(colon + 2).replace(/\.$/, "").split("; ") : null;
+      return `<li><span class="care-n">${n}</span><div>${parts ? `${text.slice(0, colon + 1)}<ul>${parts.map((p) => `<li>${p}</li>`).join("")}</ul>` : text}</div></li>`;
+    };
+    $("#careTitle", info).textContent = c.title;
+    $("#careIntro", info).innerHTML = `<b>${c.greet}</b> ${c.intro}`;
+    $("#careKey", info).innerHTML = `<span class="care-days"><b>7</b><small>${t("warrantyDays")}</small></span><p>${t("warrantyKey")}</p>`;
+    $("#careList", info).innerHTML = c.sections.map(([h, items], i) =>
+      `<details class="acc" data-i="${i}" ${open.includes(String(i)) || (!open.length && i === 2) ? "open" : ""}><summary>${i + 1}. ${h}</summary><ol class="care-items">${items.map(item).join("")}</ol></details>`).join("");
+  }
   const infoNav = $("#infoNav", info);
   $$("a[data-sec]", infoNav).forEach((a) => { a.href = "#" + a.dataset.sec; });
   const mark = (id) => $$("a[data-sec]", infoNav).forEach((a) => {
@@ -83,8 +332,7 @@
   addEventListener("scroll", settleScroll, { passive: true });
   onRoute((r) => {
     if (SZ.pageOf(r) !== "info") return;
-    const id = r === "info" ? "delivery" : r === "warranty" ? "stores" : r; mark(id);
-    if (r === "warranty") document.getElementById("stores")?.scrollIntoView({ block: "start" });
+    const id = r === "info" ? "delivery" : r; mark(id);
   });
   // подсветка раздела при прокрутке
   const io = new IntersectionObserver((es) => {
