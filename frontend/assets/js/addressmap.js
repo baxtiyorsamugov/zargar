@@ -5,8 +5,8 @@
 (function () {
   "use strict";
   const TASHKENT = [41.3111, 69.2797];
-  // Курьер ездит по Ташкенту — грубая граница города; за её пределами предупреждаем, но не запрещаем
-  const ZONE = { south: 41.17, north: 41.43, west: 69.10, east: 69.47 };
+  // Доставка по всему Узбекистану — грубая граница страны; за её пределами предупреждаем, но не запрещаем
+  const ZONE = { south: 37.1, north: 45.6, west: 55.9, east: 73.2 };
   const NOMINATIM = "https://nominatim.openstreetmap.org";
   const inZone = ({ lat, lng }) => lat >= ZONE.south && lat <= ZONE.north && lng >= ZONE.west && lng <= ZONE.east;
 

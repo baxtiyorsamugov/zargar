@@ -232,7 +232,7 @@
     uz: {
       infoSub: "Yetkazib berish, toʻlov, kafolat va aloqa maʼlumotlari",
       careWarranty: "Parvarish va kafolat", warrantyDays: "kun", warrantyKey: "Zavod nuqsonlariga kafolat — buyum topshirilgan kundan boshlab. Buyumga biriktirilgan plombali yorliqni saqlang.",
-      deliveryCards: [["i-store", "Doʻkondan olib ketish", "Bepul", "Ertaga tayyor. Buyurtma 48 soat saqlanadi."], ["i-truck", "Kuryer, Toshkent", "30 000 soʻm", "1–2 kun ichida, qulay vaqtda."]],
+      deliveryCards: [["i-store", "Doʻkondan olib ketish", "Bepul", "Ertaga tayyor. Buyurtma 48 soat saqlanadi."], ["i-truck", "Oʻzbekiston boʻylab yetkazib berish", "Bepul", "Toshkent boʻylab 1–2 kun. Viloyatlarga muddatni menejer aytadi."]],
       deliveryNote: "Viloyatlarga yetkazib berish tez orada.",
       paymentCards: [["i-cash", "Naqd pul", "Doʻkonda yoki kuryerga."], ["i-card", "Bank kartasi", "Uzcard, Humo, Visa — doʻkonda va kuryerda terminal orqali."], ["i-qr", "Onlayn toʻlov", "Tez orada: saytda karta yoki QR orqali."]],
       openMap: "Xaritada ochish", copyPhone: "Raqamni nusxalash", copied: "Raqam nusxalandi",
@@ -246,7 +246,7 @@
     ru: {
       infoSub: "Доставка, оплата, гарантия и контакты",
       careWarranty: "Уход и гарантия", warrantyDays: "дней", warrantyKey: "Гарантия на заводские недостатки — с момента передачи изделия. Сохраняйте бирку с заводской пломбой.",
-      deliveryCards: [["i-store", "Самовывоз из магазина", "Бесплатно", "Готово завтра. Заказ ждёт 48 часов."], ["i-truck", "Курьер по Ташкенту", "30 000 сум", "За 1–2 дня, в удобное время."]],
+      deliveryCards: [["i-store", "Самовывоз из магазина", "Бесплатно", "Готово завтра. Заказ ждёт 48 часов."], ["i-truck", "Доставка по Узбекистану", "Бесплатно", "По Ташкенту 1–2 дня. Срок в регионы сообщит менеджер."]],
       deliveryNote: "Доставка в регионы — скоро.",
       paymentCards: [["i-cash", "Наличные", "В магазине или курьеру."], ["i-card", "Банковская карта", "Uzcard, Humo, Visa — через терминал в магазине и у курьера."], ["i-qr", "Онлайн-оплата", "Скоро: картой или по QR прямо на сайте."]],
       openMap: "Открыть на карте", copyPhone: "Скопировать номер", copied: "Номер скопирован",
@@ -260,7 +260,7 @@
     en: {
       infoSub: "Delivery, payment, warranty and contact details",
       careWarranty: "Care & warranty", warrantyDays: "days", warrantyKey: "Warranty on manufacturing defects — from the day the item is delivered. Keep the tag with the factory seal.",
-      deliveryCards: [["i-store", "Store pickup", "Free", "Ready tomorrow. We hold the order for 48 hours."], ["i-truck", "Courier in Tashkent", "30,000 UZS", "Within 1–2 days, at a time that suits you."]],
+      deliveryCards: [["i-store", "Store pickup", "Free", "Ready tomorrow. We hold the order for 48 hours."], ["i-truck", "Delivery across Uzbekistan", "Free", "1–2 days within Tashkent. A manager will confirm the timing for other regions."]],
       deliveryNote: "Delivery to other regions is coming soon.",
       paymentCards: [["i-cash", "Cash", "In store or to the courier."], ["i-card", "Bank card", "Uzcard, Humo, Visa — by terminal in store and with the courier."], ["i-qr", "Online payment", "Coming soon: by card or QR on the website."]],
       openMap: "Open in maps", copyPhone: "Copy number", copied: "Number copied",
