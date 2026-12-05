@@ -8,7 +8,7 @@
       sizeRing: "Uzuk razmeri", sizeLen: "Uzunligi", sku: "Artikul", perkPickup: "Doʻkondan olib ketish — bepul, ertaga",
       perkCourier: "Toshkent boʻylab kuryer — 1–2 kun", perkCert: "Proba tamgʻasi va sertifikat bilan", bonusFor: (n) => `Xarid uchun +${n} bonus ball`,
       descTitle: "Tavsif", specTitle: "Xususiyatlar", careTitle: "Parvarish", related: "Oʻxshash mahsulotlar", gotIt: "Tushunarli",
-      careText: "Atir, krem va hovuz suvidan saqlang. Yumshoq mato bilan arting va alohida qutida saqlang.",
+      careText: "Uxlashdan, jismoniy ishlardan, basseyn va hammomdan oldin yechib qoʻying. Suv, atir, kosmetika va kimyoviy vositalardan saqlang. Har bir buyumni yumshoq qoplamali alohida qutida saqlang, har 2–3 oyda ehtiyotkorlik bilan tozalang.", careMore: "Parvarish qoidalari va kafolat shartlari",
       spCat: "Toifa", spMetal: "Metall", spProbe: "Proba", spWeight: "Vazni", spSizes: "Razmerlar", spMaker: "Ishlab chiqaruvchi", maker: "SOFIZAR zavodi, Oʻzbekiston",
       ringGuide: "Razmer — uzukning ichki diametri millimetrda. Oʻzingizdagi uzukning ichini oʻlchang yoki doʻkonda bepul oʻlchab beramiz.",
       lenGuide: "Zanjir va bilaguzuk uzunligi santimetrda. Bilagingizni ip bilan oʻlchab, 1–2 sm qoʻshing.",
@@ -17,7 +17,7 @@
       sizeRing: "Размер кольца", sizeLen: "Длина", sku: "Артикул", perkPickup: "Самовывоз из магазина — бесплатно, завтра",
       perkCourier: "Курьер по Ташкенту — 1–2 дня", perkCert: "С клеймом пробы и сертификатом", bonusFor: (n) => `+${n} бонусных баллов за покупку`,
       descTitle: "Описание", specTitle: "Характеристики", careTitle: "Уход", related: "Похожие украшения", gotIt: "Понятно",
-      careText: "Берегите от духов, кремов и воды в бассейне. Протирайте мягкой тканью и храните в отдельной коробочке.",
+      careText: "Снимайте украшения перед сном, физической работой, бассейном и баней. Берегите их от воды, парфюмерии, косметики и химических средств. Храните каждое изделие в отдельном футляре с мягкой обивкой и бережно чистите раз в 2–3 месяца.", careMore: "Правила ухода и гарантийные условия",
       spCat: "Категория", spMetal: "Металл", spProbe: "Проба", spWeight: "Вес", spSizes: "Размеры", spMaker: "Производитель", maker: "Завод SOFIZAR, Узбекистан",
       ringGuide: "Размер — это внутренний диаметр кольца в миллиметрах. Измерьте своё кольцо изнутри или приходите в магазин — измерим бесплатно.",
       lenGuide: "Длина цепи и браслета — в сантиметрах. Измерьте запястье ниткой и прибавьте 1–2 см.",
@@ -26,7 +26,7 @@
       sizeRing: "Ring size", sizeLen: "Length", sku: "SKU", perkPickup: "Store pickup — free, ready tomorrow",
       perkCourier: "Courier in Tashkent — 1–2 days", perkCert: "Hallmarked and certified", bonusFor: (n) => `+${n} bonus points with this purchase`,
       descTitle: "Description", specTitle: "Details", careTitle: "Care", related: "You may also like", gotIt: "Got it",
-      careText: "Keep away from perfume, lotion and pool water. Wipe with a soft cloth and store in a separate box.",
+      careText: "Take your jewelry off before sleep, physical work, the pool or sauna. Keep it away from water, perfume, cosmetics and chemicals. Store each piece in its own soft-lined case and clean it gently every 2–3 months.", careMore: "Care guidelines and warranty conditions",
       spCat: "Category", spMetal: "Metal", spProbe: "Hallmark", spWeight: "Weight", spSizes: "Sizes", spMaker: "Maker", maker: "SOFIZAR factory, Uzbekistan",
       ringGuide: "Size is the inner diameter of the ring in millimetres. Measure a ring you own or visit our store for a free sizing.",
       lenGuide: "Chain and bracelet length is in centimetres. Measure your wrist with a thread and add 1–2 cm.",
@@ -41,6 +41,7 @@
   const removeButton = $("#pdRemove", root);
 
   function render() {
+    $("#pdCareLink", root).href = href("warranty");
     const p = cur(), siblings = PRODUCTS.filter((x) => x.key === p.key);
     const quantity = SZ.cartCount(p.id);
     const count = $(".product-cart-count", addButton);

@@ -250,12 +250,14 @@
     if (renderedLanguage === state.lang) return;
     const text = copy[state.lang];
     document.title = text.title + " — SOFIZAR";
+    // год со словом «год» на выбранном языке: 2000-yil / 2000 год / Year 2000
+    const yearLabel = (y) => ({ uz: `${y}-yil`, ru: `${y} год`, en: `Year ${y}` })[state.lang] || y;
     $("meta[name=description]").content = text.summary[0];
     $("#aboutStory", root).innerHTML = `
       <section class="wrap section about-lead"><h2>${esc(text.introTitle)}</h2><div class="about-prose">${paragraphs(text.summary)}</div></section>
       <section class="wrap section about-history">
         <div class="about-section-head"><h2>${esc(text.historyTitle)}</h2><div class="about-prose">${paragraphs(text.historyIntro)}</div></div>
-        <ol class="about-timeline">${text.timeline.map(([year, title, body]) => `<li><time datetime="${year}">${year}</time><h3>${esc(title)}</h3><p>${esc(body)}</p></li>`).join("")}</ol>
+        <ol class="about-timeline">${text.timeline.map(([year, title, body]) => `<li><time datetime="${year}">${yearLabel(year)}</time><h3>${esc(title)}</h3><p>${esc(body)}</p></li>`).join("")}</ol>
         <p class="about-history-outro">${esc(text.historyOutro)}</p>
       </section>
       ${text.chapters.map(([title, body], index) => `<section class="wrap section about-chapter"><div class="about-chapter-heading"><span class="hero-kicker" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span><h2>${esc(title)}</h2></div><div class="about-prose">${paragraphs(body)}</div></section>`).join("")}`;

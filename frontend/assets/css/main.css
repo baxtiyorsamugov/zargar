@@ -1529,3 +1529,20 @@ input[readonly] { background: var(--surface-2); color: var(--ink-soft); }
 .addr-block .field { margin: 0; }
 @media (max-width: 600px) { .addr-map-wrap { height: 260px; } }
 @media (prefers-reduced-motion: reduce) { .addr-pin { transition: none; } }
+
+/* Уход и гарантия */
+.care-title { margin: 0 0 8px; font-size: var(--fs-l); }
+.care-intro { margin: 0 0 16px; color: var(--ink-soft); }
+.care-intro b { color: var(--ink); }
+.care-key { display: flex; align-items: center; gap: 16px; margin: 0 0 18px; padding: 16px 18px; border-radius: var(--r-m); background: var(--warm-pill); }
+.care-key p { margin: 0; color: var(--ink); font-weight: 500; }
+.care-days { display: grid; place-items: center; flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--surface); color: var(--champagne-gold); line-height: 1; }
+.care-days b { font-size: 1.75rem; }
+.care-days small { font-size: var(--fs-xs); font-weight: 600; }
+.care-list .acc summary { font-weight: 600; }
+.care-items { list-style: none; margin: 0; padding: 4px 18px 16px; display: grid; gap: 12px; }
+.care-items > li { display: grid; grid-template-columns: 34px 1fr; gap: 6px; color: var(--ink-soft); line-height: 1.55; }
+.care-n { color: var(--champagne-gold); font-weight: 700; }
+.care-items ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+.care-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; color: var(--champagne-gold); font-weight: 600; }
+.care-link .ico { width: 16px; height: 16px; }
