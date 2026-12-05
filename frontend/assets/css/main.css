@@ -696,10 +696,10 @@ a.action { color: inherit; }
 /* Поля форм */
 .field { display: grid; gap: 6px; min-width: 0; }
 .field label, .mini-field span { font-size: var(--fs-s); font-weight: 600; color: var(--ink); }
-.field input, .field select, .mini-field select {
+.field input, .field select, .mini-field select, .addr-search input {
   min-height: 48px; width: 100%; padding: 0 14px; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--surface-2);
   color: var(--ink); font: inherit; transition: border-color .2s, background .2s; }
-html[data-tab-focus] :is(.field input, .field select, .mini-field select):focus { border-color: var(--champagne-gold); }
+html[data-tab-focus] :is(.field input, .field select, .mini-field select, .addr-search input):focus { border-color: var(--champagne-gold); }
 .hint { font-size: var(--fs-xs); color: var(--ink-soft); }
 .hint.err { color: #B4364F; font-weight: 600; }
 
@@ -1503,3 +1503,29 @@ input[readonly] { background: var(--surface-2); color: var(--ink-soft); }
 .weight-chip small { font-size: var(--fs-xs); color: var(--ink-soft); font-weight: 500; }
 .cl-weight { display: block; font-size: var(--fs-xs); color: var(--ink-soft); }
 .cl-gone { display: block; margin-top: 4px; font-size: var(--fs-xs); color: var(--champagne-gold); font-weight: 600; }
+
+/* Курьер: точка доставки на карте */
+.addr-block { display: grid; gap: 12px; margin-top: 16px; }
+.addr-title { font-weight: 600; }
+.addr-search { display: flex; gap: 8px; }
+.addr-search input { flex: 1; min-width: 0; }
+.addr-results { list-style: none; margin: -4px 0 0; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
+.addr-results li { margin: 0; }
+.addr-results button { width: 100%; text-align: left; padding: 9px 10px; border-radius: 10px; background: none; border: 0; font: inherit; color: var(--ink); cursor: pointer; }
+.addr-results button:hover, .addr-results button:focus-visible { background: var(--warm-tint); }
+.addr-results .muted { padding: 9px 10px; color: var(--ink-soft); font-size: var(--fs-s); }
+.addr-map-wrap { position: relative; height: 320px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: var(--soft-panel); isolation: isolate; }
+.addr-map { position: absolute; inset: 0; }
+/* метка всегда в центре карты: двигаем карту, а не метку */
+.addr-pin { position: absolute; left: 50%; top: 50%; z-index: 500; width: 34px; height: 46px; margin: -46px 0 0 -17px; pointer-events: none;
+  background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 46'%3E%3Cpath d='M17 45s15-15.3 15-27A15 15 0 0 0 2 18c0 11.7 15 27 15 27Z' fill='%2336291F'/%3E%3Ccircle cx='17' cy='17' r='6' fill='%23F1E0C4'/%3E%3C/svg%3E");
+  transition: transform .2s ease; filter: drop-shadow(0 4px 6px rgba(54,41,31,.3)); }
+.addr-map.is-moving ~ .addr-pin { transform: translateY(-8px); }
+.addr-map.is-busy ~ .addr-pin { opacity: .85; }
+.addr-locate { position: absolute; right: 12px; bottom: 28px; z-index: 500; display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--fs-s); font-weight: 600; cursor: pointer; box-shadow: var(--shadow); }
+.addr-locate .ico { width: 16px; height: 16px; }
+.addr-locate:disabled { opacity: .6; }
+.addr-zone { margin: 0; padding: 10px 14px; border-radius: 14px; background: var(--warm-pill); color: var(--champagne-gold); font-weight: 600; }
+.addr-block .field { margin: 0; }
+@media (max-width: 600px) { .addr-map-wrap { height: 260px; } }
+@media (prefers-reduced-motion: reduce) { .addr-pin { transition: none; } }

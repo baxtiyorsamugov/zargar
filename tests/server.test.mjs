@@ -75,6 +75,20 @@ test('checkout derives prices and identity on the server, and requires complete 
   const result = await c.request('/orders', { ...cartBody(), customer: { phone: '+998991111111' } }, options); assert.equal(result.status, 201);
   const stored = await h.DB.prepare('SELECT customer FROM orders').first(); assert.equal(JSON.parse(stored.customer).phone, '+998901234567');
 });
+test('courier delivery point from the map reaches 1C as a map link; bad coordinates are rejected', async t => {
+  const h = await using(t), c = await profiled(h);
+  const fee = 30000; // доставка курьером
+  const base = { ...cartBody(), receive: 'courier', address: 'Ташкент, Юнусабадский район, улица Амира Темура, 108, кв. 18' };
+  base.expectedTotal += fee;
+  const bad = await c.request('/orders', { ...base, location: { lat: 'x', lng: 69.28 } }, { headers: { 'Idempotency-Key': randomUUID() } });
+  assert.equal(bad.data.error.code, 'LOCATION_INVALID');
+  const ok = await c.request('/orders', { ...base, location: { lat: 41.3378125, lng: 69.2849987 } }, { headers: { 'Idempotency-Key': randomUUID() } });
+  assert.equal(ok.status, 201);
+  const part = JSON.parse((await h.DB.prepare('SELECT payload FROM order_parts').first()).payload);
+  assert.equal(part.delivery.method, 'courier');
+  assert.equal(part.delivery.address, base.address);
+  assert.equal(part.delivery.comment, 'Точка на карте: 41.337813, 69.284999 https://yandex.uz/maps/?pt=69.284999,41.337813&z=17&l=map');
+});
 test('checkout accepts the separate pendant category without requiring a ring size', async t => {
   const h = await using(t), c = await profiled(h);
   const body = { ...cartBody(), items: [{ id: pendant.id, size: null, weight: 1.4, type: 'stock', qty: 1 }], expectedTotal: 1400000 };

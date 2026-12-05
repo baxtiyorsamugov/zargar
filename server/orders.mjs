@@ -58,6 +58,7 @@ export async function placeOrder(request, env, user, body, now) {
   const address = textField(body.address, 400, 'ADDRESS_INVALID');
   if (body.receive === 'courier' && address.length < 8) fail('ADDRESS_REQUIRED', 422);
   const comment = textField(body.comment, 700, 'ORDER_INVALID');
+  const location = deliveryPoint(body.location);
   const lines = priceLines(body.items, await catalog(request, env));
   const deliveryFee = body.receive === 'courier' ? 3000000 : 0;
   const total = lines.reduce((n, l) => n + l.price * l.qty, deliveryFee);
@@ -73,7 +74,7 @@ export async function placeOrder(request, env, user, body, now) {
     const payload = { order_id: partId, order_type: type, currency: 'UZS', customer,
       items: group.map(l => ({ item_id: l.id, size_id: l.sizeId, quantity: l.qty, price: l.price / 100, ...(type === 'stock' ? { weight: l.weight } : {}) })),
       total: group.reduce((n, l) => n + l.price * l.qty, 0) / 100,
-      delivery: { method: body.receive, ...(body.receive === 'courier' ? { address } : {}) },
+      delivery: { method: body.receive, ...(body.receive === 'courier' ? { address, ...(location ? { comment: mapComment(location) } : {}) } : {}) },
       payment: { method: 'cash', status: 'unpaid' },
       comment: [comment, ...group.filter(l => l.sizeFromComment).map(l => `${l.article}: размер ${l.size}`)].filter(Boolean).join('; ').slice(0, 1000) };
     statements.push(env.DB.prepare(`INSERT INTO order_parts(id,order_id,payload,updated_at)
@@ -110,3 +111,13 @@ export async function setPartStatus(env, part, status, version, now, pollWithout
   if (row) await refreshOrderStatus(env, row.order_id, now);
   return !!row;
 }
+
+// Точка доставки с карты (курьер): необязательна, но если пришла — только реальные координаты.
+// Курьеру уходит ссылкой на карту в delivery.comment заказа 1С.
+export function deliveryPoint(value) {
+  if (value == null) return null;
+  const lat = Number(value?.lat), lng = Number(value?.lng);
+  if (typeof value !== 'object' || !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) fail('LOCATION_INVALID');
+  return { lat: Math.round(lat * 1e6) / 1e6, lng: Math.round(lng * 1e6) / 1e6 };
+}
+export const mapComment = ({ lat, lng }) => `Точка на карте: ${lat}, ${lng} https://yandex.uz/maps/?pt=${lng},${lat}&z=17&l=map`;

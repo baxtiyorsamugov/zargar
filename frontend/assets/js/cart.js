@@ -108,8 +108,24 @@
     local.receive = e.target.value;
     $("#storeField", root).hidden = local.receive !== "pickup";
     $("#addrField", root).hidden = local.receive !== "courier";
+    if (local.receive === "courier") openMap();
     render();
   });
+
+  // Курьер: точка доставки на карте — адрес подставляется сам, курьер получит координаты
+  let mapReady = null;
+  function openMap() {
+    if (!window.SZMap) return;
+    mapReady = mapReady || SZMap.mount($("#addrField", root), {
+      lang: state.lang, t,
+      initial: local.location,
+      onChange: ({ lat, lng, address }) => {
+        local.location = { lat, lng };
+        if (address) $("#addrInput", root).value = address;
+      },
+    }).catch(() => { mapReady = null; }); // карта не загрузилась — остаётся ручной ввод адреса
+    mapReady.then?.((map) => map && setTimeout(() => map.invalidateSize(), 50));
+  }
 
   // Промокод
   $("#promoForm", root).addEventListener("submit", (e) => {
@@ -158,13 +174,16 @@
     errorBox.textContent = '';
     if (!auth.user) { dlg.close(); return; }
     if (!pending && (!first.value.trim() || !last.value.trim())) { errorBox.textContent = t('profileRequired'); return (!first.value.trim() ? first : last).focus(); }
-    if (!pending && local.receive === 'courier' && $("#addrInput", root).value.trim().length < 8) { errorBox.textContent = t('addressRequired'); return; }
+    if (!pending && local.receive === 'courier' && $("#addrInput", root).value.trim().length < 8) { errorBox.textContent = t(local.location ? 'addressRequired' : 'mapPointRequired'); return; }
     const submit = $('[type="submit"]', e.target); sending = true; submit.disabled = true;
     try {
       if (!pending) {
         await auth.saveProfile({ first: first.value.trim(), last: last.value.trim() });
         savePending({ key: crypto.randomUUID(), body: { items: state.cart.map(l => ({ id: l.id, size: l.size ?? null, weight: l.weight ?? null, type: l.type || 'stock', qty: l.qty })),
-          receive: local.receive, address: $("#addrInput", root).value.trim(), comment: $("#coComment", root).value.trim(), expectedTotal: totals().total } });
+          receive: local.receive,
+          address: [$("#addrInput", root).value.trim(), $("#addrFlat", root).value.trim()].filter(Boolean).join(", "),
+          ...(local.receive === 'courier' && local.location ? { location: local.location } : {}),
+          comment: $("#coComment", root).value.trim(), expectedTotal: totals().total } });
       }
       lockCheckout(true);
       const result = await auth.api('/orders', { method: 'POST', body: pending.body, headers: { 'Idempotency-Key': pending.key } });
