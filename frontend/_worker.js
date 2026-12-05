@@ -336,6 +336,7 @@ async function placeOrder(request, env, user, body, now) {
   const address = textField(body.address, 400, "ADDRESS_INVALID");
   if (body.receive === "courier" && address.length < 8) fail("ADDRESS_REQUIRED", 422);
   const comment = textField(body.comment, 700, "ORDER_INVALID");
+  const location = deliveryPoint(body.location);
   const lines = priceLines(body.items, await catalog(request, env));
   const deliveryFee = body.receive === "courier" ? 3e6 : 0;
   const total = lines.reduce((n, l) => n + l.price * l.qty, deliveryFee);
@@ -355,7 +356,7 @@ async function placeOrder(request, env, user, body, now) {
       customer,
       items: group.map((l) => ({ item_id: l.id, size_id: l.sizeId, quantity: l.qty, price: l.price / 100, ...type === "stock" ? { weight: l.weight } : {} })),
       total: group.reduce((n, l) => n + l.price * l.qty, 0) / 100,
-      delivery: { method: body.receive, ...body.receive === "courier" ? { address } : {} },
+      delivery: { method: body.receive, ...body.receive === "courier" ? { address, ...location ? { comment: mapComment(location) } : {} } : {} },
       payment: { method: "cash", status: "unpaid" },
       comment: [comment, ...group.filter((l) => l.sizeFromComment).map((l) => `${l.article}: \u0440\u0430\u0437\u043C\u0435\u0440 ${l.size}`)].filter(Boolean).join("; ").slice(0, 1e3)
     };
@@ -399,6 +400,13 @@ async function setPartStatus(env, part, status, version, now, pollWithoutVersion
   if (row) await refreshOrderStatus(env, row.order_id, now);
   return !!row;
 }
+function deliveryPoint(value) {
+  if (value == null) return null;
+  const lat = Number(value?.lat), lng = Number(value?.lng);
+  if (typeof value !== "object" || !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) fail("LOCATION_INVALID");
+  return { lat: Math.round(lat * 1e6) / 1e6, lng: Math.round(lng * 1e6) / 1e6 };
+}
+var mapComment = ({ lat, lng }) => `\u0422\u043E\u0447\u043A\u0430 \u043D\u0430 \u043A\u0430\u0440\u0442\u0435: ${lat}, ${lng} https://yandex.uz/maps/?pt=${lng},${lat}&z=17&l=map`;
 
 // server/jobs.mjs
 async function billing(env, path, body) {

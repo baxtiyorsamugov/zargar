@@ -49,9 +49,27 @@
           <label for="storeSel" data-i18n="pickStore">Doʻkon</label>
           <select id="storeSel"><option data-i18n="storeMain">SOFIZAR, Toshkent markaziy doʻkoni</option></select>
         </div>
-        <div class="field" id="addrField" hidden>
-          <label for="addrInput" data-i18n="address">Manzil</label>
-          <input id="addrInput" data-i18n-ph="addressPh" autocomplete="street-address">
+        <div class="addr-block" id="addrField" hidden>
+          <p class="addr-title" data-i18n="mapTitle">Yetkazib berish nuqtasini xaritada belgilang</p>
+          <form class="addr-search" id="addrSearch" role="search">
+            <input type="search" data-i18n-ph="mapSearchPh" aria-label="Manzilni qidirish" autocomplete="off">
+            <button type="submit" class="btn btn-light" data-i18n="mapFind">Topish</button>
+          </form>
+          <ul class="addr-results" id="addrSearchList" hidden></ul>
+          <div class="addr-map-wrap">
+            <div class="addr-map" id="addrMap" aria-label="Xarita"></div>
+            <span class="addr-pin" aria-hidden="true"></span>
+            <button type="button" class="addr-locate" id="addrLocate"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="mapLocate">Mening joylashuvim</span></button>
+          </div>
+          <p class="hint addr-zone" id="addrZone" hidden></p>
+          <div class="field">
+            <label for="addrInput" data-i18n="address">Manzil</label>
+            <input id="addrInput" data-i18n-ph="addressPh" autocomplete="street-address">
+          </div>
+          <div class="field">
+            <label for="addrFlat" data-i18n="addrFlat">Xonadon, podyezd, qavat</label>
+            <input id="addrFlat" data-i18n-ph="addrFlatPh" autocomplete="address-line2">
+          </div>
         </div>
       </div>
 
@@ -138,6 +156,7 @@
 <script src="assets/js/core.js?v=waves-refined-20261204"></script>
 <script src="assets/js/orders.js?v=api-v2-20261202"></script>
 <script src="assets/js/auth.js?v=sms-20261203"></script>
+<script src="assets/js/addressmap.js?v=courier-map-20261205"></script>
 <script src="assets/js/cart.js?v=sms-20261203"></script>
 <script>SZ.start()</script>
 </body>
