@@ -3,7 +3,7 @@
   const { t, PRODUCTS, byId, state, store, money, grams, sizeLabel, spec, href, esc, $, $$, toast, saveCart, cartCount, renderProductCards, onChange } = SZ;
   const root = $('main[data-page="cart"]'); if (!root) return;
 
-  const COURIER_FEE = 30000;
+  const COURIER_FEE = 0; // доставка по Узбекистану бесплатная
   const PROMOS = {}; // Only configured server promotions may reduce a real order.
   const local = { promo: null, receive: "pickup" };
 

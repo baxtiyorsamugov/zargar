@@ -77,7 +77,7 @@ test('checkout derives prices and identity on the server, and requires complete 
 });
 test('courier delivery point from the map reaches 1C as a map link; bad coordinates are rejected', async t => {
   const h = await using(t), c = await profiled(h);
-  const fee = 30000; // доставка курьером
+  const fee = 0; // доставка по Узбекистану бесплатная
   const base = { ...cartBody(), receive: 'courier', address: 'Ташкент, Юнусабадский район, улица Амира Темура, 108, кв. 18' };
   base.expectedTotal += fee;
   const bad = await c.request('/orders', { ...base, location: { lat: 'x', lng: 69.28 } }, { headers: { 'Idempotency-Key': randomUUID() } });
