@@ -75,7 +75,8 @@
               "Гарантия не распространяется на повреждения, возникшие вследствие нарушения правил эксплуатации и хранения, механических воздействий, контакта с химическими веществами, а также естественного износа изделия."
             ]
           ]
-        ]
+        ],
+        ["Порядок возврата и обмена ювелирных изделий", [["4.1", "В соответствии с пунктом 99 Правил розничной торговли, утверждённых постановлением Кабинета Министров Республики Узбекистан от 13 февраля 2003 года № 75, ювелирные изделия из драгоценных металлов и драгоценных камней возврату и обмену не подлежат."], ["4.2", "Исключение составляют случаи, когда выявлены недостатки, о которых продавец не сообщил до момента покупки, когда государственное пробирное клеймо или оттиск пробы установленного образца на изделии не соответствует фактической пробе сплава, а также когда характеристики изделия не соответствуют сведениям, указанным на опломбированном ярлыке."], ["4.3", "Правовое основание — постановление Кабинета Министров Республики Узбекистан от 13 февраля 2003 года № 75, пункт 99. Официальный источник — <a href=\"https://lex.uz/docs/243233\" target=\"_blank\" rel=\"noopener\">lex.uz/docs/243233</a>."]]]
       ]
     },
     "uz": {
@@ -149,7 +150,8 @@
               "Foydalanish va saqlash qoidalariga rioya qilmaslik, mexanik ta’sirlar, kimyoviy moddalar bilan aloqa qilish yoki buyumning tabiiy eskirishi natijasida yuzaga kelgan shikastlanishlarga kafolat tatbiq etilmaydi."
             ]
           ]
-        ]
+        ],
+        ["Zargarlik buyumlarini qaytarish va almashtirish tartibi", [["4.1", "O‘zbekiston Respublikasi Vazirlar Mahkamasining 2003-yil 13-fevraldagi 75-son qarori bilan tasdiqlangan Chakana savdo qoidalarining 99-bandiga muvofiq, qimmatbaho metallar va qimmatbaho toshlardan tayyorlangan zargarlik buyumlari qaytarilmaydi va almashtirilmaydi."], ["4.2", "Bundan sotuvchi tomonidan xarid vaqtiga qadar ma’lum qilinmagan nuqsonlar aniqlangan, buyumdagi davlat probir tamg‘asi yoki belgilangan namunadagi proba belgisi haqiqiy qotishma probasiga muvofiq bo‘lmagan, shuningdek buyum xususiyatlari oplombalangan yorliqda ko‘rsatilgan ma’lumotlarga mos kelmagan holatlar mustasno."], ["4.3", "Huquqiy asos — O‘zbekiston Respublikasi Vazirlar Mahkamasining 2003-yil 13-fevraldagi 75-son qarori, 99-band. Rasmiy manba — <a href=\"https://lex.uz/docs/243233\" target=\"_blank\" rel=\"noopener\">lex.uz/docs/243233</a>."]]]
       ]
     },
     "en": {
@@ -223,7 +225,8 @@
               "The warranty does not cover damage resulting from failure to follow the usage and storage guidelines, mechanical impact, contact with chemical substances or normal wear and tear."
             ]
           ]
-        ]
+        ],
+        ["Jewelry returns and exchanges", [["4.1", "Under clause 99 of the Retail Trade Rules approved by Resolution No. 75 of the Cabinet of Ministers of the Republic of Uzbekistan dated 13 February 2003, jewelry made of precious metals and precious stones cannot be returned or exchanged."], ["4.2", "Exceptions are cases where defects are found that the seller did not disclose before the purchase, where the state assay hallmark or the standard fineness mark on the item does not match the actual fineness of the alloy, or where the item's characteristics do not match the information on the sealed tag."], ["4.3", "Legal basis — Resolution No. 75 of the Cabinet of Ministers of the Republic of Uzbekistan dated 13 February 2003, clause 99. Official source — <a href=\"https://lex.uz/docs/243233\" target=\"_blank\" rel=\"noopener\">lex.uz/docs/243233</a>."]]]
       ]
     }
   };
@@ -241,7 +244,8 @@
         ["Saytda onlayn toʻlash mumkinmi?", "Hozircha toʻlov doʻkonda yoki kuryerga. Onlayn toʻlov tez orada qoʻshiladi."],
         ["Bonus ballar qanday ishlaydi?", "Har bir xariddan 1% ball qaytadi. Ballar bilan keyingi buyurtmaning 30% gacha toʻlash mumkin."],
         ["Sovgʻa qadoqlash bormi?", "Ha, har bir buyurtma bepul sovgʻa qutisida beriladi."],
-        ["Kafolat bormi?", "Ha, zavod (ishlab chiqarish) nuqsonlariga buyum topshirilgan kundan boshlab 7 kalendar kun. Buyumga biriktirilgan zavod plombali yorliq saqlangan va buyum taqilmagan boʻlishi kerak. Batafsil — «Parvarish va kafolat» boʻlimida."]],
+        ["Kafolat bormi?", "Ha, zavod (ishlab chiqarish) nuqsonlariga buyum topshirilgan kundan boshlab 7 kalendar kun. Buyumga biriktirilgan zavod plombali yorliq saqlangan va buyum taqilmagan boʻlishi kerak. Batafsil — «Parvarish va kafolat» boʻlimida."],
+        ["Buyumni qaytarish yoki almashtirish mumkinmi?", "Qonunga ko‘ra (VM 75-son qarori, 99-band) zargarlik buyumlari qaytarilmaydi va almashtirilmaydi. Istisno — oldindan aytilmagan nuqson, proba mos kelmasligi yoki buyum plombali yorliqdagi maʼlumotlarga mos kelmasligi. Batafsil — «Parvarish va kafolat» boʻlimida."]],
     },
     ru: {
       infoSub: "Доставка, оплата, гарантия и контакты",
@@ -255,7 +259,8 @@
         ["Можно оплатить на сайте?", "Пока оплата в магазине или курьеру. Онлайн-оплата появится скоро."],
         ["Как работают бонусы?", "С каждой покупки возвращаем 1% баллами. Баллами можно оплатить до 30% следующего заказа."],
         ["Есть подарочная упаковка?", "Да, каждый заказ бесплатно упаковываем в подарочную коробку."],
-        ["Есть ли гарантия?", "Да, на заводские (производственные) недостатки — 7 календарных дней с момента передачи изделия. Бирка с заводской пломбой должна быть сохранена, а изделие — без следов ношения. Подробнее — в разделе «Уход и гарантия»."]],
+        ["Есть ли гарантия?", "Да, на заводские (производственные) недостатки — 7 календарных дней с момента передачи изделия. Бирка с заводской пломбой должна быть сохранена, а изделие — без следов ношения. Подробнее — в разделе «Уход и гарантия»."],
+        ["Можно ли вернуть или обменять изделие?", "По закону (постановление КМ № 75, п. 99) ювелирные изделия возврату и обмену не подлежат. Исключения — недостатки, о которых не сообщили заранее, несоответствие пробы или расхождение с данными на опломбированном ярлыке. Подробнее — в разделе «Уход и гарантия»."]],
     },
     en: {
       infoSub: "Delivery, payment, warranty and contact details",
@@ -269,7 +274,8 @@
         ["Can I pay online?", "For now, pay in store or to the courier. Online payment is coming soon."],
         ["How do bonus points work?", "Get 1% back in points on every purchase. Points can cover up to 30% of your next order."],
         ["Do you offer gift wrapping?", "Yes, every order comes in a free gift box."],
-        ["Is there a warranty?", "Yes, on manufacturing defects — 7 calendar days from the day the item is delivered. The tag with the factory seal must be kept and the item must be unworn. See “Care & warranty” for details."]],
+        ["Is there a warranty?", "Yes, on manufacturing defects — 7 calendar days from the day the item is delivered. The tag with the factory seal must be kept and the item must be unworn. See “Care & warranty” for details."],
+        ["Can I return or exchange an item?", "By law (Cabinet of Ministers Resolution No. 75, clause 99), jewelry cannot be returned or exchanged. Exceptions: undisclosed defects, a fineness mismatch, or a mismatch with the sealed tag. See “Care & warranty” for details."]],
     },
   });
 

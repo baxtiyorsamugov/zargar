@@ -1544,5 +1544,6 @@ input[readonly] { background: var(--surface-2); color: var(--ink-soft); }
 .care-items > li { display: grid; grid-template-columns: 34px 1fr; gap: 6px; color: var(--ink-soft); line-height: 1.55; }
 .care-n { color: var(--champagne-gold); font-weight: 700; }
 .care-items ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+.care-items a { color: var(--gold-deep); text-decoration: underline; text-underline-offset: 2px; }
 .care-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; color: var(--champagne-gold); font-weight: 600; }
 .care-link .ico { width: 16px; height: 16px; }
