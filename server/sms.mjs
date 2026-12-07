@@ -1,4 +1,4 @@
-import { ApiError, fail } from './security.mjs';
+import { ApiError, fail, hash } from './security.mjs';
 let cached = null;
 let approvedTemplates = null;
 export function rejectionReason(body) {
@@ -22,6 +22,11 @@ function smsFailure(stage, code, status = null, reason) {
 }
 export const templateSignature = text => String(text || '').normalize('NFC').replace(/\s+/g, ' ').trim().replace(/\d+/g, '%d');
 export function smsConfigured(env) { return !!(env.ESKIZ_EMAIL && env.ESKIZ_PASSWORD); }
+export async function providerSmsId(id) {
+  // Keep long application IDs out of Eskiz's bounded tracking field.
+  // 52 bits fit losslessly in JSON numbers as well as in a 64-bit provider integer.
+  return BigInt('0x' + (await hash(String(id))).slice(0, 13)).toString();
+}
 async function getToken(env, refresh = false) {
   if (!smsConfigured(env)) fail('SMS_UNAVAILABLE', 503);
   if (!refresh && cached?.email === env.ESKIZ_EMAIL && cached.expires > Date.now()) return cached.token;
@@ -51,7 +56,7 @@ export async function sendSms(env, phone, message, id) {
     if (!approvedTemplates.signatures.has(templateSignature(message))) throw new ApiError('SMS_TEMPLATE_PENDING', 503);
     const form = new FormData();
     form.set('mobile_phone', phone.replace(/^\+/, '')); form.set('message', message);
-    form.set('from', env.ESKIZ_FROM || '4546'); form.set('user_sms_id', id);
+    form.set('from', env.ESKIZ_FROM || '4546'); form.set('user_sms_id', await providerSmsId(id));
     let res;
     try { res = await fetch('https://notify.eskiz.uz/api/message/sms/send', { method: 'POST', headers: { Authorization: 'Bearer ' + bearer }, body: form, signal: AbortSignal.timeout(15000) }); }
     catch { throw smsFailure('send_transport', 'SMS_UNCERTAIN'); }

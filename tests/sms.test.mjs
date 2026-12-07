@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { sendSms, otpMessage, orderMessage, rejectionReason } from '../server/sms.mjs';
+import { sendSms, otpMessage, orderMessage, rejectionReason, providerSmsId } from '../server/sms.mjs';
 import { orderNumber } from '../server/orders.mjs';
 import { desiredTemplates, templateSignature } from '../scripts/eskiz-templates.mjs';
 import ordersApi from '../frontend/assets/js/orders.js';
@@ -17,7 +17,7 @@ test('Eskiz adapter authenticates on the server and sends normalized number, app
   assert.equal(calls[0].options.body.get('email'), env.ESKIZ_EMAIL); assert.equal(calls[0].options.body.get('password'), env.ESKIZ_PASSWORD);
   assert.equal(calls[2].options.headers.Authorization, 'Bearer test-bearer');
   assert.equal(calls[2].options.body.get('mobile_phone'), '998901234567'); assert.equal(calls[2].options.body.get('from'), 'SOFIZAR');
-  assert.equal(calls[2].options.body.get('user_sms_id'), 'challenge-test');
+  assert.match(calls[2].options.body.get('user_sms_id'), /^\d{1,16}$/);
   await sendSms(env, '+998901234567', 'status', 'order:1'); assert.equal(calls.length, 4, 'valid token and template approval are reused');
 });
 test('Eskiz 401 renews credentials once; transport ambiguity is distinct from definite rejection', async t => {
@@ -77,6 +77,16 @@ test('rejection classification returns fixed categories without returning provid
   assert.equal(rejectionReason({message:'Недостаточно средств на балансе'}),'balance');
   assert.equal(rejectionReason({message:'From invalid'}),'sender');
   assert.equal(rejectionReason({message:'private customer data'}),'unclassified');
+});
+test('long OTP and outbox IDs become stable bounded numeric Eskiz tracking IDs', async () => {
+  const ids = ['80cd99dc-6fe1-43d0-8f29-d8b9ff95dbef', 'SZ-261207-123456789012345:ready:12'];
+  const values = await Promise.all(ids.map(providerSmsId));
+  for (let i = 0; i < ids.length; i++) {
+    assert.match(values[i], /^\d{1,16}$/);
+    assert.ok(Number.isSafeInteger(Number(values[i])));
+    assert.equal(await providerSmsId(ids[i]), values[i], 'retries use the same tracking ID');
+  }
+  assert.notEqual(values[0], values[1]);
 });
 test('every supported status has a transactional message in all site languages', () => {
   for (const lang of ['uz', 'ru', 'en']) for (const status of ['new', 'prep', 'ready', 'way', 'done', 'cancelled', 'review']) {
