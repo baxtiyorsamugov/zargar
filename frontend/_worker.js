@@ -115,9 +115,6 @@ var templateSignature = (text) => String(text || "").normalize("NFC").replace(/\
 function smsConfigured(env) {
   return !!(env.ESKIZ_EMAIL && env.ESKIZ_PASSWORD);
 }
-async function providerSmsId(id) {
-  return BigInt("0x" + (await hash(String(id))).slice(0, 13)).toString();
-}
 async function getToken(env, refresh = false) {
   if (!smsConfigured(env)) fail("SMS_UNAVAILABLE", 503);
   if (!refresh && cached?.email === env.ESKIZ_EMAIL && cached.expires > Date.now()) return cached.token;
@@ -159,7 +156,6 @@ async function sendSms(env, phone, message, id) {
     form.set("mobile_phone", phone.replace(/^\+/, ""));
     form.set("message", message);
     form.set("from", env.ESKIZ_FROM || "4546");
-    form.set("user_sms_id", await providerSmsId(id));
     let res;
     try {
       res = await fetch("https://notify.eskiz.uz/api/message/sms/send", { method: "POST", headers: { Authorization: "Bearer " + bearer }, body: form, signal: AbortSignal.timeout(15e3) });
