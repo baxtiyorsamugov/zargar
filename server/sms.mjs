@@ -1,9 +1,23 @@
 import { ApiError, fail } from './security.mjs';
 let cached = null;
 let approvedTemplates = null;
-function smsFailure(stage, code, status = null) {
+export function rejectionReason(body) {
+  // Match locally; return fixed categories, never provider text or arbitrary field names.
+  const text = JSON.stringify(body ?? {}).toLowerCase();
+  for (const [reason, pattern] of [
+    ['tracking_id', /user_sms_id|user.sms.id/],
+    ['recipient', /mobile_phone|phone number|номер.*телефон|телефон.*номер/],
+    ['sender', /sender|nickname|\bfrom\b|отправител|альфа|никнейм/],
+    ['template', /template|шаблон|shablon/],
+    ['balance', /balance|баланс|insufficient|недостаточно/],
+    ['quota', /limit|quota|лимит|превышен/],
+    ['message', /message.*(required|invalid|empty)|текст.*(пуст|некоррект)/],
+  ]) if (pattern.test(text)) return reason;
+  return 'unclassified';
+}
+function smsFailure(stage, code, status = null, reason) {
   // Never include provider bodies, credentials, recipient, message or challenge ID in logs.
-  console.warn('SOFIZAR_SMS_FAILURE', JSON.stringify({ stage, code, status }));
+  console.warn('SOFIZAR_SMS_FAILURE', JSON.stringify({ stage, code, status, ...(reason ? { reason } : {}) }));
   return new ApiError(code, 503);
 }
 export const templateSignature = text => String(text || '').normalize('NFC').replace(/\s+/g, ' ').trim().replace(/\d+/g, '%d');
@@ -43,7 +57,7 @@ export async function sendSms(env, phone, message, id) {
     catch { throw smsFailure('send_transport', 'SMS_UNCERTAIN'); }
     if (res.status === 401 && attempt === 0) continue;
     const body = await res.json().catch(() => null);
-    if (!res.ok) throw smsFailure('send_response', res.status >= 500 ? 'SMS_UNCERTAIN' : 'SMS_REJECTED', res.status);
+    if (!res.ok) throw smsFailure('send_response', res.status >= 500 ? 'SMS_UNCERTAIN' : 'SMS_REJECTED', res.status, rejectionReason(body));
     if (body?.status !== 'waiting' && body?.status !== 'success') throw smsFailure('send_payload', 'SMS_UNCERTAIN', res.status);
     return String(body.id || body.data?.id || id);
   }
