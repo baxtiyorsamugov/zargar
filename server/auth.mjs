@@ -1,4 +1,4 @@
-import { cookieValue, fail, hash, hmac, equal, otp, token, rate, normalizePhone, languages, profileData, sessionCookie, textField } from './security.mjs';
+import { ApiError, cookieValue, fail, hash, hmac, equal, otp, token, rate, normalizePhone, languages, profileData, sessionCookie, textField } from './security.mjs';
 import { otpMessage, smsConfigured } from './sms.mjs';
 export const publicUser = row => ({ id: row.id, phone: row.phone, first: row.first_name, last: row.last_name, email: row.email,
   bday: row.birthday, lang: row.language, onboardingCompleted: !!row.onboarding_completed, addresses: JSON.parse(row.addresses) });
@@ -36,6 +36,7 @@ export async function requestCode(request, env, body, now, send) {
   let smsPending = false;
   try { await send(env, phone, otpMessage(code), id); }
   catch (error) {
+    console.warn('SOFIZAR_OTP_SEND_FAILURE', error instanceof ApiError ? error.code : 'UNKNOWN');
     // The gateway may have accepted a request whose response timed out. Keep that code usable.
     if (error.code === 'SMS_UNCERTAIN') smsPending = true;
     else { await env.DB.prepare('DELETE FROM otp_challenges WHERE id=?').bind(id).run(); fail('SMS_UNAVAILABLE', 503, 60); }

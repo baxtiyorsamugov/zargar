@@ -1,6 +1,11 @@
 import { ApiError, fail } from './security.mjs';
 let cached = null;
 let approvedTemplates = null;
+function smsFailure(stage, code, status = null) {
+  // Never include provider bodies, credentials, recipient, message or challenge ID in logs.
+  console.warn('SOFIZAR_SMS_FAILURE', JSON.stringify({ stage, code, status }));
+  return new ApiError(code, 503);
+}
 export const templateSignature = text => String(text || '').normalize('NFC').replace(/\s+/g, ' ').trim().replace(/\d+/g, '%d');
 export function smsConfigured(env) { return !!(env.ESKIZ_EMAIL && env.ESKIZ_PASSWORD); }
 async function getToken(env, refresh = false) {
@@ -10,9 +15,9 @@ async function getToken(env, refresh = false) {
   form.set('email', env.ESKIZ_EMAIL); form.set('password', env.ESKIZ_PASSWORD);
   let res;
   try { res = await fetch('https://notify.eskiz.uz/api/auth/login', { method: 'POST', body: form, signal: AbortSignal.timeout(12000) }); }
-  catch { throw new ApiError('SMS_UNAVAILABLE', 503); }
+  catch { throw smsFailure('login_transport', 'SMS_UNAVAILABLE'); }
   const body = await res.json().catch(() => null);
-  if (!res.ok || !body?.data?.token) throw new ApiError('SMS_UNAVAILABLE', 503);
+  if (!res.ok || !body?.data?.token) throw smsFailure('login_response', 'SMS_UNAVAILABLE', res.status);
   cached = { email: env.ESKIZ_EMAIL, token: body.data.token, expires: Date.now() + 25 * 86400000 };
   return cached.token;
 }
@@ -22,10 +27,10 @@ export async function sendSms(env, phone, message, id) {
     if (!approvedTemplates || approvedTemplates.email !== env.ESKIZ_EMAIL || approvedTemplates.expires <= Date.now()) {
       let response;
       try { response = await fetch('https://notify.eskiz.uz/api/user/templates', { headers: { Authorization: 'Bearer ' + bearer }, signal: AbortSignal.timeout(10000) }); }
-      catch { throw new ApiError('SMS_UNAVAILABLE', 503); }
+      catch { throw smsFailure('templates_transport', 'SMS_UNAVAILABLE'); }
       if (response.status === 401) cached = null;
       const templates = await response.json().catch(() => null);
-      if (!response.ok || !Array.isArray(templates?.result)) throw new ApiError('SMS_UNAVAILABLE', 503);
+      if (!response.ok || !Array.isArray(templates?.result)) throw smsFailure('templates_response', 'SMS_UNAVAILABLE', response.status);
       approvedTemplates = { email: env.ESKIZ_EMAIL, expires: Date.now() + 300000,
         signatures: new Set(templates.result.filter(row => row.status === 'service').map(row => templateSignature(row.original_text))) };
     }
@@ -35,14 +40,14 @@ export async function sendSms(env, phone, message, id) {
     form.set('from', env.ESKIZ_FROM || '4546'); form.set('user_sms_id', id);
     let res;
     try { res = await fetch('https://notify.eskiz.uz/api/message/sms/send', { method: 'POST', headers: { Authorization: 'Bearer ' + bearer }, body: form, signal: AbortSignal.timeout(15000) }); }
-    catch { throw new ApiError('SMS_UNCERTAIN', 503); }
+    catch { throw smsFailure('send_transport', 'SMS_UNCERTAIN'); }
     if (res.status === 401 && attempt === 0) continue;
     const body = await res.json().catch(() => null);
-    if (!res.ok) throw new ApiError(res.status >= 500 ? 'SMS_UNCERTAIN' : 'SMS_REJECTED', 503);
-    if (body?.status !== 'waiting' && body?.status !== 'success') throw new ApiError('SMS_UNCERTAIN', 503);
+    if (!res.ok) throw smsFailure('send_response', res.status >= 500 ? 'SMS_UNCERTAIN' : 'SMS_REJECTED', res.status);
+    if (body?.status !== 'waiting' && body?.status !== 'success') throw smsFailure('send_payload', 'SMS_UNCERTAIN', res.status);
     return String(body.id || body.data?.id || id);
   }
-  throw new ApiError('SMS_UNAVAILABLE', 503);
+  throw smsFailure('refresh_exhausted', 'SMS_UNAVAILABLE');
 }
 export const otpMessage = code => `Ваш код подтверждения на сайте sofizar.uz: ${code}`;
 const statuses = {
