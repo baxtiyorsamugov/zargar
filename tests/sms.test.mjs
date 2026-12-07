@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { sendSms, otpMessage, orderMessage } from '../server/sms.mjs';
+import { sendSms, otpMessage, orderMessage, rejectionReason } from '../server/sms.mjs';
 import { orderNumber } from '../server/orders.mjs';
 import { desiredTemplates, templateSignature } from '../scripts/eskiz-templates.mjs';
 import ordersApi from '../frontend/assets/js/orders.js';
@@ -68,7 +68,15 @@ test('provider diagnostics contain only fixed stage, error code and HTTP status'
     return Response.json({ message: `${phone} ${message} private-password private-bearer` }, { status: 400 });
   });
   await assert.rejects(sendSms(env, phone, message, 'private-challenge'), e => e.code === 'SMS_REJECTED');
-  assert.deepEqual(warnings, [['SOFIZAR_SMS_FAILURE', JSON.stringify({ stage: 'send_response', code: 'SMS_REJECTED', status: 400 })]]);
+  assert.deepEqual(warnings, [['SOFIZAR_SMS_FAILURE', JSON.stringify({ stage: 'send_response', code: 'SMS_REJECTED', status: 400, reason: 'unclassified' })]]);
+});
+test('rejection classification returns fixed categories without returning provider details', () => {
+  assert.equal(rejectionReason({message:'Phone number invalid'}),'recipient');
+  assert.equal(rejectionReason({errors:{user_sms_id:['must be a valid value']}}),'tracking_id');
+  assert.equal(rejectionReason({message:'Template not found'}),'template');
+  assert.equal(rejectionReason({message:'Недостаточно средств на балансе'}),'balance');
+  assert.equal(rejectionReason({message:'From invalid'}),'sender');
+  assert.equal(rejectionReason({message:'private customer data'}),'unclassified');
 });
 test('every supported status has a transactional message in all site languages', () => {
   for (const lang of ['uz', 'ru', 'en']) for (const status of ['new', 'prep', 'ready', 'way', 'done', 'cancelled', 'review']) {
