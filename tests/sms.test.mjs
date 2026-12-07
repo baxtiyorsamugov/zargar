@@ -58,6 +58,18 @@ test('pending templates cause no SMS send and become usable after approval refre
   ready = true; now += 301000;
   assert.equal(await sendSms(env, '+998901234567', 'test', 'order:pending'), 'provider-approved'); assert.equal(sends, 1);
 });
+test('provider diagnostics contain only fixed stage, error code and HTTP status', async t => {
+  const env = { ESKIZ_EMAIL: 'private@example.invalid', ESKIZ_PASSWORD: 'private-password' };
+  const warnings = [], phone = '+998901234567', message = otpMessage('987654');
+  t.mock.method(console, 'warn', (...args) => warnings.push(args));
+  t.mock.method(globalThis, 'fetch', async url => {
+    if (url.endsWith('/auth/login')) return Response.json({ data: { token: 'private-bearer' } });
+    if (url.endsWith('/user/templates')) return approved();
+    return Response.json({ message: `${phone} ${message} private-password private-bearer` }, { status: 400 });
+  });
+  await assert.rejects(sendSms(env, phone, message, 'private-challenge'), e => e.code === 'SMS_REJECTED');
+  assert.deepEqual(warnings, [['SOFIZAR_SMS_FAILURE', JSON.stringify({ stage: 'send_response', code: 'SMS_REJECTED', status: 400 })]]);
+});
 test('every supported status has a transactional message in all site languages', () => {
   for (const lang of ['uz', 'ru', 'en']) for (const status of ['new', 'prep', 'ready', 'way', 'done', 'cancelled', 'review']) {
     const text = orderMessage('SZ-123', status, lang); assert.match(text, /SOFIZAR/); assert.match(text, /SZ-123/); assert.ok(!text.includes('undefined'));
