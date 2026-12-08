@@ -7,10 +7,17 @@ export const pendant = { ...product, id: 'b1111111-1111-4111-8111-111111111111',
   sizes: null, variants: [{ weight: 1.4, stock: 2, price: 1400000 }] };
 export const cartBody = () => ({ items: [{ id: product.id, size: 17, weight: 2.5, type: 'stock', qty: 1 }], receive: 'pickup', address: '', comment: '', expectedTotal: 1250000 });
 export async function harness() {
-  const mf = new Miniflare(convertV4MiniflareOptions({ modules: true, script: 'export default { fetch() { return new Response("test"); } };', compatibilityDate: '2026-11-01', d1Databases: ['DB'] }));
-  const DB = await mf.getD1Database('DB');
-  const schema = await readFile(new URL('../../server/migrations/0001.sql', import.meta.url), 'utf8');
-  for (const sql of schema.split(';').filter(s => s.trim())) await DB.prepare(sql).run();
+  // SOFIZAR_TEST_SQLITE=1 — та же проверка на SQLite-адаптере для хостинга (server/node), вместо Miniflare/D1
+  let mf = null, DB;
+  if (process.env.SOFIZAR_TEST_SQLITE) {
+    const { openD1 } = await import('../../server/node/runtime.mjs');
+    DB = openD1(':memory:'); DB.migrate(new URL('../../server/migrations/', import.meta.url).pathname);
+  } else {
+    mf = new Miniflare(convertV4MiniflareOptions({ modules: true, script: 'export default { fetch() { return new Response("test"); } };', compatibilityDate: '2026-11-01', d1Databases: ['DB'] }));
+    DB = await mf.getD1Database('DB');
+    const schema = await readFile(new URL('../../server/migrations/0001.sql', import.meta.url), 'utf8');
+    for (const sql of schema.split(';').filter(s => s.trim())) await DB.prepare(sql).run();
+  }
   let now = 1800000000, smsError = null;
   const messages = [], billingCalls = [];
   const env = { DB, AUTH_SECRET: 'test-only-auth-secret-32-bytes-not-a-live-key', ESKIZ_EMAIL: 'test@example.invalid', ESKIZ_PASSWORD: 'test-only',
@@ -38,5 +45,5 @@ export async function harness() {
     } };
   }
   return { DB, env, messages, billingCalls, handler, send, client, advance: seconds => { now += seconds; }, now: () => now,
-    smsFailure: error => { smsError = error; }, close: () => mf.dispose() };
+    smsFailure: error => { smsError = error; }, close: () => mf?.dispose() };
 }

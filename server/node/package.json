@@ -1,0 +1,14 @@
+{
+  "name": "sofizar-api-node",
+  "private": true,
+  "description": "SOFIZAR API на хостинге (Node.js + SQLite). Код API общий с Cloudflare: server/*.mjs",
+  "main": "app.cjs",
+  "scripts": {
+    "start": "node app.cjs",
+    "tick": "node tick.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "optionalDependencies": {
+    "better-sqlite3": "^12.4.1"
+  }
+}
