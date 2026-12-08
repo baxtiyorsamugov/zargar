@@ -59,9 +59,8 @@ const auditStmt = (env, staffId, action, target, detail, now) => env.DB.prepare(
 const historyStmt = (env, orderId, kind, detail, staffId, now) => env.DB.prepare('INSERT INTO order_history(id,order_id,kind,detail,staff_id,created_at) VALUES (?,?,?,?,?,?)')
   .bind(crypto.randomUUID(), orderId, kind, JSON.stringify(detail), staffId, now);
 
-// ---------- вход: телефон (+ пароль) → код по SMS → сессия; первый вход задаёт пароль ----------
+// ---------- вход: номер + пароль → сессия; первый вход (и после сброса) — код по SMS и свой пароль ----------
 async function login(request, env, body, now, send) {
-  if (!smsConfigured(env)) fail('SMS_UNAVAILABLE', 503);
   const ip = request.headers.get('cf-connecting-ip') || 'local';
   await rate(env.DB, 'admin-ip:' + await hmac(env.AUTH_SECRET, ip), 20, 900, now);
   const phone = normalizePhone(body.phone);
@@ -76,6 +75,9 @@ async function login(request, env, body, now, send) {
     await rate(env.DB, 'admin-fail:' + pkey, 1000, 900, now);
     fail('LOGIN_INVALID', 401); // одинаковый ответ для неизвестного номера и неверного пароля
   }
+  // пароль уже задан — вход сразу по номеру и паролю; SMS нужна только при первом входе и после сброса пароля
+  if (staff.password_hash) return openSession(request, env, staff, now);
+  if (!smsConfigured(env)) fail('SMS_UNAVAILABLE', 503);
   await rate(env.DB, 'admin-cooldown:' + pkey, 1, 60, now);
   const id = crypto.randomUUID(), code = otp();
   await env.DB.batch([
@@ -85,7 +87,7 @@ async function login(request, env, body, now, send) {
   ]);
   try { await send(env, phone, otpMessage(code), 'admin-' + id); }
   catch (error) { if (error?.code !== 'SMS_UNCERTAIN') { await env.DB.prepare('DELETE FROM staff_challenges WHERE id=?').bind(id).run(); fail('SMS_UNAVAILABLE', 503, 60); } }
-  return { challengeId: id, setPassword: !staff.password_hash, expiresIn: 300 };
+  return { data: { challengeId: id, setPassword: true, expiresIn: 300 } };
 }
 async function verify(request, env, body, now) {
   if (!/^[\da-f-]{36}$/.test(body.challengeId || '') || !/^\d{6}$/.test(body.code || '')) fail('CODE_INVALID');
@@ -98,6 +100,9 @@ async function verify(request, env, body, now) {
   const newPassword = staff.password_hash ? null : await hashPassword(passwordField(body.newPassword));
   const consumed = await env.DB.prepare('UPDATE staff_challenges SET consumed_at=? WHERE id=? AND consumed_at IS NULL RETURNING id').bind(now, row.id).first();
   if (!consumed) fail('CODE_EXPIRED');
+  return openSession(request, env, staff, now, newPassword);
+}
+async function openSession(request, env, staff, now, newPassword = null) {
   const raw = token(), csrfToken = token();
   const statements = [env.DB.prepare('INSERT INTO staff_sessions(token_hash,staff_id,csrf,created_at,last_seen,expires_at) VALUES (?,?,?,?,?,?)')
     .bind(await hash(raw), staff.id, csrfToken, now, now, now + SESSION_TTL), auditStmt(env, staff.id, newPassword ? 'password_set' : 'login', 'staff:' + staff.id, {}, now)];
@@ -237,7 +242,11 @@ async function saveStaff(env, actor, id, body, now) {
 
 // ---------- маршрутизация /api/admin/* ----------
 export async function adminRoute(request, env, path, now, send, respond) {
-  if (path === '/api/admin/login' && request.method === 'POST') { requireOrigin(request); return respond(await login(request, env, await jsonBody(request), now, send)); }
+  if (path === '/api/admin/login' && request.method === 'POST') {
+    requireOrigin(request);
+    const result = await login(request, env, await jsonBody(request), now, send);
+    return respond(result.data, 200, result.cookie ? { 'Set-Cookie': result.cookie } : {});
+  }
   if (path === '/api/admin/verify' && request.method === 'POST') {
     requireOrigin(request);
     const result = await verify(request, env, await jsonBody(request), now);

@@ -9,7 +9,7 @@
   const T = {
     ru: {
       loginTitle: "Вход для сотрудников", phone: "Телефон", password: "Пароль", smsCode: "Код из SMS", newPassword: "Новый пароль",
-      firstLoginHint: "Первый вход: оставьте пароль пустым — придёт код по SMS, затем задайте свой пароль.",
+      firstLoginHint: "Первый вход: оставьте пароль пустым — придёт код по SMS, затем задайте свой пароль. Дальше — только номер и пароль.",
       newPasswordHint: "Минимум 10 символов. Его будете вводить при следующих входах.", next: "Получить код", enter: "Войти",
       orders: "Заказы", problems: "Проблемные заказы", staff: "Сотрудники", audit: "Журнал действий", logout: "Выйти",
       today: "Заказов сегодня", active: "В работе", problemsKpi: "Проблемных", search: "Номер заказа или телефон",
@@ -34,7 +34,7 @@
       smsState: { pending: "В очереди", sending: "Отправляется", sent: "Отправлена", failed: "Ошибка", uncertain: "Не уверены, что ушла" },
       staffAdd: "Добавить сотрудника", name: "Имя", role: "Роль", roles: { admin: "Администратор", operator: "Оператор заказов", content: "Контент-менеджер" },
       activeCol: "Доступ", on: "включён", off: "выключен", noPassword: "пароль не задан", edit: "Изменить", resetPass: "Сбросить пароль", disable: "Выключить доступ", enable: "Включить доступ",
-      staffHint: "Сотрудник входит по номеру телефона: код по SMS, затем задаёт свой пароль.",
+      staffHint: "Первый вход сотрудника — по коду из SMS, он сам задаёт пароль. Дальше входит по номеру и паролю.",
       when: "Когда", who: "Кто", what: "Действие", target: "Объект",
       act: { login: "Вход", logout: "Выход", password_set: "Задал пароль", order_printed: "Печать бланка", order_note: "Заметка", order_cancelled: "Отмена заказа", order_deleted: "Удаление заказа", order_restored: "Восстановление заказа", order_retry: "Повтор отправки", order_resolved: "Проблема решена", staff_created: "Добавлен сотрудник", staff_updated: "Изменён сотрудник", staff_created_cli: "Добавлен сотрудник (сервер)", staff_reset_cli: "Сброс пароля (сервер)" },
       e: { LOGIN_INVALID: "Неверный номер или пароль", LOGIN_LOCKED: "Слишком много попыток. Попробуйте через 15 минут", CODE_INVALID: "Неверный код", CODE_EXPIRED: "Код истёк, запросите новый", PASSWORD_WEAK: "Пароль — минимум 10 символов",
@@ -43,7 +43,7 @@
     },
     uz: {
       loginTitle: "Xodimlar uchun kirish", phone: "Telefon", password: "Parol", smsCode: "SMS kodi", newPassword: "Yangi parol",
-      firstLoginHint: "Birinchi kirish: parolni boʻsh qoldiring — SMS kod keladi, soʻng oʻz parolingizni qoʻying.",
+      firstLoginHint: "Birinchi kirish: parolni boʻsh qoldiring — SMS kod keladi, soʻng oʻz parolingizni qoʻying. Keyin faqat raqam va parol.",
       newPasswordHint: "Kamida 10 ta belgi. Keyingi kirishlarda shuni kiritasiz.", next: "Kod olish", enter: "Kirish",
       orders: "Buyurtmalar", problems: "Muammoli buyurtmalar", staff: "Xodimlar", audit: "Amallar jurnali", logout: "Chiqish",
       today: "Bugungi buyurtmalar", active: "Jarayonda", problemsKpi: "Muammoli", search: "Buyurtma raqami yoki telefon",
@@ -68,7 +68,7 @@
       smsState: { pending: "Navbatda", sending: "Yuborilmoqda", sent: "Yuborildi", failed: "Xato", uncertain: "Ketgani nomaʼlum" },
       staffAdd: "Xodim qoʻshish", name: "Ism", role: "Rol", roles: { admin: "Administrator", operator: "Buyurtmalar operatori", content: "Kontent-menejer" },
       activeCol: "Kirish", on: "yoqilgan", off: "oʻchirilgan", noPassword: "parol qoʻyilmagan", edit: "Oʻzgartirish", resetPass: "Parolni tiklash", disable: "Kirishni oʻchirish", enable: "Kirishni yoqish",
-      staffHint: "Xodim telefon raqami bilan kiradi: SMS kod, soʻng oʻz parolini qoʻyadi.",
+      staffHint: "Xodim birinchi marta SMS kod bilan kirib, oʻz parolini qoʻyadi. Keyin raqam va parol bilan kiradi.",
       when: "Qachon", who: "Kim", what: "Amal", target: "Obyekt",
       act: { login: "Kirish", logout: "Chiqish", password_set: "Parol qoʻydi", order_printed: "Varaqa chop etildi", order_note: "Eslatma", order_cancelled: "Buyurtma bekor qilindi", order_deleted: "Buyurtma oʻchirildi", order_restored: "Buyurtma tiklandi", order_retry: "Qayta yuborish", order_resolved: "Muammo hal qilindi", staff_created: "Xodim qoʻshildi", staff_updated: "Xodim oʻzgartirildi", staff_created_cli: "Xodim qoʻshildi (server)", staff_reset_cli: "Parol tiklandi (server)" },
       e: { LOGIN_INVALID: "Raqam yoki parol notoʻgʻri", LOGIN_LOCKED: "Urinishlar juda koʻp. 15 daqiqadan soʻng urinib koʻring", CODE_INVALID: "Kod notoʻgʻri", CODE_EXPIRED: "Kod eskirdi, yangisini oling", PASSWORD_WEAK: "Parol kamida 10 ta belgi",
@@ -111,7 +111,7 @@
     document.documentElement.lang = lang;
     $$("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
     $$(".lang-switch button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
-    $("#lSubmit").textContent = stage === "code" ? t("enter") : t("next");
+    $("#lSubmit").textContent = t("enter");
   }
   $$(".lang-switch button").forEach(b => b.addEventListener("click", () => {
     lang = b.dataset.lang; try { localStorage.setItem("sz-admin-lang", lang); } catch {}
@@ -130,6 +130,7 @@
     try {
       if (stage === "phone") {
         const r = await api("/login", { phone: $("#lPhone").value, password: $("#lPass").value || undefined });
+        if (r.staff) { $("#lPass").value = ""; return start(r.staff); } // вход по паролю — сразу
         challenge = r; stage = "code";
         $("#stepPhone").hidden = true; $("#stepCode").hidden = false;
         $("#lNewWrap").hidden = $("#lNewHint").hidden = !r.setPassword; $("#lNew").required = !!r.setPassword;
