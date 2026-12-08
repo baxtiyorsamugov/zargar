@@ -15,7 +15,7 @@ export async function harness() {
   } else {
     mf = new Miniflare(convertV4MiniflareOptions({ modules: true, script: 'export default { fetch() { return new Response("test"); } };', compatibilityDate: '2026-11-01', d1Databases: ['DB'] }));
     DB = await mf.getD1Database('DB');
-    for (const file of ['0001.sql', '0002.sql', '0003.sql', '0004.sql', '0005.sql']) {
+    for (const file of ['0001.sql', '0002.sql', '0003.sql', '0004.sql', '0005.sql', '0006.sql']) {
       const schema = await readFile(new URL('../../server/migrations/' + file, import.meta.url), 'utf8');
       for (const sql of schema.split(';').filter(s => s.trim() && !/^\s*(--[^\n]*\n\s*)*$/.test(s))) await DB.prepare(sql).run();
     }

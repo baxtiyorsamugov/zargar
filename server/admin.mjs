@@ -7,26 +7,12 @@ import { stats } from './stats.mjs';
 import { listBanners, saveBanner, uploadImage, listUploads } from './banners.mjs';
 import { listProducts, saveFlags, catalogInfo } from './products.mjs';
 import { telegramConfigured } from './notify.mjs';
+import { hashPassword, checkPassword } from './passwords.mjs';
+export { hashPassword };
 
 export const ROLES = ['admin', 'operator', 'content'];
-const SESSION_TTL = 12 * 3600, IDLE = 30 * 60, PBKDF2_ITERATIONS = 100000; // 100k — предел Cloudflare Workers
+const SESSION_TTL = 12 * 3600, IDLE = 30 * 60;
 
-// ---------- пароли (PBKDF2-SHA256, соль на каждого сотрудника) ----------
-const hex = bytes => [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, '0')).join('');
-async function derive(password, saltHex, iterations) {
-  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
-  const salt = new Uint8Array(saltHex.match(/../g).map(h => parseInt(h, 16)));
-  return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations }, key, 256));
-}
-export async function hashPassword(password) {
-  const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
-  return `pbkdf2$${PBKDF2_ITERATIONS}$${salt}$${await derive(password, salt, PBKDF2_ITERATIONS)}`;
-}
-async function checkPassword(password, stored) {
-  const [kind, iterations, salt, digest] = String(stored || '').split('$');
-  if (kind !== 'pbkdf2' || !digest) return false;
-  return equal(await derive(password, salt, Number(iterations)), digest);
-}
 function passwordField(value) {
   if (typeof value !== 'string' || value.length < 10 || value.length > 200) fail('PASSWORD_WEAK');
   return value;

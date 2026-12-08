@@ -1253,6 +1253,8 @@ html[data-tab-focus] .price-inputs input:focus { border-color: var(--champagne-g
 .auth-error { color: #9b3528; font-size: var(--fs-s); line-height: 1.6; margin-top: 14px; }
 .auth-error:empty { display: none; }
 .otp-input { text-align: center; letter-spacing: .35em; font-size: 24px; font-variant-numeric: tabular-nums; }
+.auth-show { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: var(--fs-s); color: var(--muted, #6b5d50); cursor: pointer; }
+.auth-show input { width: auto; margin: 0; }
 .account-login { max-width: 540px; margin-inline: auto; text-align: center; }
 .account-login p { margin: 14px 0 24px; color: var(--ink-soft); }
 .account-loading { padding-block: 50px; text-align: center; color: var(--ink-soft); }
