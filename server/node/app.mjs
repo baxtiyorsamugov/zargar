@@ -1,6 +1,9 @@
 // SOFIZAR — HTTP-сервер API для хостинга (Passenger / Node.js Selector в cPanel).
 // Apache отдаёт сайт как обычные файлы, а запросы /api/* передаёт сюда.
 import http from 'node:http';
+import { appendFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { homedir } from 'node:os';
 import { createHandler } from '../index.mjs';
 import { createEnv } from './runtime.mjs';
 
@@ -25,8 +28,8 @@ const server = http.createServer(async (req, res) => {
 
     const headers = new Headers();
     for (const [k, v] of Object.entries(req.headers)) {
-      if (v == null || k.startsWith(':')) continue;
-      headers.set(k, Array.isArray(v) ? v.join(', ') : String(v));
+      if (v == null || k.startsWith(':') || k.startsWith('!')) continue; // служебные заголовки Passenger
+      try { headers.set(k, Array.isArray(v) ? v.join(', ') : String(v)); } catch {}
     }
     headers.set('cf-connecting-ip', clientIp(req)); // так серверный код считает лимиты по IP
 
@@ -53,7 +56,10 @@ const server = http.createServer(async (req, res) => {
     res.end(Buffer.from(await response.arrayBuffer()));
     await Promise.all(pending);
   } catch (error) {
-    console.error('SOFIZAR_NODE_ADAPTER', error?.message);
+    // в журнал — только текст ошибки и место в коде, без данных запроса
+    const line = `${new Date().toISOString()} ${String(error?.stack || error).split('\n').slice(0, 4).join(' | ')}\n`;
+    console.error('SOFIZAR_NODE_ADAPTER', line);
+    try { appendFileSync(join(process.env.HOME || homedir(), 'sofizar-server', 'api-error.log'), line); } catch {}
     if (!res.headersSent) res.writeHead(500, { 'Content-Type': 'application/json' });
     res.end('{"error":{"code":"INTERNAL_ERROR"}}');
   }
