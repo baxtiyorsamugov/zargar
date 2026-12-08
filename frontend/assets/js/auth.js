@@ -3,6 +3,8 @@
   const { $, t, esc, state, extend } = SZ;
   extend({
     ru: {
+      vipLink: 'VIP-клиент? Войти по логину', vipTitle: 'Вход для VIP-клиентов', vipIntro: 'Логин и пароль выдаёт менеджер SOFIZAR.', vipLogin: 'Логин', vipPassword: 'Пароль', vipSubmit: 'Войти', vipBack: 'Войти по SMS',
+      vipInvalid: 'Неверный логин или пароль.', vipUnavailable: 'Вход для VIP-клиентов сейчас недоступен. Попробуйте позже.', vipNoPhone: 'В вашей карточке клиента нет телефона. Обратитесь к менеджеру SOFIZAR.', vipBadge: 'VIP-клиент',
       signIn: 'Войти по SMS', authTitle: 'Вход в личный кабинет', authIntro: 'Введите номер телефона. Отправим код для входа — пароль не нужен.',
       sendCode: 'Получить код', verifyCode: 'Подтвердить', smsCode: 'Код из SMS', codeSent: p => `Отправили код на ${p}`, resendCode: 'Отправить ещё раз', resendIn: s => `Повторить через ${s} с`, changePhone: 'Изменить номер',
       welcomeProfile: 'Давайте познакомимся', optionalProfile: 'Можно заполнить сейчас или вернуться к этому позже. Имя и фамилия понадобятся для заказа.', later: 'Позже', saveContinue: 'Сохранить и продолжить',
@@ -17,6 +19,8 @@
       smsPending: p => `Запрос кода для ${p} отправлен. Если SMS не придёт, запросите код ещё раз через минуту.`,
     },
     uz: {
+      vipLink: 'VIP-mijozmisiz? Login orqali kirish', vipTitle: 'VIP-mijozlar uchun kirish', vipIntro: 'Login va parolni SOFIZAR menejeri beradi.', vipLogin: 'Login', vipPassword: 'Parol', vipSubmit: 'Kirish', vipBack: 'SMS orqali kirish',
+      vipInvalid: 'Login yoki parol notoʻgʻri.', vipUnavailable: 'VIP-mijozlar uchun kirish hozircha ishlamayapti. Keyinroq urinib koʻring.', vipNoPhone: 'Mijoz kartangizda telefon raqami yoʻq. SOFIZAR menejeriga murojaat qiling.', vipBadge: 'VIP-mijoz',
       signIn: 'SMS orqali kirish', authTitle: 'Shaxsiy kabinetga kirish', authIntro: 'Telefon raqamingizni kiriting. Kirish kodini yuboramiz — parol kerak emas.',
       sendCode: 'Kodni olish', verifyCode: 'Tasdiqlash', smsCode: 'SMS kodi', codeSent: p => `Kod ${p} raqamiga yuborildi`, resendCode: 'Qayta yuborish', resendIn: s => `${s} soniyadan keyin takrorlash`, changePhone: 'Raqamni oʻzgartirish',
       welcomeProfile: 'Keling, tanishamiz', optionalProfile: 'Hozir toʻldirishingiz yoki keyinroq qaytishingiz mumkin. Buyurtma uchun ism va familiya kerak boʻladi.', later: 'Keyinroq', saveContinue: 'Saqlash va davom etish',
@@ -31,6 +35,8 @@
       smsPending: p => `${p} uchun kod soʻraldi. SMS kelmasa, bir daqiqadan keyin yangi kod soʻrang.`,
     },
     en: {
+      vipLink: 'VIP client? Sign in with login', vipTitle: 'VIP client sign-in', vipIntro: 'Your login and password are issued by a SOFIZAR manager.', vipLogin: 'Login', vipPassword: 'Password', vipSubmit: 'Sign in', vipBack: 'Sign in by SMS',
+      vipInvalid: 'Incorrect login or password.', vipUnavailable: 'VIP sign-in is currently unavailable. Please try again later.', vipNoPhone: 'Your client record has no phone number. Please contact a SOFIZAR manager.', vipBadge: 'VIP client',
       signIn: 'Sign in by SMS', authTitle: 'Sign in to your account', authIntro: 'Enter your phone number. We will send a sign-in code — no password needed.',
       sendCode: 'Get code', verifyCode: 'Verify', smsCode: 'SMS code', codeSent: p => `Code sent to ${p}`, resendCode: 'Send again', resendIn: s => `Resend in ${s}s`, changePhone: 'Change number',
       welcomeProfile: 'Let’s get acquainted', optionalProfile: 'Fill this in now or come back later. Your first and last name are required for an order.', later: 'Later', saveContinue: 'Save and continue',
@@ -53,7 +59,7 @@
     const key = ({ PHONE_INVALID: 'phoneInvalid', CODE_INVALID: 'codeInvalid', CODE_EXPIRED: 'codeExpired', RATE_LIMIT: 'rateLimit',
       PROFILE_REQUIRED: 'profileRequired', PROFILE_INVALID: 'profileInvalid', EMAIL_INVALID: 'emailInvalid', BIRTHDAY_INVALID: 'birthdayInvalid',
       ADDRESS_REQUIRED: 'addressRequired', ADDRESS_INVALID: 'addressRequired', STOCK_CHANGED: 'cartChanged', PRICE_CHANGED: 'cartChanged',
-      SMS_UNAVAILABLE: 'authUnavailable', SERVICE_UNAVAILABLE: 'authUnavailable', CAPTCHA_REQUIRED: 'captchaRequired', AUTH_REQUIRED: 'loginNeeded' })[error?.code];
+      SMS_UNAVAILABLE: 'authUnavailable', VIP_INVALID: 'vipInvalid', VIP_UNAVAILABLE: 'vipUnavailable', VIP_NO_PHONE: 'vipNoPhone', SERVICE_UNAVAILABLE: 'authUnavailable', CAPTCHA_REQUIRED: 'captchaRequired', AUTH_REQUIRED: 'loginNeeded' })[error?.code];
     return t(key || 'authGeneric');
   };
   async function api(path, { method = 'GET', body, headers = {} } = {}) {
@@ -83,6 +89,7 @@
     $('[data-auth-step="phone"]', dialog).hidden = name !== 'phone';
     $('[data-auth-step="code"]', dialog).hidden = name !== 'code';
     $('[data-auth-step="profile"]', dialog).hidden = name !== 'profile';
+    $('[data-auth-step="vip"]', dialog).hidden = name !== 'vip';
     setError(null);
   }
   function finish() { const resolve = complete; complete = null; dialog.close(); resolve?.(user); }
@@ -112,7 +119,13 @@
       <div class="modal-body"><button type="button" class="icon-btn auth-close" aria-label="${esc(t('cancel'))}"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
       <form data-auth-step="phone" novalidate><h2 id="authTitle">${t('authTitle')}</h2><p class="modal-sub">${t('authIntro')}</p>
         <div class="field"><label for="authPhone">${t('coPhone')}</label><input id="authPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67" maxlength="24" required></div>
-        <div id="authCaptcha"></div><button class="btn btn-dark btn-block" type="submit">${t('sendCode')}</button></form>
+        <div id="authCaptcha"></div><button class="btn btn-dark btn-block" type="submit">${t('sendCode')}</button>
+        <div class="auth-secondary" id="authVipRow" hidden><button type="button" class="btn-text" id="authVipOpen">${t('vipLink')}</button></div></form>
+      <form data-auth-step="vip" hidden novalidate><h2>${t('vipTitle')}</h2><p class="modal-sub">${t('vipIntro')}</p>
+        <div class="field"><label for="authVipLogin">${t('vipLogin')}</label><input id="authVipLogin" autocomplete="username" maxlength="100" required></div>
+        <div class="field"><label for="authVipPassword">${t('vipPassword')}</label><input id="authVipPassword" type="password" autocomplete="current-password" maxlength="200" required></div>
+        <button class="btn btn-dark btn-block" type="submit">${t('vipSubmit')}</button>
+        <div class="auth-secondary"><button type="button" class="btn-text" id="authVipBack">${t('vipBack')}</button></div></form>
       <form data-auth-step="code" hidden novalidate><h2>${t('smsCode')}</h2><p class="modal-sub" id="authDestination"></p>
         <div class="field"><label class="sr" for="authCode">${t('smsCode')}</label><input id="authCode" class="otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required><small class="hint">${t('codeExpires')}</small></div>
         <button class="btn btn-dark btn-block" type="submit">${t('verifyCode')}</button>
@@ -144,8 +157,19 @@
     $('[data-auth-step="profile"]', dialog).addEventListener('submit', e => { e.preventDefault(); busy(e.target, async () => {
       await saveProfile({ first: $('#authFirst', dialog).value, last: $('#authLast', dialog).value, email: $('#authEmail', dialog).value, bday: $('#authBirthday', dialog).value, lang: state.lang }); finish();
     }); });
+    $('#authVipOpen', dialog).addEventListener('click', () => { step('vip'); $('#authVipLogin', dialog).focus(); });
+    $('#authVipBack', dialog).addEventListener('click', () => { step('phone'); $('#authPhone', dialog).focus(); });
+    $('[data-auth-step="vip"]', dialog).addEventListener('submit', e => {
+      e.preventDefault(); busy(e.target, async () => {
+        const result = await api('/auth/vip', { method: 'POST', body: { login: $('#authVipLogin', dialog).value.trim(), password: $('#authVipPassword', dialog).value, lang: state.lang } });
+        $('#authVipPassword', dialog).value = '';
+        user = result.user; csrf = result.csrf; notify(); broadcast?.postMessage('changed');
+        if (result.isNew) { step('profile'); $('#authFirst', dialog).focus(); } else finish();
+      });
+    });
     $('#authLater', dialog).addEventListener('click', e => busy(e.target.closest('form'), async () => { await saveProfile({}); finish(); }));
     const config = await api('/config').catch(() => ({}));
+    $('#authVipRow', dialog).hidden = !config.vipEnabled;
     if (config.turnstileSiteKey) {
       const script = document.createElement('script'); script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; script.async = true;
       script.onload = () => { widget = window.turnstile.render('#authCaptcha', { sitekey: config.turnstileSiteKey, action: 'sms-login', callback: value => { turnstileToken = value; }, 'expired-callback': () => { turnstileToken = ''; } }); };

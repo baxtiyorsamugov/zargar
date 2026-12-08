@@ -338,15 +338,19 @@
       const sizeInfo = {};
       (c.sizes || []).forEach((s) => { sizeInfo[Number(s.value)] = { size_id: s.size_id || "", stock: s.stock, v: variants(s.v) }; });
       const known = Object.keys(sizeInfo).map(Number).sort((a, b) => a - b);
+      // размерный ряд из 1С (range: [от, до], шаг 0,5) — размеры под заказ; в наличии — из sizeInfo
+      const [rMin, rMax] = Array.isArray(c.range) ? c.range.map(Number) : [];
+      const ranged = rMin > 0 && rMax >= rMin && rMax - rMin <= 30 ? Array.from({ length: Math.floor((rMax - rMin) * 2 + 1e-9) + 1 }, (_, i) => Math.round((rMin + i / 2) * 100) / 100) : [];
+      const allSizes = [...new Set([...known, ...ranged])].sort((a, b) => a - b);
       return {
         id: c.id, key, name: c.name, cat, metal: c.metal, probe: c.probe, w: c.w,
         price: c.price, priceMax: c.priceMax ?? c.price, preorderPrice: c.preorderPrice ?? c.price, priority: c.priority || 0,
         unit: cat === "chains" || cat === "bracelets" ? "cm" : undefined,
         // размеры из 1С (в наличии и под заказ); кольцу без размеров в 1С — стандартная сетка 15–22,
         // такой размер уходит в заказ комментарием (sizeFromComment), т.к. size_id в 1С нет
-        sizes: known.length ? known : c.cat === "rings" ? RING_SIZES : undefined,
-        sizeFromComment: !known.length && c.cat === "rings",
-        sizeInfo: known.length ? sizeInfo : null,
+        sizes: allSizes.length ? allSizes : c.cat === "rings" ? RING_SIZES : undefined,
+        sizeFromComment: !allSizes.length && c.cat === "rings",
+        sizeInfo: allSizes.length ? sizeInfo : null,
         noSizeVariants: c.v ? variants(c.v) : null,
         stock: c.stock, inStock: c.inStock, preorder: !c.inStock, sku: c.article, setId: c.set_id,
         // assets/img/ + ../../data/img/<id>.jpg → data/img/<id>.jpg; нет фото — нейтральный плейсхолдер категории

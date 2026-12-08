@@ -39,6 +39,12 @@ export function sizeFromSku(sku, article) {
   return /^\d+(\.\d+)?$/.test(v) ? v : null;
 }
 
+export function sizeRange(p) {
+  if (p.size_min == null || p.size_max == null) return null;
+  const min = Number(p.size_min), max = Number(p.size_max);
+  return min > 0 && max >= min ? [min, max] : null;
+}
+
 export function buildCatalog({ categories = [], sets = [], products = [], prices = [], stock = [], snapshotAt = null }) {
   const warnings = [];
   const warn = (code, detail) => warnings.push({ code, ...detail });
@@ -116,6 +122,8 @@ export function buildCatalog({ categories = [], sets = [], products = [], prices
       preorderPrice,
       currency: "UZS",
       sizes: sizes.length ? sizes : null,
+      // размерный ряд из 1С (с 08.12.2026): на какие размеры изделие можно заказать; null — ряд не задан
+      sizeRange: sizeRange(p),
       variants: noSize.length ? noSize : null, // позиции товара без размера
       stock: totalStock,
       inStock: totalStock > 0,

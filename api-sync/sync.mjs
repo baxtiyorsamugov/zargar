@@ -101,6 +101,7 @@ try {
       // размер: { value, size_id, stock, v: [[вес, остаток, цена], …] } — компактно, каталог 5+ тыс. товаров
       sizes: p.sizes && p.sizes.map((s) => ({ value: s.value, size_id: s.size_id, stock: s.stock, v: s.variants.map((x) => [x.weight, x.stock, x.price]) })),
       v: p.variants && p.variants.map((x) => [x.weight, x.stock, x.price]),
+      range: p.sizeRange || undefined, // размерный ряд [от, до] — для предзаказа
     })),
   };
   writeAtomic(join(cfg.outDir, "catalog.js"), `window.SZ_CATALOG = ${JSON.stringify(slim)};\n`);

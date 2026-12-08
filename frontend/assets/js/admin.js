@@ -51,7 +51,7 @@
       print: "Печать бланка", cancel: "Отменить заказ", del: "Удалить", restore: "Восстановить", note: "Заметка", retry: "Повторить отправку", resolve: "Отметить решённым",
       reason: "Причина", reasonFor: { cancel: "Причина отмены (клиент получит SMS «отменён»)", delete: "Причина удаления (заказ останется в истории, его можно восстановить)", restore: "Комментарий", note: "Текст заметки", resolve: "Как решили", retry: "Комментарий" },
       ok: "Сохранено", confirm: "Подтвердить", close: "Отмена", deletedBanner: "Заказ удалён", by: "кто",
-      problem: "Проблема", err: { BILLING_409: "1С: товара нет или не хватает", BILLING_400: "1С: заказ не принят (ошибка данных)", BILLING_422: "1С: заказ не принят", BILLING_RETRY: "1С недоступна, повторяем автоматически",
+      problem: "Проблема", err: { BILLING_409: "1С: товара нет или не хватает", BILLING_REJECTED: "Учётная база 1С отклонила заказ", BILLING_400: "1С: заказ не принят (ошибка данных)", BILLING_422: "1С: заказ не принят", BILLING_RETRY: "1С недоступна, повторяем автоматически",
         SMS_REJECTED: "Eskiz отклонил SMS", SMS_UNCERTAIN: "Неизвестно, ушла ли SMS", SEND_INTERRUPTED: "Отправка SMS прервалась", SMS_UNAVAILABLE: "SMS-шлюз недоступен", review: "1С вернула заказ на проверку менеджеру" },
       missing: "Не хватает", submitted: "в 1С", notSubmitted: "ещё не отправлен", attempts: "попыток",
       smsState: { pending: "В очереди", sending: "Отправляется", sent: "Отправлена", failed: "Ошибка", uncertain: "Не уверены, что ушла" },
@@ -108,7 +108,7 @@
       print: "Varaqani chop etish", cancel: "Buyurtmani bekor qilish", del: "Oʻchirish", restore: "Tiklash", note: "Eslatma", retry: "Qayta yuborish", resolve: "Hal qilingan deb belgilash",
       reason: "Sabab", reasonFor: { cancel: "Bekor qilish sababi (mijozga SMS boradi)", delete: "Oʻchirish sababi (buyurtma tarixda qoladi, tiklash mumkin)", restore: "Izoh", note: "Eslatma matni", resolve: "Qanday hal qilindi", retry: "Izoh" },
       ok: "Saqlandi", confirm: "Tasdiqlash", close: "Bekor", deletedBanner: "Buyurtma oʻchirilgan", by: "kim",
-      problem: "Muammo", err: { BILLING_409: "1C: mahsulot yoʻq yoki yetmaydi", BILLING_400: "1C: buyurtma qabul qilinmadi (maʼlumot xatosi)", BILLING_422: "1C: buyurtma qabul qilinmadi", BILLING_RETRY: "1C ishlamayapti, avtomatik qayta urinamiz",
+      problem: "Muammo", err: { BILLING_409: "1C: mahsulot yoʻq yoki yetmaydi", BILLING_REJECTED: "1C hisob bazasi buyurtmani rad etdi", BILLING_400: "1C: buyurtma qabul qilinmadi (maʼlumot xatosi)", BILLING_422: "1C: buyurtma qabul qilinmadi", BILLING_RETRY: "1C ishlamayapti, avtomatik qayta urinamiz",
         SMS_REJECTED: "Eskiz SMSni rad etdi", SMS_UNCERTAIN: "SMS ketgani nomaʼlum", SEND_INTERRUPTED: "SMS yuborish uzildi", SMS_UNAVAILABLE: "SMS shlyuz ishlamayapti", review: "1C buyurtmani menejer tekshiruviga qaytardi" },
       missing: "Yetishmaydi", submitted: "1C da", notSubmitted: "hali yuborilmagan", attempts: "urinish",
       smsState: { pending: "Navbatda", sending: "Yuborilmoqda", sent: "Yuborildi", failed: "Xato", uncertain: "Ketgani nomaʼlum" },
@@ -338,7 +338,7 @@
             <dt>${esc(t("paySum"))}</dt><dd>${esc(money(o.total))}</dd>
             <dt>${esc(t("payCard"))}</dt><dd>${pay.card_last4 ? "•••• " + esc(pay.card_last4) : "—"}</dd></dl>
             <p class="hint" style="margin-top:8px">${esc(t("payNote"))}</p></div>
-          <div class="panel"><h2>${esc(t("parts"))}</h2>${d.parts.map(p => `<div style="margin-bottom:6px"><b>${esc(p.id)}</b> ${tag(p.status, t("st." + p.status))}<div class="small muted">${esc(p.submitted ? t("submitted") : t("notSubmitted"))}${p.attempts ? ` · ${p.attempts} ${esc(t("attempts"))}` : ""}</div></div>`).join("")}</div>
+          <div class="panel"><h2>${esc(t("parts"))}</h2>${d.parts.map(p => `<div style="margin-bottom:6px"><b>${esc(p.id)}</b> ${tag(p.status, t("st." + p.status))}<div class="small muted">${esc(p.submitted ? t("submitted") : t("notSubmitted"))}${p.attempts ? ` · ${p.attempts} ${esc(t("attempts"))}` : ""}${p.billingStatus ? ` · 1С: ${esc(p.billingStatus)}` : ""}${p.documentNumber ? ` · № ${esc(p.documentNumber)}` : ""}${p.vip ? " · VIP" : ""}${p.test ? " · TEST" : ""}</div>${p.billingMessage ? `<div class="small">${esc(p.billingMessage)}</div>` : ""}</div>`).join("")}</div>
           <div class="panel"><h2>${esc(t("sms"))}</h2>${d.sms.map(s => `<div style="margin-bottom:6px">${tag(s.state, t("smsState." + s.state))} <span class="small muted">${esc(dt(s.sentAt || s.createdAt))}</span></div>`).join("") || "—"}</div>
         </div>
       </div>`;
@@ -567,7 +567,7 @@
     async function load(p, reset) {
       try {
         const r = await api(`/clients?page=${p}${clientFilter.q ? "&q=" + encodeURIComponent(clientFilter.q) : ""}`); page = p;
-        const html = r.clients.map(c => `<tr data-id="${esc(c.id)}" tabindex="0"><td><b>${esc(c.name || "—")}</b></td><td>${esc(phoneFmt(c.phone))}</td><td class="hide-m">${esc(dt(c.createdAt))}</td>
+        const html = r.clients.map(c => `<tr data-id="${esc(c.id)}" tabindex="0"><td><b>${esc(c.name || "—")}</b>${c.vip ? ' <span class="tag">VIP</span>' : ""}</td><td>${esc(phoneFmt(c.phone))}</td><td class="hide-m">${esc(dt(c.createdAt))}</td>
           <td class="num">${c.orders}</td><td class="num">${esc(money(c.sum))}</td><td class="hide-m">${c.lastOrder ? esc(dt(c.lastOrder)) : "—"}</td></tr>`).join("");
         const tb = $("#crows"); if (!tb) return;
         if (reset) tb.innerHTML = html || `<tr><td colspan="6" class="empty">—</td></tr>`; else tb.insertAdjacentHTML("beforeend", html);
@@ -585,7 +585,7 @@
     let d; try { d = await api("/clients/" + encodeURIComponent(id)); } catch (err) { if (err.code !== "AUTH_REQUIRED") main().innerHTML = `<div class="empty">${esc(errText(err.code))}</div>`; return; }
     const c = d.client; lastList = "orders";
     main().innerHTML = `<a class="back" href="#clients">${esc(t("backClients"))}</a>
-      <div class="head"><div><h1>${esc(c.name || phoneFmt(c.phone))}</h1><div class="muted"><a href="tel:${esc(c.phone)}">${esc(phoneFmt(c.phone))}</a></div></div></div>
+      <div class="head"><div><h1>${esc(c.name || phoneFmt(c.phone))}${c.vip ? ' <span class="tag">VIP</span>' : ""}</h1><div class="muted"><a href="tel:${esc(c.phone)}">${esc(phoneFmt(c.phone))}</a></div></div></div>
       <div class="kpis"><div class="kpi"><b>${c.orders}</b><span>${esc(t("ordersCount"))}</span></div><div class="kpi"><b>${esc(money(c.sum))}</b><span>${esc(t("sum"))}</span></div></div>
       <div class="grid2"><div class="table-wrap"><table><thead><tr><th>${esc(t("number"))}</th><th>${esc(t("date"))}</th><th>${esc(t("status"))}</th><th class="num">${esc(t("sum"))}</th></tr></thead><tbody>
         ${d.orders.map(o => `<tr data-id="${esc(o.id)}" class="${o.deleted ? "deleted" : ""}"><td><b>${esc(o.number)}</b></td><td>${esc(dt(o.createdAt))}</td><td>${tag(o.status, t("st." + o.status))}</td><td class="num">${esc(money(o.total))}</td></tr>`).join("") || `<tr><td colspan="4" class="empty">${esc(t("empty"))}</td></tr>`}

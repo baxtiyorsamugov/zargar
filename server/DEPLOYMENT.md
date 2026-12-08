@@ -50,6 +50,12 @@ npx wrangler secret put JOB_SECRET --config wrangler.scheduler.toml
 
 Поддержаны статусы `new`, `prep`, `ready`, `way`, `done`, `cancelled`, `review`. Неизвестные значения из 1С не превращаются в выдуманный статус. При необходимости задать BILLING_STATUS_MAP, например `{"accepted":"new","processing":"prep","completed":"done"}`; фактические значения согласовать с командой 1С. 400/409/422 от 1С переводят заказ в `review`, чтобы менеджер уточнил наличие/стоимость, а не выдаётся ложное подтверждение резерва.
 
+С 08.12.2026 статусы API 1С v2 сопоставлены в коде (`BILLING_STATUS` в `server/jobs.mjs`): `accepted`, `awaiting_payment`, `paid` → `new`; `created`, `assembling` → `prep`; `ready_for_pickup` → `ready`; `in_delivery` → `way`; `completed` → `done`; `cancelled` → `cancelled`; `rejected` → `review` с причиной из `message` и оповещением в Telegram. `returned` статус сайта не меняет. Статус 1С и номер документа (`document_number`) видны в админке в карточке заказа. `BILLING_STATUS_MAP` по-прежнему может переопределить сопоставление.
+
+`BILLING_TEST_ORDERS=1` — все новые заказы уходят в 1С с `"is_test": true` (не попадают в учётную базу и не держат остаток). Для проверки перед запуском; после — убрать.
+
+VIP-клиенты (`GET /v2/vip-clients`): вход на сайте по логину и паролю из 1С (`POST /api/auth/vip`), пароль сайт не хранит — проверяет в 1С при каждом входе. Телефон берётся из карточки 1С. Раз в час фоновая задача сверяет список: кого убрали из VIP, тому снимается отметка и закрываются сессии. Заказы VIP-клиента уходят с `vip_counterparty_id`.
+
 Для немедленных обновлений 1С может вызвать `POST /api/integrations/order-status` с `Authorization: Bearer <INTEGRATION_SECRET>` и JSON:
 
 ```json

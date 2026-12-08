@@ -15,18 +15,19 @@ export async function harness() {
   } else {
     mf = new Miniflare(convertV4MiniflareOptions({ modules: true, script: 'export default { fetch() { return new Response("test"); } };', compatibilityDate: '2026-11-01', d1Databases: ['DB'] }));
     DB = await mf.getD1Database('DB');
-    for (const file of ['0001.sql', '0002.sql', '0003.sql', '0004.sql']) {
+    for (const file of ['0001.sql', '0002.sql', '0003.sql', '0004.sql', '0005.sql']) {
       const schema = await readFile(new URL('../../server/migrations/' + file, import.meta.url), 'utf8');
       for (const sql of schema.split(';').filter(s => s.trim() && !/^\s*(--[^\n]*\n\s*)*$/.test(s))) await DB.prepare(sql).run();
     }
   }
   let now = 1800000000, smsError = null;
   const messages = [], billingCalls = [];
+  let billingImpl = null;
   const env = { DB, AUTH_SECRET: 'test-only-auth-secret-32-bytes-not-a-live-key', ESKIZ_EMAIL: 'test@example.invalid', ESKIZ_PASSWORD: 'test-only',
     JOB_SECRET: 'test-only-job-secret-32-bytes-not-a-live-key', INTEGRATION_SECRET: 'test-only-integration-secret-32-bytes-not-a-live-key',
     ASSETS: { fetch: async () => Response.json({ products: [product, pendant] }) } };
   const send = async (_env, phone, message, id) => { messages.push({ phone, message, id }); if (smsError) throw smsError; return 'provider-' + id; };
-  const handler = createHandler({ clock: () => now, send, callBilling: async (_env, path, body) => { billingCalls.push({ path, body }); return { status: body ? 201 : 200, body: { status: 'prep', version: now } }; } });
+  const handler = createHandler({ clock: () => now, send, callBilling: async (_env, path, body) => { billingCalls.push({ path, body }); if (billingImpl) return billingImpl(path, body); return { status: body ? 201 : 200, body: { status: 'prep', version: now } }; } });
   function client() {
     let cookie = '', csrf = '';
     return { get cookie() { return cookie; }, get csrf() { return csrf; }, async request(path, body, options = {}) {
@@ -47,5 +48,5 @@ export async function harness() {
     } };
   }
   return { DB, env, messages, billingCalls, handler, send, client, advance: seconds => { now += seconds; }, now: () => now,
-    smsFailure: error => { smsError = error; }, close: () => mf?.dispose() };
+    smsFailure: error => { smsError = error; }, setBilling: fn => { billingImpl = fn; }, close: () => mf?.dispose() };
 }

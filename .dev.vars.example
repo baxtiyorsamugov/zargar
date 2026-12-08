@@ -16,3 +16,6 @@ TURNSTILE_SITE_KEY=
 TURNSTILE_SECRET=
 # Optional JSON mapping of actual 1C status values to the documented website statuses.
 BILLING_STATUS_MAP={}
+
+# 1 — все заказы в 1С уходят тестовыми (is_test), для проверки перед запуском
+BILLING_TEST_ORDERS=

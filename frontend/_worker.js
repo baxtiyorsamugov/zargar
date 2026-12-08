@@ -191,7 +191,8 @@ var publicUser = (row) => ({
   bday: row.birthday,
   lang: row.language,
   onboardingCompleted: !!row.onboarding_completed,
-  addresses: JSON.parse(row.addresses)
+  addresses: JSON.parse(row.addresses),
+  vip: !!row.vip_counterparty_id
 });
 async function session(request, env, now, required = true) {
   const raw = cookieValue(request);
@@ -251,15 +252,59 @@ async function verifyCode(request, env, body, now) {
   const consumed = await env.DB.prepare("UPDATE otp_challenges SET consumed_at=? WHERE id=? AND consumed_at IS NULL RETURNING id").bind(now, row.id).first();
   if (!consumed) fail("CODE_EXPIRED");
   const lang = languages.has(body.lang) ? body.lang : "uz";
+  return startSession(request, env, row.phone, lang, now);
+}
+async function startSession(request, env, phone, lang, now, vipId) {
   const inserted = await env.DB.prepare(`INSERT INTO users(id,phone,language,created_at,updated_at) VALUES (?,?,?,?,?)
-    ON CONFLICT(phone) DO NOTHING`).bind(crypto.randomUUID(), row.phone, lang, now, now).run();
-  const user = await env.DB.prepare("SELECT * FROM users WHERE phone=?").bind(row.phone).first();
+    ON CONFLICT(phone) DO NOTHING`).bind(crypto.randomUUID(), phone, lang, now, now).run();
+  if (vipId) await env.DB.prepare("UPDATE users SET vip_counterparty_id=?,updated_at=? WHERE phone=?").bind(vipId, now, phone).run();
+  const user = await env.DB.prepare("SELECT * FROM users WHERE phone=?").bind(phone).first();
   const raw = token(), tokenHash = await hash(raw), csrfToken = token();
   const statements = [env.DB.prepare("INSERT INTO sessions(token_hash,user_id,csrf,expires_at,created_at) VALUES (?,?,?,?,?)").bind(tokenHash, user.id, csrfToken, now + 2592e3, now)];
   const previous = cookieValue(request);
   if (previous) statements.push(env.DB.prepare("DELETE FROM sessions WHERE token_hash=?").bind(await hash(previous)));
   await env.DB.batch(statements);
   return { data: { user: publicUser(user), csrf: csrfToken, isNew: inserted.meta.changes === 1 }, cookie: sessionCookie(request, raw) };
+}
+async function vipLogin(request, env, body, now, callBilling) {
+  const ip = request.headers.get("cf-connecting-ip") || "local";
+  await rate(env.DB, "vip-ip:" + await hmac(env.AUTH_SECRET, ip), 20, 600, now);
+  const login2 = textField(body.login, 100, "VIP_INVALID"), password = typeof body.password === "string" ? body.password : "";
+  if (!login2 || !password || password.length > 200) fail("VIP_INVALID", 401);
+  await rate(env.DB, "vip-login:" + await hmac(env.AUTH_SECRET, login2.toLowerCase()), 5, 900, now);
+  let response2;
+  try {
+    response2 = await callBilling(env, "/vip-clients?login=" + encodeURIComponent(login2));
+  } catch {
+    fail("VIP_UNAVAILABLE", 503);
+  }
+  if (response2.status !== 200 || !Array.isArray(response2.body?.items)) fail("VIP_UNAVAILABLE", 503);
+  const client = response2.body.items.find((c) => String(c.login || "").toLowerCase() === login2.toLowerCase());
+  const ok = equal(await hash("vip:" + (client ? String(client.password ?? "") : token())), await hash("vip:" + password));
+  if (!client || !ok || !/^[0-9a-f-]{36}$/i.test(client.counterparty_id || "")) fail("VIP_INVALID", 401);
+  let phone;
+  try {
+    phone = normalizePhone(client.phone);
+  } catch {
+    fail("VIP_NO_PHONE", 422);
+  }
+  const lang = languages.has(body.lang) ? body.lang : "uz";
+  return startSession(request, env, phone, lang, now, client.counterparty_id);
+}
+async function syncVip(env, now, callBilling) {
+  const last = await env.DB.prepare("SELECT value FROM kv WHERE key='vip_sync_at'").first();
+  if (last && now - Number(last.value) < 3600) return;
+  await env.DB.prepare("INSERT INTO kv(key,value,updated_at) VALUES ('vip_sync_at',?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at").bind(String(now), now).run();
+  const { n } = await env.DB.prepare("SELECT COUNT(*) AS n FROM users WHERE vip_counterparty_id IS NOT NULL").first();
+  if (!n) return;
+  const response2 = await callBilling(env, "/vip-clients");
+  if (response2.status !== 200 || !Array.isArray(response2.body?.items)) return;
+  const ids = JSON.stringify(response2.body.items.map((c) => String(c.counterparty_id || "").toLowerCase()).filter(Boolean));
+  const gone = `SELECT id FROM users WHERE vip_counterparty_id IS NOT NULL AND lower(vip_counterparty_id) NOT IN (SELECT value FROM json_each(?))`;
+  await env.DB.batch([
+    env.DB.prepare(`DELETE FROM sessions WHERE user_id IN (${gone})`).bind(ids),
+    env.DB.prepare(`UPDATE users SET vip_counterparty_id=NULL,updated_at=? WHERE id IN (${gone})`).bind(now, ids)
+  ]);
 }
 async function updateProfile(env, user, body, now) {
   const p = profileData(body);
@@ -382,6 +427,12 @@ function orderNumber(id, now) {
 }
 var rank = { new: 0, prep: 1, ready: 2, way: 3, done: 4 };
 var catalogCache2;
+function rangeSizes(range) {
+  if (!Array.isArray(range) || range.length !== 2) return [];
+  const [min, max] = range.map(Number);
+  if (!(min > 0) || !(max >= min) || max - min > 30) return [];
+  return Array.from({ length: Math.floor((max - min) * 2 + 1e-9) + 1 }, (_, i) => Math.round((min + i / 2) * 100) / 100);
+}
 async function catalog(request, env) {
   if (catalogCache2?.until > Date.now()) return catalogCache2.products;
   const response2 = await env.ASSETS.fetch(new Request(new URL("/data/catalog.json", request.url)));
@@ -400,9 +451,11 @@ function priceLines(lines, products) {
     if (!p || !Number.isInteger(qty) || qty < 1 || qty > 10 || !["stock", "preorder"].includes(line.type)) fail("CART_INVALID");
     const size = line.size == null ? null : Number(line.size);
     const s = p.sizes?.find((s2) => Number(s2.value) === size);
-    const sizeFromComment = !p.sizes?.length && p.cat === "rings";
-    if (p.sizes?.length && !s || sizeFromComment && !(size >= 15 && size <= 22 && size * 2 % 1 === 0)) fail("SIZE_INVALID");
-    if (!p.sizes?.length && !sizeFromComment && size !== null) fail("SIZE_INVALID");
+    const range = rangeSizes(p.sizeRange), inRange = size !== null && range.includes(size);
+    const sized = !!p.sizes?.length || range.length > 0;
+    const sizeFromComment = !sized && p.cat === "rings";
+    if (sized && !s && !inRange || sizeFromComment && !(size >= 15 && size <= 22 && size * 2 % 1 === 0)) fail("SIZE_INVALID");
+    if (!sized && !sizeFromComment && size !== null) fail("SIZE_INVALID");
     const v = (s?.variants || p.variants || []).find((v2) => Number(v2.weight) === Number(line.weight));
     const key = [p.id, size, line.type, line.weight].join("|");
     const quantity = (quantities.get(key) || 0) + qty;
@@ -417,6 +470,7 @@ function priceLines(lines, products) {
       image: p.image || "assets/img/sofizar/monogram.webp",
       size,
       sizeId: s?.size_id || "",
+      sizeNum: !s?.size_id && inRange ? size : null,
       sizeFromComment,
       type: line.type,
       weight: line.type === "stock" ? v.weight : null,
@@ -470,9 +524,14 @@ async function placeOrder(request, env, user, body, now) {
       order_type: type,
       currency: "UZS",
       customer,
-      items: group.map((l) => ({ item_id: l.id, size_id: l.sizeId, quantity: l.qty, price: l.price / 100, ...type === "stock" ? { weight: l.weight } : {} })),
+      // заказ VIP-клиента 1С: контрагент из GET /v2/vip-clients
+      ...user.vip_counterparty_id ? { vip_counterparty_id: user.vip_counterparty_id } : {},
+      // тестовый режим: заказ не уходит в учётную базу и не держит остаток
+      ...env.BILLING_TEST_ORDERS === "1" ? { is_test: true } : {},
+      // размер: size_id из /v2/stock, а размер из ряда, которого нет в /v2/stock, — числом size (только предзаказ)
+      items: group.map((l) => ({ item_id: l.id, ...l.sizeNum != null ? { size: l.sizeNum } : { size_id: l.sizeId }, quantity: l.qty, price: l.price / 100, ...type === "stock" ? { weight: l.weight } : {} })),
       total: group.reduce((n, l) => n + l.price * l.qty, 0) / 100,
-      delivery: { method: body.receive, ...body.receive === "courier" ? { address, ...location ? { comment: mapComment(location) } : {} } : {} },
+      delivery: { method: body.receive, ...body.receive === "courier" ? { address, ...location ? { location: { lat: location.lat, lon: location.lng }, comment: mapComment(location) } : {} } : {} },
       payment: { method: "cash", status: "unpaid" },
       comment: [comment, ...group.filter((l) => l.sizeFromComment).map((l) => `${l.article}: \u0440\u0430\u0437\u043C\u0435\u0440 ${l.size}`)].filter(Boolean).join("; ").slice(0, 1e3)
     };
@@ -539,6 +598,18 @@ function deliveryPoint(value) {
 var mapComment = ({ lat, lng }) => `\u0422\u043E\u0447\u043A\u0430 \u043D\u0430 \u043A\u0430\u0440\u0442\u0435: ${lat}, ${lng} https://yandex.uz/maps/?pt=${lng},${lat}&z=17&l=map`;
 
 // server/jobs.mjs
+var BILLING_STATUS = {
+  accepted: "new",
+  awaiting_payment: "new",
+  paid: "new",
+  created: "prep",
+  assembling: "prep",
+  ready_for_pickup: "ready",
+  in_delivery: "way",
+  completed: "done",
+  cancelled: "cancelled",
+  rejected: "review"
+};
 async function billing(env, path, body) {
   const base = env.ORDER_API_URL?.replace(/\/+$/, "");
   if (!base || !env.ORDER_API_USER || !env.ORDER_API_PASSWORD || !env.ORDER_API_TOKEN) fail("BILLING_UNAVAILABLE", 503);
@@ -588,15 +659,27 @@ async function tick(env, now, send, callBilling = billing) {
           const response2 = await callBilling(env, "/orders" + (part.submitted ? "/" + encodeURIComponent(part.id) : ""), part.submitted ? void 0 : JSON.parse(part.payload));
           if ([200, 201].includes(response2.status)) {
             await env.DB.prepare("UPDATE order_parts SET submitted=1,attempts=0,next_attempt=?,lease_until=0,last_error=NULL WHERE id=?").bind(now + 120, part.id).run();
-            const raw = response2.body?.status ?? response2.body?.data?.status;
+            const data = response2.body?.data ?? response2.body ?? {};
+            const raw = data.status;
+            await env.DB.prepare("UPDATE order_parts SET billing_status=?,document_number=COALESCE(?,document_number),billing_message=? WHERE id=?").bind(
+              typeof raw === "string" ? raw.slice(0, 40) : null,
+              typeof data.document_number === "string" ? data.document_number.slice(0, 60) : null,
+              typeof data.message === "string" ? data.message.slice(0, 500) : null,
+              part.id
+            ).run();
             let mapping = {};
             try {
               mapping = JSON.parse(env.BILLING_STATUS_MAP || "{}");
             } catch {
             }
-            const status = mapping[raw] || raw;
-            const version = Number(response2.body?.version ?? response2.body?.data?.version);
-            if (STATUSES.includes(status)) await setPartStatus(env, part, status, version, now, !version);
+            const status = mapping[raw] || BILLING_STATUS[raw] || raw;
+            if (status === "review") {
+              await env.DB.batch([
+                env.DB.prepare("UPDATE order_parts SET status='review',last_error=?,error_detail=? WHERE id=? AND status<>'review'").bind("BILLING_REJECTED", JSON.stringify({ status: raw, message: data.message ?? null }).slice(0, 2e3), part.id),
+                notifyStmt(env, "alerts", `\u26A0\uFE0F 1\u0421 \u043E\u0442\u043A\u043B\u043E\u043D\u0438\u043B\u0430 \u0437\u0430\u043A\u0430\u0437 ${part.id}${data.message ? ": " + String(data.message).slice(0, 200) : ""}. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0432 sofizar.uz/admin \u2192 \xAB\u041F\u0440\u043E\u0431\u043B\u0435\u043C\u043D\u044B\u0435 \u0437\u0430\u043A\u0430\u0437\u044B\xBB.`, part.id + ":rejected", now)
+              ]);
+              await refreshOrderStatus(env, part.order_id, now);
+            } else if (STATUSES.includes(status)) await setPartStatus(env, part, status, 0, now, true);
           } else if ([400, 409, 422].includes(response2.status)) {
             const detail = response2.body == null ? null : JSON.stringify(response2.body).slice(0, 2e3);
             await env.DB.batch([
@@ -610,6 +693,7 @@ async function tick(env, now, send, callBilling = billing) {
         }
       }
     }
+    if (env.ORDER_API_URL) await syncVip(env, now, callBilling).catch(() => null);
     const { results: active } = await env.DB.prepare("SELECT id FROM orders WHERE status NOT IN ('done','cancelled') ORDER BY updated_at LIMIT 100").all();
     for (const order of active) await refreshOrderStatus(env, order.id, now);
     await drainSms(env, now, send);
@@ -1014,7 +1098,12 @@ function partView(part) {
     errorDetail: part.error_detail ? json3(part.error_detail, part.error_detail) : null,
     nextAttempt: part.next_attempt,
     delivery: payload.delivery || {},
-    payment: payload.payment || {}
+    payment: payload.payment || {},
+    billingStatus: part.billing_status || null,
+    documentNumber: part.document_number || null,
+    billingMessage: part.billing_message || null,
+    vip: !!payload.vip_counterparty_id,
+    test: !!payload.is_test
   };
 }
 async function orderDetail(env, id) {
@@ -1132,6 +1221,7 @@ var clientView = (u) => ({
   email: u.email,
   birthday: u.birthday,
   language: u.language,
+  vip: !!u.vip_counterparty_id,
   createdAt: u.created_at,
   orders: u.order_count ?? void 0,
   sum: u.order_sum != null ? u.order_sum / 100 : void 0,
@@ -1296,7 +1386,7 @@ function createHandler({ send = sendSms, clock = () => Math.floor(Date.now() / 1
     const url = new URL(request.url), path = url.pathname.replace(/\/$/, ""), now = clock();
     if (!path.startsWith("/api/")) return env.ASSETS.fetch(request);
     try {
-      if (path === "/api/config" && request.method === "GET") return response({ smsEnabled: !!env.DB && env.AUTH_SECRET?.length >= 32 && smsConfigured(env), turnstileSiteKey: env.TURNSTILE_SITE_KEY || "" });
+      if (path === "/api/config" && request.method === "GET") return response({ smsEnabled: !!env.DB && env.AUTH_SECRET?.length >= 32 && smsConfigured(env), turnstileSiteKey: env.TURNSTILE_SITE_KEY || "", vipEnabled: !!env.ORDER_API_URL });
       if (!env.DB || !env.AUTH_SECRET || env.AUTH_SECRET.length < 32) fail("SERVICE_UNAVAILABLE", 503);
       if (path === "/api/internal/tick" && request.method === "POST") {
         integrationAuth(request, env.JOB_SECRET);
@@ -1325,6 +1415,10 @@ function createHandler({ send = sendSms, clock = () => Math.floor(Date.now() / 1
       }
       if (request.method !== "GET") requireOrigin(request);
       if (path === "/api/auth/request" && request.method === "POST") return response(await requestCode(request, env, await jsonBody(request), now, send));
+      if (path === "/api/auth/vip" && request.method === "POST") {
+        const result = await vipLogin(request, env, await jsonBody(request), now, callBilling);
+        return response(result.data, 200, { "Set-Cookie": result.cookie });
+      }
       if (path === "/api/auth/verify" && request.method === "POST") {
         const result = await verifyCode(request, env, await jsonBody(request), now);
         return response(result.data, 200, { "Set-Cookie": result.cookie });

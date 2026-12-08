@@ -32,12 +32,13 @@
       const same = groups[type].find((x) => x.key === key);
       if (same) { same.quantity += l.quantity; continue; }
       groups[type].push({ key, item_id: l.item_id, size_id: l.size_id || "", weight: l.weight, quantity: l.quantity, price: l.price,
-        size: l.size, sizeFromComment: !!l.sizeFromComment });
+        size: l.size, sizeFromComment: !!l.sizeFromComment, sizeFromRange: !!l.sizeFromRange });
     }
 
     return ["stock", "preorder"].filter((type) => groups[type].length).map((type) => {
       const items = groups[type].map((x) => {
-        const item = { item_id: x.item_id, size_id: x.size_id, quantity: x.quantity, price: fromTiyin(toTiyin(x.price)) };
+        // размер из размерного ряда, которого нет в /v2/stock (только предзаказ): числом size вместо size_id
+        const item = { item_id: x.item_id, ...(!x.size_id && x.sizeFromRange && x.size != null ? { size: Number(x.size) } : { size_id: x.size_id }), quantity: x.quantity, price: fromTiyin(toTiyin(x.price)) };
         if (type === "stock") item.weight = Number(x.weight); // вес — ровно как пришёл из /v2/stock
         return item;
       });
