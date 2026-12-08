@@ -8,6 +8,14 @@
   // ---------- тексты ----------
   const T = {
     ru: {
+      productsNav: "Товары на сайте", system: "Состояние систем",
+      productsHint: "Товары, цены и остатки приходят из 1С. Здесь — только как товар показывается на сайте.", productSearch: "Артикул или название", onlyFlagged: "Только с настройками",
+      hiddenF: "Скрыт", pinnedF: "Закреплён выше", badgeF: "Метка", noBadge: "Без метки", badges: { new: "Новинка", popular: "Хит" }, hide: "Скрыть с сайта", pin: "Закрепить выше",
+      inStockF: "В наличии", total: "Всего",
+      sys: { catalog: "Каталог из 1С", catalogAt: "Обновлён", products: "товаров", jobs: "Фоновые задачи", lastRun: "Последний запуск", billing: "Заказы в 1С", waiting: "Ждут отправки", errors: "С ошибкой",
+        lastAccepted: "Последний принятый", sms: "SMS (Eskiz)", pending: "В очереди", failed: "Ошибки", uncertain: "Под вопросом", sentToday: "Отправлено сегодня", telegram: "Уведомления в Telegram", payments: "Онлайн-оплата",
+        ok: "Работает", off: "Не подключено", warnL: "Есть замечания", stale: "Давно не запускались", never: "ещё не было",
+        hintBilling: "Нужны HTTPS-адрес и доступы 1С в файле настроек сервера.", hintTelegram: "Создайте бота в @BotFather и добавьте TELEGRAM_BOT_TOKEN и номер чата в файл настроек сервера.", hintPayments: "Подключится после интеграции с банком НБУ." },
       stats: "Статистика", clients: "Клиенты", banners: "Баннеры и реклама",
       visitors: "Посетители", views: "Просмотры страниц", registrations: "Регистрации", ordersKpi: "Заказы", customersKpi: "Покупатели", revenue: "Сумма заказов", avgCheck: "Средний чек", conversion: "Конверсия", cancelledKpi: "Отменено",
       vsPrev: "к прошлому периоду", pYesterday: "Вчера", pMonth: "Этот месяц", pPrevMonth: "Прошлый месяц", from: "С", to: "По", show: "Показать",
@@ -16,9 +24,9 @@
       src: { direct: "Прямой заход", google: "Google", yandex: "Яндекс", instagram: "Instagram", telegram: "Telegram", facebook: "Facebook", other: "Другие сайты" },
       dev: { mobile: "Телефон", tablet: "Планшет", desktop: "Компьютер" }, statsNote: "Посетители считаются самим сайтом: без IP-адресов, сотрудники и боты не учитываются.",
       registered: "Регистрация", lastOrder: "Последний заказ", ordersCount: "Заказов", clientSearch: "Имя или телефон", addresses: "Адреса", email: "Email", birthday: "День рождения", backClients: "← Назад к клиентам",
-      bannerAdd: "Добавить баннер", slot: "Место", slots: { hero: "Главный слайдер", strip: "Полоса акции над шапкой", category: "Баннер в каталоге" },
+      bannerAdd: "Добавить баннер", slot: "Место", slots: { hero: "Главный слайдер", strip: "Полоса акции над шапкой", category: "Баннер вверху каталога", listing: "Баннер между карточками каталога", popup: "Всплывающее окно" },
       category: "Категория", allCatalog: "Весь каталог", cats: { rings: "Кольца", earrings: "Серьги", bracelets: "Браслеты", chains: "Цепочки", pendants: "Подвески" },
-      imageDesktop: "Картинка для компьютера", imageMobile: "Картинка для телефона", sizeHint: { hero: "1920×800 и 750×1000", category: "1600×400 и 750×500", strip: "картинка не нужна" },
+      imageDesktop: "Картинка для компьютера", imageMobile: "Картинка для телефона", sizeHint: { hero: "1920×800 и 750×1000", category: "1600×400 и 750×500", listing: "1600×320 и 750×375", popup: "800×800 (квадрат)", strip: "картинка не нужна" },
       title: "Заголовок", text: "Текст", button: "Кнопка", link: "Ссылка (страница сайта или https://…)", langsShow: "Показывать на языках", startsAt: "Показ с", endsAt: "Показ до", sort: "Порядок", visible: "Показывать",
       upload: "Загрузить", uploading: "Загрузка…", remove: "Убрать", deleteBanner: "Удалить баннер", noBanners: "Баннеров пока нет. Пока их нет, на сайте показывается стандартное оформление.",
       bstate: { live: "На сайте", scheduled: "Запланирован", ended: "Завершён", off: "Скрыт" }, preview: "Предпросмотр", always: "без срока",
@@ -51,12 +59,20 @@
       activeCol: "Доступ", on: "включён", off: "выключен", noPassword: "пароль не задан", edit: "Изменить", resetPass: "Сбросить пароль", disable: "Выключить доступ", enable: "Включить доступ",
       staffHint: "Первый вход сотрудника — по коду из SMS, он сам задаёт пароль. Дальше входит по номеру и паролю.",
       when: "Когда", who: "Кто", what: "Действие", target: "Объект",
-      act: { login: "Вход", logout: "Выход", password_set: "Задал пароль", order_printed: "Печать бланка", order_note: "Заметка", order_cancelled: "Отмена заказа", order_deleted: "Удаление заказа", order_restored: "Восстановление заказа", order_retry: "Повтор отправки", order_resolved: "Проблема решена", staff_created: "Добавлен сотрудник", staff_updated: "Изменён сотрудник", staff_created_cli: "Добавлен сотрудник (сервер)", staff_reset_cli: "Сброс пароля (сервер)", banner_created: "Добавлен баннер", banner_updated: "Изменён баннер", banner_deleted: "Удалён баннер", image_uploaded: "Загружена картинка" },
+      act: { login: "Вход", logout: "Выход", password_set: "Задал пароль", order_printed: "Печать бланка", order_note: "Заметка", order_cancelled: "Отмена заказа", order_deleted: "Удаление заказа", order_restored: "Восстановление заказа", order_retry: "Повтор отправки", order_resolved: "Проблема решена", staff_created: "Добавлен сотрудник", staff_updated: "Изменён сотрудник", staff_created_cli: "Добавлен сотрудник (сервер)", staff_reset_cli: "Сброс пароля (сервер)", banner_created: "Добавлен баннер", banner_updated: "Изменён баннер", banner_deleted: "Удалён баннер", image_uploaded: "Загружена картинка", product_flags: "Настройка товара на сайте" },
       e: { LOGIN_INVALID: "Неверный номер или пароль", LOGIN_LOCKED: "Слишком много попыток. Попробуйте через 15 минут", CODE_INVALID: "Неверный код", CODE_EXPIRED: "Код истёк, запросите новый", PASSWORD_WEAK: "Пароль — минимум 10 символов",
         SMS_UNAVAILABLE: "SMS временно недоступны", RATE_LIMIT: "Подождите минуту и попробуйте снова", PHONE_INVALID: "Проверьте номер", FORBIDDEN: "Нет прав на это действие", REASON_REQUIRED: "Укажите причину",
         STAFF_EXISTS: "Сотрудник с этим номером уже есть", SELF_LOCKOUT: "Нельзя убрать доступ или роль администратора у самого себя", NETWORK: "Нет связи с сервером", default: "Ошибка. Попробуйте ещё раз" },
     },
     uz: {
+      productsNav: "Saytdagi mahsulotlar", system: "Tizimlar holati",
+      productsHint: "Mahsulotlar, narxlar va qoldiqlar 1C dan keladi. Bu yerda faqat saytda qanday koʻrinishi.", productSearch: "Artikul yoki nom", onlyFlagged: "Faqat sozlanganlar",
+      hiddenF: "Yashirilgan", pinnedF: "Yuqoriga qadalgan", badgeF: "Belgi", noBadge: "Belgisiz", badges: { new: "Yangi", popular: "Xit" }, hide: "Saytdan yashirish", pin: "Yuqoriga qadash",
+      inStockF: "Mavjud", total: "Jami",
+      sys: { catalog: "1C katalogi", catalogAt: "Yangilangan", products: "mahsulot", jobs: "Fon vazifalari", lastRun: "Oxirgi ishga tushish", billing: "1C ga buyurtmalar", waiting: "Yuborishni kutmoqda", errors: "Xatoli",
+        lastAccepted: "Oxirgi qabul qilingan", sms: "SMS (Eskiz)", pending: "Navbatda", failed: "Xatolar", uncertain: "Nomaʼlum", sentToday: "Bugun yuborilgan", telegram: "Telegram bildirishnomalari", payments: "Onlayn toʻlov",
+        ok: "Ishlayapti", off: "Ulanmagan", warnL: "Eʼtibor bering", stale: "Uzoq vaqt ishga tushmagan", never: "hali boʻlmagan",
+        hintBilling: "Server sozlamalar faylida 1C HTTPS manzili va kirish maʼlumotlari kerak.", hintTelegram: "@BotFather da bot yarating va server sozlamalariga TELEGRAM_BOT_TOKEN va chat raqamini qoʻshing.", hintPayments: "NBU bank bilan integratsiyadan soʻng ulanadi." },
       stats: "Statistika", clients: "Mijozlar", banners: "Bannerlar va reklama",
       visitors: "Tashrif buyuruvchilar", views: "Sahifa koʻrishlar", registrations: "Roʻyxatdan oʻtganlar", ordersKpi: "Buyurtmalar", customersKpi: "Xaridorlar", revenue: "Buyurtmalar summasi", avgCheck: "Oʻrtacha chek", conversion: "Konversiya", cancelledKpi: "Bekor qilingan",
       vsPrev: "oldingi davrga nisbatan", pYesterday: "Kecha", pMonth: "Shu oy", pPrevMonth: "Oʻtgan oy", from: "Dan", to: "Gacha", show: "Koʻrsatish",
@@ -65,9 +81,9 @@
       src: { direct: "Toʻgʻridan-toʻgʻri", google: "Google", yandex: "Yandex", instagram: "Instagram", telegram: "Telegram", facebook: "Facebook", other: "Boshqa saytlar" },
       dev: { mobile: "Telefon", tablet: "Planshet", desktop: "Kompyuter" }, statsNote: "Tashriflarni saytning oʻzi hisoblaydi: IP-manzilsiz, xodimlar va botlar hisobga olinmaydi.",
       registered: "Roʻyxatdan oʻtgan", lastOrder: "Oxirgi buyurtma", ordersCount: "Buyurtmalar", clientSearch: "Ism yoki telefon", addresses: "Manzillar", email: "Email", birthday: "Tugʻilgan kun", backClients: "← Mijozlarga qaytish",
-      bannerAdd: "Banner qoʻshish", slot: "Joy", slots: { hero: "Asosiy slayder", strip: "Shapka ustidagi aksiya qatori", category: "Katalogdagi banner" },
+      bannerAdd: "Banner qoʻshish", slot: "Joy", slots: { hero: "Asosiy slayder", strip: "Shapka ustidagi aksiya qatori", category: "Katalog tepasidagi banner", listing: "Katalog kartochkalari orasidagi banner", popup: "Qalqib chiquvchi oyna" },
       category: "Kategoriya", allCatalog: "Butun katalog", cats: { rings: "Uzuklar", earrings: "Sirgʻalar", bracelets: "Bilaguzuklar", chains: "Zanjirlar", pendants: "Kulonlar" },
-      imageDesktop: "Kompyuter uchun rasm", imageMobile: "Telefon uchun rasm", sizeHint: { hero: "1920×800 va 750×1000", category: "1600×400 va 750×500", strip: "rasm kerak emas" },
+      imageDesktop: "Kompyuter uchun rasm", imageMobile: "Telefon uchun rasm", sizeHint: { hero: "1920×800 va 750×1000", category: "1600×400 va 750×500", listing: "1600×320 va 750×375", popup: "800×800 (kvadrat)", strip: "rasm kerak emas" },
       title: "Sarlavha", text: "Matn", button: "Tugma", link: "Havola (sayt sahifasi yoki https://…)", langsShow: "Qaysi tillarda koʻrsatish", startsAt: "Koʻrsatish boshlanishi", endsAt: "Koʻrsatish tugashi", sort: "Tartib", visible: "Koʻrsatish",
       upload: "Yuklash", uploading: "Yuklanmoqda…", remove: "Olib tashlash", deleteBanner: "Bannerni oʻchirish", noBanners: "Hozircha bannerlar yoʻq. Ular boʻlmaganda saytda standart bezak koʻrinadi.",
       bstate: { live: "Saytda", scheduled: "Rejalashtirilgan", ended: "Tugagan", off: "Yashirin" }, preview: "Oldindan koʻrish", always: "muddatsiz",
@@ -100,7 +116,7 @@
       activeCol: "Kirish", on: "yoqilgan", off: "oʻchirilgan", noPassword: "parol qoʻyilmagan", edit: "Oʻzgartirish", resetPass: "Parolni tiklash", disable: "Kirishni oʻchirish", enable: "Kirishni yoqish",
       staffHint: "Xodim birinchi marta SMS kod bilan kirib, oʻz parolini qoʻyadi. Keyin raqam va parol bilan kiradi.",
       when: "Qachon", who: "Kim", what: "Amal", target: "Obyekt",
-      act: { login: "Kirish", logout: "Chiqish", password_set: "Parol qoʻydi", order_printed: "Varaqa chop etildi", order_note: "Eslatma", order_cancelled: "Buyurtma bekor qilindi", order_deleted: "Buyurtma oʻchirildi", order_restored: "Buyurtma tiklandi", order_retry: "Qayta yuborish", order_resolved: "Muammo hal qilindi", staff_created: "Xodim qoʻshildi", staff_updated: "Xodim oʻzgartirildi", staff_created_cli: "Xodim qoʻshildi (server)", staff_reset_cli: "Parol tiklandi (server)", banner_created: "Banner qoʻshildi", banner_updated: "Banner oʻzgartirildi", banner_deleted: "Banner oʻchirildi", image_uploaded: "Rasm yuklandi" },
+      act: { login: "Kirish", logout: "Chiqish", password_set: "Parol qoʻydi", order_printed: "Varaqa chop etildi", order_note: "Eslatma", order_cancelled: "Buyurtma bekor qilindi", order_deleted: "Buyurtma oʻchirildi", order_restored: "Buyurtma tiklandi", order_retry: "Qayta yuborish", order_resolved: "Muammo hal qilindi", staff_created: "Xodim qoʻshildi", staff_updated: "Xodim oʻzgartirildi", staff_created_cli: "Xodim qoʻshildi (server)", staff_reset_cli: "Parol tiklandi (server)", banner_created: "Banner qoʻshildi", banner_updated: "Banner oʻzgartirildi", banner_deleted: "Banner oʻchirildi", image_uploaded: "Rasm yuklandi", product_flags: "Mahsulot sozlamasi" },
       e: { LOGIN_INVALID: "Raqam yoki parol notoʻgʻri", LOGIN_LOCKED: "Urinishlar juda koʻp. 15 daqiqadan soʻng urinib koʻring", CODE_INVALID: "Kod notoʻgʻri", CODE_EXPIRED: "Kod eskirdi, yangisini oling", PASSWORD_WEAK: "Parol kamida 10 ta belgi",
         SMS_UNAVAILABLE: "SMS vaqtincha ishlamayapti", RATE_LIMIT: "Bir daqiqa kutib, qayta urinib koʻring", PHONE_INVALID: "Raqamni tekshiring", FORBIDDEN: "Bu amal uchun huquq yoʻq", REASON_REQUIRED: "Sababni kiriting",
         STAFF_EXISTS: "Bu raqamli xodim allaqachon bor", SELF_LOCKOUT: "Oʻzingizdan administrator huquqini olib boʻlmaydi", NETWORK: "Server bilan aloqa yoʻq", default: "Xato. Qayta urinib koʻring" },
@@ -201,6 +217,8 @@
     if (name === "clients" && me.role === "admin") return viewClients();
     if (name === "client" && arg && me.role === "admin") return viewClient(arg);
     if (name === "banners" && ["admin", "content"].includes(me.role)) return viewBanners();
+    if (name === "products" && ["admin", "content"].includes(me.role)) return viewProducts();
+    if (name === "system" && me.role === "admin") return viewSystem();
     if (me.role === "content") return viewBanners();
     lastList = name === "problems" ? "problems" : "orders";
     return viewOrders(lastList === "problems");
@@ -411,6 +429,56 @@
       </tbody></table></div>`;
   }
 
+  // ---------- товары на сайте ----------
+  const productFilter = { q: "", only: false };
+  async function viewProducts() {
+    main().innerHTML = `<div class="head"><div><h1>${esc(t("productsNav"))}</h1><p class="hint">${esc(t("productsHint"))}</p></div></div>
+      <form class="filters" id="pf" role="search"><input type="search" name="q" placeholder="${esc(t("productSearch"))}" value="${esc(productFilter.q)}">
+        <label class="inline"><input type="checkbox" name="only" ${productFilter.only ? "checked" : ""}>${esc(t("onlyFlagged"))}</label><span class="muted small" id="ptotal"></span></form>
+      <div class="table-wrap"><table class="items"><thead><tr><th></th><th>${esc(t("items"))}</th><th>${esc(t("article"))}</th><th class="num">${esc(t("price"))}</th><th>${esc(t("hiddenF"))}</th><th>${esc(t("pinnedF"))}</th><th>${esc(t("badgeF"))}</th></tr></thead><tbody id="prows"></tbody></table>
+      <div class="more" id="pmore" hidden><button class="btn" type="button">${esc(t("loadMore"))}</button></div></div>`;
+    let page = 0, timer;
+    async function load(p, reset) {
+      try {
+        const r = await api(`/products?page=${p}${productFilter.q ? "&q=" + encodeURIComponent(productFilter.q) : ""}${productFilter.only ? "&only=flagged" : ""}`); page = p;
+        $("#ptotal").textContent = `${t("total")}: ${r.total}`;
+        const html = r.products.map(pr => `<tr data-id="${esc(pr.id)}" style="cursor:default" class="${pr.hidden ? "deleted" : ""}"><td>${pr.image ? `<img src="../${esc(pr.image)}" alt="" loading="lazy">` : ""}</td>
+          <td><b>${esc(pr.name)}</b><div class="small muted">${esc(t("cats." + pr.cat))}${pr.inStock ? " · " + esc(t("inStockF")) : " · " + esc(t("preorder"))}</div></td><td>${esc(pr.article)}</td><td class="num">${esc(money(pr.price))}</td>
+          <td><input type="checkbox" data-f="hidden" ${pr.hidden ? "checked" : ""} aria-label="${esc(t("hide"))}"></td><td><input type="checkbox" data-f="pinned" ${pr.pinned ? "checked" : ""} aria-label="${esc(t("pin"))}"></td>
+          <td><select data-f="badge"><option value="">${esc(t("noBadge"))}</option>${["new", "popular"].map(b => `<option value="${b}" ${pr.badge === b ? "selected" : ""}>${esc(t("badges." + b))}</option>`).join("")}</select></td></tr>`).join("");
+        const tb = $("#prows"); if (!tb) return;
+        if (reset) tb.innerHTML = html || `<tr><td colspan="7" class="empty">—</td></tr>`; else tb.insertAdjacentHTML("beforeend", html);
+        $("#pmore").hidden = !r.more;
+        $$("#prows tr[data-id]").forEach(tr => tr.querySelectorAll("[data-f]").forEach(el => { el.onchange = async () => {
+          const body = { hidden: tr.querySelector("[data-f=hidden]").checked, pinned: tr.querySelector("[data-f=pinned]").checked, badge: tr.querySelector("[data-f=badge]").value };
+          try { await api("/products/" + encodeURIComponent(tr.dataset.id), body, "PUT"); tr.classList.toggle("deleted", body.hidden); toast(t("ok")); } catch (e) { toast(errText(e.code)); }
+        }; }));
+      } catch (err) { if (err.code !== "AUTH_REQUIRED") $("#prows").innerHTML = `<tr><td colspan="7" class="empty">${esc(errText(err.code))}</td></tr>`; }
+    }
+    $("#pf").addEventListener("input", e => { clearTimeout(timer); timer = setTimeout(() => { const fd = new FormData($("#pf")); productFilter.q = (fd.get("q") || "").trim(); productFilter.only = !!fd.get("only"); load(0, true); }, 250); });
+    $("#pf").addEventListener("submit", e => e.preventDefault());
+    $("#pmore button").onclick = () => load(page + 1, false);
+    load(0, true);
+  }
+
+  // ---------- состояние систем ----------
+  async function viewSystem() {
+    main().innerHTML = `<div class="empty">…</div>`;
+    let d; try { d = await api("/system"); } catch (err) { if (err.code !== "AUTH_REQUIRED") main().innerHTML = `<div class="empty">${esc(errText(err.code))}</div>`; return; }
+    const when = ts => ts ? dt(ts) : t("sys.never");
+    const card = (title, state, rows, hint) => `<div class="panel"><div class="head" style="margin-bottom:8px"><h2 style="margin:0">${esc(title)}</h2>${tag(state === "ok" ? "done" : state === "warn" ? "pending" : "cancelled", t("sys." + (state === "ok" ? "ok" : state === "warn" ? "warnL" : "off")))}</div>
+      <dl class="kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${hint ? `<p class="hint" style="margin-top:8px">${esc(hint)}</p>` : ""}</div>`;
+    const jobsState = !d.jobs.lastRun ? "off" : d.now - d.jobs.lastRun > 600 ? "warn" : "ok";
+    main().innerHTML = `<div class="head"><h1>${esc(t("system"))}</h1></div><div class="grid2" style="grid-template-columns:1fr 1fr">
+      ${card(t("sys.catalog"), d.catalog.generatedAt ? (Date.now() - Date.parse(d.catalog.generatedAt) > 3 * 864e5 ? "warn" : "ok") : "off", [[t("sys.catalogAt"), d.catalog.generatedAt ? dt(Date.parse(d.catalog.generatedAt) / 1000) : "—"], [t("total"), d.catalog.count + " " + t("sys.products")]])}
+      ${card(t("sys.jobs"), jobsState, [[t("sys.lastRun"), when(d.jobs.lastRun)]])}
+      ${card(t("sys.billing"), d.billing.configured ? (d.billing.errors ? "warn" : "ok") : "off", [[t("sys.waiting"), d.billing.waiting], [t("sys.errors"), d.billing.errors], [t("sys.lastAccepted"), when(d.billing.lastAccepted)]], d.billing.configured ? "" : t("sys.hintBilling"))}
+      ${card(t("sys.sms"), d.sms.configured ? (d.sms.failed || d.sms.uncertain ? "warn" : "ok") : "off", [[t("sys.sentToday"), d.sms.sentToday], [t("sys.pending"), d.sms.pending], [t("sys.failed"), d.sms.failed], [t("sys.uncertain"), d.sms.uncertain]])}
+      ${card(t("sys.telegram"), d.telegram.configured ? (d.telegram.failed ? "warn" : "ok") : "off", [[t("sys.pending"), d.telegram.pending], [t("sys.failed"), d.telegram.failed]], d.telegram.configured ? "" : t("sys.hintTelegram"))}
+      ${card(t("sys.payments"), "off", [], t("sys.hintPayments"))}
+    </div>`;
+  }
+
   // ---------- статистика (ТЗ 2) ----------
   const tashkentDay = (ts = Date.now() / 1000) => new Date((ts + 5 * 3600) * 1000).toISOString().slice(0, 10);
   const addDays = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
@@ -534,12 +602,12 @@
   async function viewBanners() {
     main().innerHTML = `<div class="empty">…</div>`;
     let r; try { r = await api("/banners"); } catch (err) { if (err.code !== "AUTH_REQUIRED") main().innerHTML = `<div class="empty">${esc(errText(err.code))}</div>`; return; }
-    const slotOrder = ["hero", "strip", "category"];
+    const slotOrder = ["hero", "strip", "popup", "category", "listing"];
     main().innerHTML = `<div class="head"><h1>${esc(t("banners"))}</h1><button class="btn primary" id="addBanner">${esc(t("bannerAdd"))}</button></div>
       ${r.banners.length ? slotOrder.map(slot => { const list = r.banners.filter(b => b.slot === slot); if (!list.length) return "";
         return `<h2>${esc(t("slots." + slot))}</h2><div class="banner-grid">${list.map(b => { const c = b.content[lang] || b.content.ru || {}; const st = bannerState(b);
           return `<button class="banner-card" data-id="${esc(b.id)}">${b.imageDesktop ? `<img src="../${esc(b.imageDesktop)}" alt="">` : `<div class="strip-prev">${esc(c.title || c.text || "")}</div>`}
-            <div class="bc-body"><b>${esc(c.title || c.text || "—")}</b><div class="small muted">${b.slot === "category" ? esc(b.category ? t("cats." + b.category) : t("allCatalog")) + " · " : ""}${esc(b.langs.join(", ").toUpperCase())} · ${b.startsAt || b.endsAt ? esc((b.startsAt ? dt(b.startsAt) : "…") + " — " + (b.endsAt ? dt(b.endsAt) : "…")) : esc(t("always"))}</div>
+            <div class="bc-body"><b>${esc(c.title || c.text || "—")}</b><div class="small muted">${["category", "listing"].includes(b.slot) ? esc(b.category ? t("cats." + b.category) : t("allCatalog")) + " · " : ""}${esc(b.langs.join(", ").toUpperCase())} · ${b.startsAt || b.endsAt ? esc((b.startsAt ? dt(b.startsAt) : "…") + " — " + (b.endsAt ? dt(b.endsAt) : "…")) : esc(t("always"))}</div>
             ${tag(st === "live" ? "done" : st === "scheduled" ? "new" : "cancelled", t("bstate." + st))}</div></button>`; }).join("")}</div>`; }).join("") : `<div class="empty panel">${esc(t("noBanners"))}</div>`}`;
     $("#addBanner").onclick = () => bannerDialog(null);
     $$(".banner-card", main()).forEach(el => { el.onclick = () => bannerDialog(r.banners.find(b => b.id === el.dataset.id)); });
@@ -566,8 +634,8 @@
     const langs = ["uz", "ru", "en"], dlg = document.createElement("dialog"); dlg.className = "wide";
     const v = b || { slot: "hero", category: "", content: {}, langs, link: "", imageDesktop: "", imageMobile: "", startsAt: null, endsAt: null, active: true, sort: 0 };
     dlg.innerHTML = `<form method="dialog" id="bf"><h2>${esc(b ? t("edit") : t("bannerAdd"))}</h2>
-      <div class="form2"><label>${esc(t("slot"))}<select name="slot">${["hero", "strip", "category"].map(s => `<option value="${s}" ${v.slot === s ? "selected" : ""}>${esc(t("slots." + s))}</option>`).join("")}</select></label>
-        <label data-only="category">${esc(t("category"))}<select name="category"><option value="">${esc(t("allCatalog"))}</option>${["rings", "earrings", "bracelets", "chains", "pendants"].map(c => `<option value="${c}" ${v.category === c ? "selected" : ""}>${esc(t("cats." + c))}</option>`).join("")}</select></label></div>
+      <div class="form2"><label>${esc(t("slot"))}<select name="slot">${["hero", "strip", "popup", "category", "listing"].map(s => `<option value="${s}" ${v.slot === s ? "selected" : ""}>${esc(t("slots." + s))}</option>`).join("")}</select></label>
+        <label data-only="category listing">${esc(t("category"))}<select name="category"><option value="">${esc(t("allCatalog"))}</option>${["rings", "earrings", "bracelets", "chains", "pendants"].map(c => `<option value="${c}" ${v.category === c ? "selected" : ""}>${esc(t("cats." + c))}</option>`).join("")}</select></label></div>
       <div class="form2" data-hide="strip">${["imageDesktop", "imageMobile"].map(k => `<div class="img-field" data-key="${k}"><span class="lbl">${esc(t(k))}</span><div class="img-box">${v[k] ? `<img src="../${esc(v[k])}" alt="">` : ""}</div>
           <div class="row" style="justify-content:flex-start"><label class="btn file-btn">${esc(t("upload"))}<input type="file" accept="image/jpeg,image/png,image/webp" hidden></label><button type="button" class="btn ghost clear">${esc(t("remove"))}</button></div></div>`).join("")}</div>
       <p class="hint" data-hide="strip" id="sizeHint"></p>
@@ -580,8 +648,8 @@
       <div class="row">${b ? `<button type="button" class="btn danger" id="bdel" style="margin-right:auto">${esc(t("deleteBanner"))}</button>` : ""}<button class="btn" value="cancel" formnovalidate>${esc(t("close"))}</button><button class="btn primary" value="ok">${esc(t("confirm"))}</button></div></form>`;
     document.body.append(dlg);
     const form = $("#bf", dlg), err = $(".error", dlg), images = { imageDesktop: v.imageDesktop, imageMobile: v.imageMobile };
-    const limits = { hero: { imageDesktop: [1920, 1100], imageMobile: [1000, 1400] }, category: { imageDesktop: [1600, 800], imageMobile: [1000, 900] }, strip: {} };
-    const sync = () => { const slot = form.slot.value; $$("[data-only]", form).forEach(el => { el.hidden = el.dataset.only !== slot; }); $$("[data-hide]", form).forEach(el => { el.hidden = el.dataset.hide === slot; });
+    const limits = { hero: { imageDesktop: [1920, 1100], imageMobile: [1000, 1400] }, category: { imageDesktop: [1600, 800], imageMobile: [1000, 900] }, listing: { imageDesktop: [1600, 600], imageMobile: [1000, 700] }, popup: { imageDesktop: [1000, 1000], imageMobile: [1000, 1000] }, strip: {} };
+    const sync = () => { const slot = form.slot.value; $$("[data-only]", form).forEach(el => { el.hidden = !el.dataset.only.split(" ").includes(slot); }); $$("[data-hide]", form).forEach(el => { el.hidden = el.dataset.hide === slot; });
       $("#sizeHint", form).textContent = t("sizeHint." + slot); };
     form.slot.addEventListener("change", sync); sync();
     $$(".img-field", form).forEach(box => {
@@ -603,7 +671,7 @@
       e.preventDefault(); err.textContent = "";
       const fd = new FormData(form), content = {};
       langs.forEach(l => { content[l] = { title: fd.get("title-" + l).trim(), text: fd.get("text-" + l).trim(), button: fd.get("button-" + l).trim() }; });
-      const body = { slot: fd.get("slot"), category: fd.get("category") || "", content, langs: langs.filter(l => fd.get("lang-" + l)), link: fd.get("link").trim(),
+      const body = { slot: fd.get("slot"), category: ["category", "listing"].includes(fd.get("slot")) ? fd.get("category") || "" : "", content, langs: langs.filter(l => fd.get("lang-" + l)), link: fd.get("link").trim(),
         imageDesktop: fd.get("slot") === "strip" ? "" : images.imageDesktop, imageMobile: fd.get("slot") === "strip" ? "" : images.imageMobile,
         startsAt: fromLocal(fd.get("startsAt")), endsAt: fromLocal(fd.get("endsAt")), sort: Number(fd.get("sort")) || 0, active: !!fd.get("active") };
       try { await (b ? api("/banners/" + b.id, body, "PUT") : api("/banners", body)); dlg.close(); toast(t("ok")); viewBanners(); }

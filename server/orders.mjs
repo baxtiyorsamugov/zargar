@@ -1,5 +1,7 @@
 import { fail, hash, textField, rate } from './security.mjs';
 import { orderMessage } from './sms.mjs';
+import { hiddenAmong } from './products.mjs';
+import { newOrderText } from './notify.mjs';
 const CATEGORIES = new Set(['rings', 'earrings', 'bracelets', 'chains', 'pendants']);
 const METALS = new Set(['yellow', 'rose', 'white']);
 export const STATUSES = ['new', 'prep', 'ready', 'way', 'done', 'cancelled', 'review'];
@@ -60,6 +62,8 @@ export async function placeOrder(request, env, user, body, now) {
   const comment = textField(body.comment, 700, 'ORDER_INVALID');
   const location = deliveryPoint(body.location);
   const lines = priceLines(body.items, await catalog(request, env));
+  // товар скрыт с сайта в админке — заказать его нельзя (как будто закончился)
+  if ((await hiddenAmong(env, [...new Set(lines.map(l => String(l.id)))])).length) fail('STOCK_CHANGED', 409);
   const deliveryFee = 0; // доставка по Узбекистану бесплатная (самовывоз и курьер)
   const total = lines.reduce((n, l) => n + l.price * l.qty, deliveryFee);
   if (!Number.isSafeInteger(total) || !Number.isFinite(body.expectedTotal) || Math.abs(Math.round(body.expectedTotal * 100) - total) > 1) fail('PRICE_CHANGED', 409);
@@ -82,6 +86,8 @@ export async function placeOrder(request, env, user, body, now) {
   }
   statements.push(env.DB.prepare(`INSERT INTO order_history(id,order_id,kind,detail,created_at)
     SELECT ?,?,'created',?,? WHERE EXISTS(SELECT 1 FROM orders WHERE id=? AND request_hash=?)`).bind(id + ':h0', id, JSON.stringify({ status: 'new', total }), now, id, digest));
+  statements.push(env.DB.prepare(`INSERT OR IGNORE INTO notify_outbox(id,channel,text,created_at)
+    SELECT ?,'orders',?,? WHERE EXISTS(SELECT 1 FROM orders WHERE id=?)`).bind(id + ':n', newOrderText(number, total / 100, body.receive, lines.reduce((n, l) => n + l.qty, 0), lines.some(l => l.type === 'preorder')), now, id));
   statements.push(env.DB.prepare(`INSERT INTO sms_outbox(id,order_id,phone,message,created_at)
     SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM orders WHERE id=?)`).bind(id + ':0', id, user.phone, orderMessage(number, 'new', user.language), now, id));
   await env.DB.batch(statements);

@@ -324,7 +324,9 @@
   if (CATALOG) {
     const RING_SIZES = Array.from({ length: 15 }, (_, i) => 15 + i / 2);
     const skipped = [];
-    const real = CATALOG.products.filter((c) => (CATS.includes(c.cat) && METALS.includes(c.metal)) || (skipped.push(c), false)).map((c, i) => {
+    // настройки из админки (assets: /api/catalog/overrides.js): скрыть товар, закрепить выше, метка «новинка»/«хит»
+    const OV = window.SZ_OVERRIDES || {}, hiddenIds = new Set((OV.hidden || []).map(String)), pinnedIds = new Set((OV.pinned || []).map(String)), badgeOf = OV.badges || {};
+    const real = CATALOG.products.filter((c) => !hiddenIds.has(String(c.id))).filter((c) => (CATS.includes(c.cat) && METALS.includes(c.metal)) || (skipped.push(c), false)).map((c, i) => {
       // Older catalog snapshots grouped pendants with chains.
       const cat = c.cat === "chains" && /^(подвеск|кулон)/i.test(c.product_type || c.name || "") ? "pendants" : c.cat;
       const key = "x" + i;
@@ -350,9 +352,9 @@
         // assets/img/ + ../../data/img/<id>.jpg → data/img/<id>.jpg; нет фото — нейтральный плейсхолдер категории
         // нет фото в 1С — нейтральная монограмма, а не демо-фото другого изделия
         img: c.image ? "../../" + c.image : "sofizar/monogram.webp", noPhoto: !c.image,
-        tabs: [c.isNew && "new", c.isBestseller && "popular"].filter(Boolean),
-        // priority из 1С (больше — выше) главнее всего, дальше — хиты, наличие, фото
-        pop: (c.priority || 0) * 1000 + (c.isBestseller ? 100 : 0) + (c.inStock ? 20 : 0) + (c.image ? 10 : 0),
+        tabs: [...new Set([c.isNew && "new", c.isBestseller && "popular", badgeOf[c.id]].filter(Boolean))],
+        // закреплённые в админке — первыми; дальше priority из 1С (больше — выше), хиты, наличие, фото
+        pop: (pinnedIds.has(String(c.id)) ? 1e9 : 0) + (c.priority || 0) * 1000 + (c.isBestseller || badgeOf[c.id] === "popular" ? 100 : 0) + (c.inStock ? 20 : 0) + (c.image ? 10 : 0),
       };
     });
     PRODUCTS.splice(0, PRODUCTS.length, ...real);

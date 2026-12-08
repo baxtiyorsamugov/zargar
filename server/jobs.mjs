@@ -1,5 +1,6 @@
 import { fail, token } from './security.mjs';
 import { refreshOrderStatus, setPartStatus, STATUSES } from './orders.mjs';
+import { drainNotify, notifyStmt } from './notify.mjs';
 export async function billing(env, path, body) {
   const base = env.ORDER_API_URL?.replace(/\/+$/, '');
   if (!base || !env.ORDER_API_USER || !env.ORDER_API_PASSWORD || !env.ORDER_API_TOKEN) fail('BILLING_UNAVAILABLE', 503);
@@ -58,7 +59,10 @@ export async function tick(env, now, send, callBilling = billing) {
           } else if ([400, 409, 422].includes(response.status)) {
             // ответ 1С сохраняем для админки (какой позиции не хватает и т.п.), без данных клиента
             const detail = response.body == null ? null : JSON.stringify(response.body).slice(0, 2000);
-            await env.DB.prepare("UPDATE order_parts SET status='review',lease_until=0,last_error=?,error_detail=? WHERE id=?").bind('BILLING_' + response.status, detail, part.id).run();
+            await env.DB.batch([
+              env.DB.prepare("UPDATE order_parts SET status='review',lease_until=0,last_error=?,error_detail=? WHERE id=?").bind('BILLING_' + response.status, detail, part.id),
+              notifyStmt(env, 'alerts', `⚠️ 1С не приняла заказ ${part.id} (ответ ${response.status}). Проверьте в sofizar.uz/admin → «Проблемные заказы».`, part.id + ':review:' + now, now),
+            ]);
             await refreshOrderStatus(env, part.order_id, now);
           } else throw new Error('BILLING_' + response.status);
         } catch {
@@ -72,6 +76,8 @@ export async function tick(env, now, send, callBilling = billing) {
     const { results: active } = await env.DB.prepare("SELECT id FROM orders WHERE status NOT IN ('done','cancelled') ORDER BY updated_at LIMIT 100").all();
     for (const order of active) await refreshOrderStatus(env, order.id, now);
     await drainSms(env, now, send);
+    await drainNotify(env, now).catch(() => null);
+    await env.DB.prepare('INSERT INTO kv(key,value,updated_at) VALUES (?,?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at').bind('tick_at', String(now), now).run();
     await env.DB.batch([
       env.DB.prepare('DELETE FROM sessions WHERE expires_at<?').bind(now),
       env.DB.prepare('DELETE FROM otp_challenges WHERE expires_at<?').bind(now - 3600),
@@ -79,6 +85,7 @@ export async function tick(env, now, send, callBilling = billing) {
       env.DB.prepare('DELETE FROM staff_challenges WHERE expires_at<?').bind(now - 3600),
       env.DB.prepare('DELETE FROM rate_limits WHERE expires_at<?').bind(now - 86400),
       env.DB.prepare('DELETE FROM integration_events WHERE created_at<?').bind(now - 30 * 86400),
+      env.DB.prepare("DELETE FROM notify_outbox WHERE state<>'pending' AND created_at<?").bind(now - 30 * 86400),
     ]);
     return { ok: true };
   } finally { await env.DB.prepare("DELETE FROM job_locks WHERE name='tick' AND owner=?").bind(owner).run(); }
