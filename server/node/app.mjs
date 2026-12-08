@@ -21,10 +21,13 @@ const server = http.createServer(async (req, res) => {
     // Passenger может срезать префикс /api (PassengerBaseURI) — возвращаем его
     let path = req.url || '/';
     if (!path.startsWith('/api/') && path !== '/api') path = '/api' + (path.startsWith('/') ? path : '/' + path);
-    const host = req.headers['x-forwarded-host'] || req.headers.host || 'localhost';
+    // адрес сайта: SITE_URL из .env (на хостинге https://sofizar.uz); без него — из заголовков (локальная проверка)
+    const first = v => String(v || '').split(',')[0].trim();
+    const host = first(req.headers['x-forwarded-host']) || first(req.headers.host) || 'localhost';
     const local = /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host);
-    const proto = req.headers['x-forwarded-proto'] || (local && !process.env.SOFIZAR_FORCE_HTTPS ? 'http' : 'https');
-    const url = new URL(path, `${proto}://${host}`);
+    const proto = first(req.headers['x-forwarded-proto']) === 'http' || (local && !process.env.SOFIZAR_FORCE_HTTPS) ? 'http' : 'https';
+    const origin = env.SITE_URL && !local ? env.SITE_URL : `${proto}://${/^[a-z0-9.:-]+$/i.test(host) ? host : 'localhost'}`;
+    const url = new URL(path, origin);
 
     const headers = new Headers();
     for (const [k, v] of Object.entries(req.headers)) {
