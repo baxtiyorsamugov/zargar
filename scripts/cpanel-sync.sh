@@ -12,7 +12,7 @@ WEB="${SOFIZAR_WEB:-$HOME/public_html}"
 ENVF="$HOME/sofizar-server/.env"
 get() { awk -v k="$1" 'index($0,k"=")==1{sub(/^[^=]*=/,"");gsub(/\r/,"");gsub(/^["\047]|["\047]$/,"");print;exit}' "$ENVF"; }
 # Node из окружения приложения cPanel (Setup Node.js App), иначе системный
-NODE="${SOFIZAR_NODE:-$(ls -d "$HOME"/nodevenv/*/*/*/bin/node "$HOME"/nodevenv/*/*/bin/node 2>/dev/null | sort -V | tail -1)}"
+NODE="${SOFIZAR_NODE:-$(ls -d "$HOME"/nodevenv/zargar/server/node/*/bin/node 2>/dev/null | sort -V | tail -1)}"
 [ -x "$NODE" ] || NODE="$(command -v node)"
 
 export BILLING_URL="$(get ORDER_API_URL)" BILLING_USER="$(get ORDER_API_USER)" BILLING_PASSWORD="$(get ORDER_API_PASSWORD)" BILLING_TOKEN="$(get ORDER_API_TOKEN)"
