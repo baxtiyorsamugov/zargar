@@ -56,7 +56,9 @@ export async function tick(env, now, send, callBilling = billing) {
             const version = Number(response.body?.version ?? response.body?.data?.version);
             if (STATUSES.includes(status)) await setPartStatus(env, part, status, version, now, !version);
           } else if ([400, 409, 422].includes(response.status)) {
-            await env.DB.prepare("UPDATE order_parts SET status='review',lease_until=0,last_error=? WHERE id=?").bind('BILLING_' + response.status, part.id).run();
+            // ответ 1С сохраняем для админки (какой позиции не хватает и т.п.), без данных клиента
+            const detail = response.body == null ? null : JSON.stringify(response.body).slice(0, 2000);
+            await env.DB.prepare("UPDATE order_parts SET status='review',lease_until=0,last_error=?,error_detail=? WHERE id=?").bind('BILLING_' + response.status, detail, part.id).run();
             await refreshOrderStatus(env, part.order_id, now);
           } else throw new Error('BILLING_' + response.status);
         } catch {
@@ -73,6 +75,8 @@ export async function tick(env, now, send, callBilling = billing) {
     await env.DB.batch([
       env.DB.prepare('DELETE FROM sessions WHERE expires_at<?').bind(now),
       env.DB.prepare('DELETE FROM otp_challenges WHERE expires_at<?').bind(now - 3600),
+      env.DB.prepare('DELETE FROM staff_sessions WHERE expires_at<?').bind(now),
+      env.DB.prepare('DELETE FROM staff_challenges WHERE expires_at<?').bind(now - 3600),
       env.DB.prepare('DELETE FROM rate_limits WHERE expires_at<?').bind(now - 86400),
       env.DB.prepare('DELETE FROM integration_events WHERE created_at<?').bind(now - 30 * 86400),
     ]);

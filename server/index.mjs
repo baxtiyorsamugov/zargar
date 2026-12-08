@@ -3,6 +3,7 @@ import { session, csrf, publicUser, requestCode, verifyCode, updateProfile } fro
 import { sendSms, smsConfigured } from './sms.mjs';
 import { placeOrder, publicOrder, setPartStatus } from './orders.mjs';
 import { tick, drainSms, billing } from './jobs.mjs';
+import { adminRoute } from './admin.mjs';
 function response(data, status = 200, extra = {}) {
   return Response.json(data, { status, headers: { 'Cache-Control': 'no-store, private', 'X-Content-Type-Options': 'nosniff', Vary: 'Cookie', ...extra } });
 }
@@ -35,6 +36,7 @@ export function createHandler({ send = sendSms, clock = () => Math.floor(Date.no
         return response({ ok: true, changed });
       }
       if (!['GET', 'POST', 'PUT'].includes(request.method)) fail('METHOD_NOT_ALLOWED', 405);
+      if (path.startsWith('/api/admin/')) return await adminRoute(request, env, path, now, send, response);
       if (request.method !== 'GET') requireOrigin(request);
       if (path === '/api/auth/request' && request.method === 'POST') return response(await requestCode(request, env, await jsonBody(request), now, send));
       if (path === '/api/auth/verify' && request.method === 'POST') {
