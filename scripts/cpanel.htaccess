@@ -1,0 +1,38 @@
+# SOFIZAR — настройки Apache на хостинге (на сервере лежит в ~/bin/sofizar.htaccess, скрипт копирует его в public_html)
+Options -Indexes
+DirectoryIndex index.html
+
+# всегда HTTPS и без www
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://sofizar.uz%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://sofizar.uz%{REQUEST_URI} [L,R=301]
+
+# свои правила кеша вместо общих настроек хостинга
+<IfModule mod_expires.c>
+  ExpiresActive Off
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header unset Expires
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  # HTML всегда свежий, ассеты (с ?v=) и фото — кешируются надолго
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(css|js|webp|jpg|jpeg|png|svg|woff2?)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  # каталог из 1С обновляется — всегда свежий
+  <FilesMatch "^catalog\.(js|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
