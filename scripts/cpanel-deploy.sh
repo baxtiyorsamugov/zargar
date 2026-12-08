@@ -1,14 +1,21 @@
 #!/usr/bin/env bash
 # SOFIZAR — автообновление сайта на хостинге (cPanel, Ahost).
+# На сервере лежит в ~/bin/sofizar-deploy.sh (рядом ~/bin/sofizar.htaccess = scripts/cpanel.htaccess).
 # Запускается по cron каждые 5 минут:
-#   cd ~ && ([ -d zargar ] || git clone -q --depth 1 https://github.com/baxtiyorsamugov/zargar.git) && bash zargar/scripts/cpanel-deploy.sh >> ~/sofizar-deploy.log 2>&1
+#   bash ~/bin/sofizar-deploy.sh >> ~/sofizar-deploy.log 2>&1
 # Берёт последнюю версию из ветки main и, если она изменилась, копирует frontend/ в public_html.
 set -euo pipefail
+# не запускаться дважды одновременно
+exec 9>"$HOME/.sofizar-deploy.lock"; flock -n 9 || exit 0
 
 REPO="$HOME/zargar"
 WEB="${SOFIZAR_WEB:-$HOME/public_html}"
 STAMP="$HOME/.sofizar-deployed"
 
+if [ ! -d "$REPO/.git" ]; then
+  git clone -q --depth 1 --filter=blob:none --sparse https://github.com/baxtiyorsamugov/zargar.git "$REPO"
+  git -C "$REPO" sparse-checkout set frontend
+fi
 cd "$REPO"
 git fetch -q --depth 1 origin main
 git reset -q --hard origin/main
@@ -30,13 +37,24 @@ if command -v rsync >/dev/null 2>&1; then
     --exclude '_worker.js' --exclude '_routes.json' --exclude '_headers' --exclude '_redirects' \
     "$REPO/frontend/" "$WEB/"
 else
-  # без rsync: собираем новую версию рядом и подменяем содержимое
+  # без rsync: собираем новую версию рядом, копируем поверх (сайт не пропадает),
+  # затем убираем то, чего в новой версии нет
   NEW="$HOME/.sofizar-new"; rm -rf "$NEW"; cp -a "$REPO/frontend" "$NEW"
   for f in "$NEW"/* "$NEW"/.[!.]*; do [ -e "$f" ] && [[ "$(basename "$f")" =~ $SKIP ]] && rm -rf "$f"; done
-  for f in "$WEB"/* "$WEB"/.[!.]*; do [ -e "$f" ] && ! [[ "$(basename "$f")" =~ $KEEP ]] && rm -rf "$f"; done
-  cp -a "$NEW"/. "$WEB"/ && rm -rf "$NEW"
+  cp -a "$NEW"/. "$WEB"/
+  for f in "$WEB"/* "$WEB"/.[!.]*; do
+    b="$(basename "$f")"; [ -e "$f" ] || continue
+    [[ "$b" =~ $KEEP || "$b" == ".htaccess" ]] && continue
+    [ -e "$NEW/$b" ] || rm -rf "$f"
+  done
+  rm -rf "$NEW"
 fi
 
-cp "$REPO/scripts/cpanel.htaccess" "$WEB/.htaccess"
+# каталог из 1С: версия в ссылке = хеш файла, чтобы браузеры и кеш хостинга сразу брали новый
+if [ -f "$WEB/data/catalog.js" ]; then
+  H="$(md5sum "$WEB/data/catalog.js" | cut -c1-10)"
+  sed -i "s#data/catalog\.js?v=[^\"]*#data/catalog.js?v=$H#g" "$WEB"/*.html
+fi
+cp "$HOME/bin/sofizar.htaccess" "$WEB/.htaccess"
 echo "$REV" > "$STAMP"
 echo "$(date '+%F %T') deployed $REV"
