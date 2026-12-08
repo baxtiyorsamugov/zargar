@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# SOFIZAR — каталог из 1С на хостинге: товары, цены, остатки, фото, размерный ряд → public_html/data.
+# На сервере лежит в ~/bin/sofizar-sync.sh (обновляется из репозитория вместе с sofizar-deploy.sh).
+# Запускается по cron каждую ночь:
+#   bash ~/bin/sofizar-sync.sh >> ~/sofizar-sync.log 2>&1
+# Доступ к API 1С — те же ORDER_API_* из ~/sofizar-server/.env, что у заказов.
+set -euo pipefail
+exec 9>"$HOME/.sofizar-sync.lock"; flock -n 9 || exit 0
+
+REPO="$HOME/zargar"
+WEB="${SOFIZAR_WEB:-$HOME/public_html}"
+ENVF="$HOME/sofizar-server/.env"
+get() { awk -v k="$1" 'index($0,k"=")==1{sub(/^[^=]*=/,"");gsub(/\r/,"");gsub(/^["\047]|["\047]$/,"");print;exit}' "$ENVF"; }
+# Node из окружения приложения cPanel (Setup Node.js App), иначе системный
+NODE="${SOFIZAR_NODE:-$(ls -d "$HOME"/nodevenv/*/*/*/bin/node "$HOME"/nodevenv/*/*/bin/node 2>/dev/null | sort -V | tail -1)}"
+[ -x "$NODE" ] || NODE="$(command -v node)"
+
+export BILLING_URL="$(get ORDER_API_URL)" BILLING_USER="$(get ORDER_API_USER)" BILLING_PASSWORD="$(get ORDER_API_PASSWORD)" BILLING_TOKEN="$(get ORDER_API_TOKEN)"
+export OUT_DIR="$WEB/data"
+[ -n "$BILLING_URL" ] || { echo "$(date '+%F %T') ORDER_API_URL не задан в $ENVF"; exit 1; }
+
+echo "$(date '+%F %T') sync start"
+# фото из репозитория (выгрузка 02.12.2026) уже на месте — заново качаем только новые и изменённые
+"$NODE" "$REPO/api-sync/sync.mjs" --seed-state 2026-12-02T16:00:00+05:00
+# дальше деплой не перезаписывает data/ версией из репозитория
+touch "$WEB/data/.host-sync"
+# версия в ссылке = хеш файла, чтобы браузеры и кеш хостинга сразу взяли новый каталог
+H="$(md5sum "$WEB/data/catalog.js" | cut -c1-10)"
+sed -i "s#data/catalog\.js?v=[^\"]*#data/catalog.js?v=$H#g" "$WEB"/*.html
+echo "$(date '+%F %T') sync done, catalog.js v=$H"

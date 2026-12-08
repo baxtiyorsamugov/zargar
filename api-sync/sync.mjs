@@ -17,6 +17,9 @@ const args = new Set(argv);
 const FROM = args.has("--from") ? argv[argv.indexOf("--from") + 1] : null;
 const MOCK = args.has("--mock");
 const IMAGES = !args.has("--no-images") && !MOCK && !FROM;
+// --seed-state <ISO>: фото, которые уже лежат в папке и не менялись в 1С после этой даты, не качать заново
+// (первый запуск на хостинге: фото из репозитория уже есть, а _state.json ещё нет)
+const SEED = args.has("--seed-state") ? Date.parse(argv[argv.indexOf("--seed-state") + 1]) : NaN;
 const cfg = loadConfig();
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
@@ -70,6 +73,7 @@ async function syncImages(api, catalog, imgDir) {
     if (!p.image_updated_at) continue;
     const file = join(imgDir, `${p.id}.jpg`);
     if (state[p.id] === p.image_updated_at && existsSync(file)) { same++; continue; }
+    if (!state[p.id] && SEED && Date.parse(p.image_updated_at) <= SEED && existsSync(file)) { state[p.id] = p.image_updated_at; same++; continue; }
     const r = await api.getImage(p.id, { ifModifiedSince: existsSync(file) ? state[p.id] : undefined });
     if (r.status === 200) { writeAtomic(file, r.buffer); state[p.id] = p.image_updated_at; got++; }
     else if (r.status === 304) { state[p.id] = p.image_updated_at; same++; }
