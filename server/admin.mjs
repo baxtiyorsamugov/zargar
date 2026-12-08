@@ -3,6 +3,8 @@
 import { fail, hash, hmac, equal, otp, token, rate, normalizePhone, textField, jsonBody, requireOrigin } from './security.mjs';
 import { otpMessage, smsConfigured } from './sms.mjs';
 import { refreshOrderStatus } from './orders.mjs';
+import { stats } from './stats.mjs';
+import { listBanners, saveBanner, uploadImage, listUploads } from './banners.mjs';
 
 export const ROLES = ['admin', 'operator', 'content'];
 const SESSION_TTL = 12 * 3600, IDLE = 30 * 60, PBKDF2_ITERATIONS = 100000; // 100k — предел Cloudflare Workers
@@ -59,9 +61,8 @@ const auditStmt = (env, staffId, action, target, detail, now) => env.DB.prepare(
 const historyStmt = (env, orderId, kind, detail, staffId, now) => env.DB.prepare('INSERT INTO order_history(id,order_id,kind,detail,staff_id,created_at) VALUES (?,?,?,?,?,?)')
   .bind(crypto.randomUUID(), orderId, kind, JSON.stringify(detail), staffId, now);
 
-// ---------- вход: телефон (+ пароль) → код по SMS → сессия; первый вход задаёт пароль ----------
+// ---------- вход: номер + пароль → сессия; первый вход (и после сброса) — код по SMS и свой пароль ----------
 async function login(request, env, body, now, send) {
-  if (!smsConfigured(env)) fail('SMS_UNAVAILABLE', 503);
   const ip = request.headers.get('cf-connecting-ip') || 'local';
   await rate(env.DB, 'admin-ip:' + await hmac(env.AUTH_SECRET, ip), 20, 900, now);
   const phone = normalizePhone(body.phone);
@@ -76,6 +77,9 @@ async function login(request, env, body, now, send) {
     await rate(env.DB, 'admin-fail:' + pkey, 1000, 900, now);
     fail('LOGIN_INVALID', 401); // одинаковый ответ для неизвестного номера и неверного пароля
   }
+  // пароль уже задан — вход сразу по номеру и паролю; SMS нужна только при первом входе и после сброса пароля
+  if (staff.password_hash) return openSession(request, env, staff, now);
+  if (!smsConfigured(env)) fail('SMS_UNAVAILABLE', 503);
   await rate(env.DB, 'admin-cooldown:' + pkey, 1, 60, now);
   const id = crypto.randomUUID(), code = otp();
   await env.DB.batch([
@@ -85,7 +89,7 @@ async function login(request, env, body, now, send) {
   ]);
   try { await send(env, phone, otpMessage(code), 'admin-' + id); }
   catch (error) { if (error?.code !== 'SMS_UNCERTAIN') { await env.DB.prepare('DELETE FROM staff_challenges WHERE id=?').bind(id).run(); fail('SMS_UNAVAILABLE', 503, 60); } }
-  return { challengeId: id, setPassword: !staff.password_hash, expiresIn: 300 };
+  return { data: { challengeId: id, setPassword: true, expiresIn: 300 } };
 }
 async function verify(request, env, body, now) {
   if (!/^[\da-f-]{36}$/.test(body.challengeId || '') || !/^\d{6}$/.test(body.code || '')) fail('CODE_INVALID');
@@ -98,6 +102,9 @@ async function verify(request, env, body, now) {
   const newPassword = staff.password_hash ? null : await hashPassword(passwordField(body.newPassword));
   const consumed = await env.DB.prepare('UPDATE staff_challenges SET consumed_at=? WHERE id=? AND consumed_at IS NULL RETURNING id').bind(now, row.id).first();
   if (!consumed) fail('CODE_EXPIRED');
+  return openSession(request, env, staff, now, newPassword);
+}
+async function openSession(request, env, staff, now, newPassword = null) {
   const raw = token(), csrfToken = token();
   const statements = [env.DB.prepare('INSERT INTO staff_sessions(token_hash,staff_id,csrf,created_at,last_seen,expires_at) VALUES (?,?,?,?,?,?)')
     .bind(await hash(raw), staff.id, csrfToken, now, now, now + SESSION_TTL), auditStmt(env, staff.id, newPassword ? 'password_set' : 'login', 'staff:' + staff.id, {}, now)];
@@ -235,9 +242,36 @@ async function saveStaff(env, actor, id, body, now) {
   return { staff: publicStaff(await env.DB.prepare('SELECT * FROM staff WHERE id=?').bind(id).first()) };
 }
 
+// ---------- клиенты (только администратор) ----------
+async function listClients(env, url) {
+  const q = (url.searchParams.get('q') || '').trim().slice(0, 40), page = Math.max(0, Number.parseInt(url.searchParams.get('page') || '0', 10) || 0);
+  const digits = q.replace(/\D/g, ''), args = [];
+  let where = '1=1';
+  if (q) { where = '(users.phone LIKE ? OR users.first_name LIKE ? OR users.last_name LIKE ?)'; args.push('%' + (digits.length >= 3 ? digits : q) + '%', '%' + q + '%', '%' + q + '%'); }
+  const { results } = await env.DB.prepare(`SELECT users.*, COUNT(orders.id) AS order_count,
+      COALESCE(SUM(CASE WHEN orders.status<>'cancelled' THEN orders.total ELSE 0 END),0) AS order_sum, MAX(orders.created_at) AS last_order
+    FROM users LEFT JOIN orders ON orders.user_id=users.id AND orders.deleted_at IS NULL
+    WHERE ${where} GROUP BY users.id ORDER BY users.created_at DESC LIMIT 51 OFFSET ?`).bind(...args, page * 50).all();
+  return { clients: results.slice(0, 50).map(clientView), more: results.length > 50, page };
+}
+const clientView = u => ({ id: u.id, phone: u.phone, name: `${u.first_name} ${u.last_name}`.trim(), email: u.email, birthday: u.birthday, language: u.language,
+  createdAt: u.created_at, orders: u.order_count ?? undefined, sum: u.order_sum != null ? u.order_sum / 100 : undefined, lastOrder: u.last_order ?? undefined });
+async function clientDetail(env, id) {
+  const user = await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(id).first();
+  if (!user) fail('CLIENT_NOT_FOUND', 404);
+  const { results } = await env.DB.prepare('SELECT orders.*, 0 AS problem FROM orders WHERE user_id=? ORDER BY created_at DESC LIMIT 200').bind(id).all();
+  const orders = results.map(listItem);
+  return { client: { ...clientView(user), addresses: json(user.addresses, []), orders: orders.filter(o => !o.deleted).length,
+    sum: orders.filter(o => !o.deleted && o.status !== 'cancelled').reduce((n, o) => n + o.total, 0) }, orders };
+}
+
 // ---------- маршрутизация /api/admin/* ----------
 export async function adminRoute(request, env, path, now, send, respond) {
-  if (path === '/api/admin/login' && request.method === 'POST') { requireOrigin(request); return respond(await login(request, env, await jsonBody(request), now, send)); }
+  if (path === '/api/admin/login' && request.method === 'POST') {
+    requireOrigin(request);
+    const result = await login(request, env, await jsonBody(request), now, send);
+    return respond(result.data, 200, result.cookie ? { 'Set-Cookie': result.cookie } : {});
+  }
   if (path === '/api/admin/verify' && request.method === 'POST') {
     requireOrigin(request);
     const result = await verify(request, env, await jsonBody(request), now);
@@ -265,7 +299,40 @@ export async function adminRoute(request, env, path, now, send, respond) {
       (SELECT COUNT(*) FROM orders WHERE deleted_at IS NULL AND ${PROBLEM}) AS problems`).bind(day).first();
     return respond({ today: row.today, active: row.active, problems: row.problems });
   }
+  // баннеры и картинки — администратор и контент-менеджер
+  if (path === '/api/admin/banners' && request.method === 'GET') { allow(staff, 'admin', 'content'); return respond(await listBanners(env)); }
+  if (path === '/api/admin/banners' && request.method === 'POST') {
+    allow(staff, 'admin', 'content');
+    const r = await saveBanner(env, null, await jsonBody(request), now);
+    await audit(env, staff.id, 'banner_created', 'banner:' + r.banner.id, { slot: r.banner.slot, title: r.banner.content.ru?.title || r.banner.content.uz?.title || '' }, now);
+    return respond(r, 201);
+  }
+  m = path.match(/^\/api\/admin\/banners\/([0-9a-f-]{36})$/);
+  if (m && request.method === 'PUT') {
+    allow(staff, 'admin', 'content');
+    const body = await jsonBody(request);
+    if (body.delete === true) {
+      const row = await env.DB.prepare('UPDATE banners SET deleted_at=?,updated_at=? WHERE id=? AND deleted_at IS NULL RETURNING id').bind(now, now, m[1]).first();
+      if (!row) fail('BANNER_NOT_FOUND', 404);
+      await audit(env, staff.id, 'banner_deleted', 'banner:' + m[1], {}, now);
+      return respond({ ok: true });
+    }
+    const r = await saveBanner(env, m[1], body, now);
+    await audit(env, staff.id, 'banner_updated', 'banner:' + m[1], { slot: r.banner.slot, active: r.banner.active }, now);
+    return respond(r);
+  }
+  if (path === '/api/admin/uploads' && request.method === 'GET') { allow(staff, 'admin', 'content'); return respond(await listUploads(env)); }
+  if (path === '/api/admin/uploads' && request.method === 'POST') {
+    allow(staff, 'admin', 'content');
+    const r = await uploadImage(env, request, staff, now);
+    await audit(env, staff.id, 'image_uploaded', r.upload.path, { size: r.upload.size }, now);
+    return respond(r, 201);
+  }
   allow(staff, 'admin');
+  if (path === '/api/admin/stats' && request.method === 'GET') return respond(await stats(env, url, now));
+  if (path === '/api/admin/clients' && request.method === 'GET') return respond(await listClients(env, url));
+  m = path.match(/^\/api\/admin\/clients\/([0-9a-f-]{36})$/);
+  if (m && request.method === 'GET') return respond(await clientDetail(env, m[1]));
   if (path === '/api/admin/staff' && request.method === 'GET') {
     const { results } = await env.DB.prepare('SELECT * FROM staff ORDER BY active DESC, created_at').all();
     return respond({ staff: results.map(publicStaff) });

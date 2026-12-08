@@ -19,7 +19,7 @@ if (command === 'add') {
     .bind(id, phone, name, role, now, now).first();
   if (!row) { console.error('Сотрудник с этим номером уже есть'); process.exit(1); }
   await audit(env, null, 'staff_created_cli', 'staff:' + id, { name, role }, now);
-  console.log(`Добавлен: ${name}, ${role}, ${phone}. Вход: sofizar.uz/admin — номер, код из SMS, затем свой пароль.`);
+  console.log(`Добавлен: ${name}, ${role}, ${phone}. Первый вход: sofizar.uz/admin — номер без пароля, код из SMS, свой пароль. Дальше — номер и пароль.`);
 } else if (command === 'list') {
   const { results } = await env.DB.prepare('SELECT name,phone,role,active,password_hash IS NOT NULL AS has_password FROM staff ORDER BY created_at').all();
   for (const s of results) console.log(`${s.active ? '+' : '-'} ${s.role.padEnd(8)} ${s.phone}  ${s.name}${s.has_password ? '' : '  (пароль ещё не задан)'}`);

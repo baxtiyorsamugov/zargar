@@ -2,7 +2,7 @@
 // Даёт коду те же «привязки», что и Cloudflare: env.DB (как D1, поверх SQLite), env.ASSETS (файлы сайта)
 // и секреты из файла .env. Сам код API не меняется — он общий для Cloudflare и хостинга.
 import { readFileSync, existsSync, mkdirSync } from 'node:fs';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join, resolve, normalize, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -117,5 +117,15 @@ export function createEnv() {
   const dataDir = env.SOFIZAR_DATA_DIR || join(home, 'sofizar-server');
   const DB = openD1(env.SOFIZAR_DB || join(dataDir, 'sofizar.db'));
   DB.migrate(join(here, '..', 'migrations'));
-  return { ...env, DB, ASSETS: assets(env.SOFIZAR_WEB_ROOT || join(home, 'public_html')) };
+  const webRoot = resolve(env.SOFIZAR_WEB_ROOT || join(home, 'public_html'));
+  // env.UPLOADS: картинки из админки кладутся прямо в папку сайта (uploads/...), Apache их отдаёт сам
+  const UPLOADS = {
+    async put(path, bytes) {
+      const file = normalize(join(webRoot, path));
+      if (!file.startsWith(join(webRoot, 'uploads') + '/')) throw new Error('UPLOAD_PATH');
+      await mkdir(dirname(file), { recursive: true });
+      await writeFile(file, bytes, { mode: 0o644 });
+    },
+  };
+  return { ...env, DB, ASSETS: assets(webRoot), UPLOADS };
 }

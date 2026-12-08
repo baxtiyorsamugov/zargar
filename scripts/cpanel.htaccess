@@ -36,3 +36,8 @@ RewriteRule ^ https://sofizar.uz%{REQUEST_URI} [L,R=301]
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
 </IfModule>
+
+# загруженные из админки картинки: только изображения, никаких скриптов
+<IfModule mod_rewrite.c>
+  RewriteRule ^uploads/.*\.(php|phtml|cgi|pl|py|sh|html?|js)$ - [F,NC]
+</IfModule>

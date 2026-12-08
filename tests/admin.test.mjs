@@ -28,7 +28,7 @@ function admin(h) {
     },
     async login(phone, password, newPassword) {
       const r = await this.request('/login', { phone, password });
-      if (r.status !== 200) return r;
+      if (r.status !== 200 || r.data.staff) return r; // пароль задан — вход сразу, без SMS
       h.advance(61);
       const code = h.messages.at(-1).message.match(/\b\d{6}\b/)[0];
       return this.request('/verify', { challengeId: r.data.challengeId, code, newPassword });
@@ -42,7 +42,7 @@ async function placeOrder(h) {
   assert.equal(r.status, 201); return r.data.order;
 }
 
-test('staff login: password + SMS code, admin cookie is HttpOnly/Strict, wrong password is indistinguishable and locks after 5 tries', async t => {
+test('staff login: phone + password without SMS once the password is set; admin cookie is HttpOnly/Strict, wrong password is indistinguishable and locks after 5 tries', async t => {
   const h = await using(t); await addStaff(h, '+998901111111', 'admin', 'correct horse battery');
   const a = admin(h);
   assert.equal((await a.request('/me')).status, 401);
@@ -50,8 +50,10 @@ test('staff login: password + SMS code, admin cookie is HttpOnly/Strict, wrong p
   for (let i = 0; i < 5; i++) assert.equal((await a.request('/login', { phone: '+998901111111', password: 'wrong password!' })).data.error.code, 'LOGIN_INVALID');
   assert.equal((await a.request('/login', { phone: '+998901111111', password: 'correct horse battery' })).data.error.code, 'LOGIN_LOCKED');
   h.advance(901);
+  const sent = h.messages.length;
   const ok = await a.login('+998901111111', 'correct horse battery');
   assert.equal(ok.status, 200); assert.equal(ok.data.staff.role, 'admin');
+  assert.equal(h.messages.length, sent, 'no SMS for a password login');
   assert.match(ok.headers.get('set-cookie'), /__Host-sz-admin=.*HttpOnly; SameSite=Strict;.*Secure/);
   assert.equal((await a.request('/me')).data.staff.phone, '+998901111111');
   // клиентская сессия сайта не даёт доступа к админке

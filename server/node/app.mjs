@@ -9,7 +9,7 @@ import { createEnv } from './runtime.mjs';
 
 const env = createEnv();
 const handle = createHandler();
-const MAX_BODY = 64 * 1024;
+const MAX_BODY = 64 * 1024, MAX_UPLOAD = 6 * 1024 * 1024; // загрузка картинок из админки — до 5 МБ
 
 function clientIp(req) {
   const forwarded = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
@@ -38,10 +38,10 @@ const server = http.createServer(async (req, res) => {
 
     let body;
     if (!['GET', 'HEAD'].includes(req.method)) {
-      const chunks = []; let size = 0;
+      const chunks = []; let size = 0, limit = path === '/api/admin/uploads' ? MAX_UPLOAD : MAX_BODY;
       for await (const chunk of req) {
         size += chunk.length;
-        if (size > MAX_BODY) { res.writeHead(413, { 'Content-Type': 'application/json' }); res.end('{"error":{"code":"BODY_TOO_LARGE"}}'); return; }
+        if (size > limit) { res.writeHead(413, { 'Content-Type': 'application/json' }); res.end('{"error":{"code":"BODY_TOO_LARGE"}}'); return; }
         chunks.push(chunk);
       }
       body = Buffer.concat(chunks);

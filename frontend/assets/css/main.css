@@ -1547,3 +1547,23 @@ input[readonly] { background: var(--surface-2); color: var(--ink-soft); }
 .care-items a { color: var(--gold-deep); text-decoration: underline; text-underline-offset: 2px; }
 .care-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; color: var(--champagne-gold); font-weight: 600; }
 .care-link .ico { width: 16px; height: 16px; }
+
+/* ---------- баннеры из админки ---------- */
+.promo-strip { background: #84661F; color: #FCF4E7; text-align: center; font-size: var(--fs-compact); padding: 7px 16px; position: relative; z-index: 5; }
+.promo-strip a { color: inherit; text-decoration: none; display: block; }
+.promo-strip b { text-decoration: underline; text-underline-offset: 3px; margin-left: 6px; }
+.hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .85s ease; display: block; color: inherit; text-decoration: none; pointer-events: none; }
+.hero-slide.is-active { opacity: 1; z-index: 2; pointer-events: auto; }
+.hero-slide picture, .hero-slide img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.hero-slide-copy { position: absolute; left: 6%; top: 50%; transform: translateY(-50%); max-width: min(46%, 520px); display: grid; gap: 14px; justify-items: start; }
+.hero-slide-copy h2 { margin: 0; font-size: clamp(22px, 3vw, 42px); line-height: 1.12; color: #1f1a15; }
+.hero-slide-copy p { margin: 0; color: #4b3f34; font-size: clamp(14px, 1.3vw, 17px); }
+.hero-banner.is-banner-slide .hero-inner { opacity: 0; pointer-events: none; }
+.hero-inner { transition: opacity .5s ease; }
+@media (max-width: 700px) { .hero-slide-copy { left: 6%; right: 6%; max-width: none; top: auto; bottom: 14%; transform: none; } }
+.category-banner { position: relative; display: block; border-radius: var(--r-m); overflow: hidden; margin-top: var(--space-4); color: inherit; text-decoration: none; background: var(--soft-panel); }
+.category-banner img { width: 100%; aspect-ratio: 4 / 1; object-fit: cover; display: block; }
+.category-banner-copy { position: absolute; left: 4%; top: 50%; transform: translateY(-50%); display: grid; gap: 6px; max-width: 50%; }
+.category-banner-copy b { font-size: clamp(18px, 2.2vw, 30px); }
+.category-banner-copy em { font-style: normal; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 700px) { .category-banner img { aspect-ratio: 3 / 2; } .category-banner-copy { max-width: 80%; top: auto; bottom: 10%; transform: none; } }
