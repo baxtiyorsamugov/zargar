@@ -1,7 +1,7 @@
 // SOFIZAR — баннеры и реклама (ТЗ 1): места на сайте, языки, даты показа, порядок; картинки загружаются из админки.
 import { fail, textField } from './security.mjs';
 
-export const SLOTS = ['hero', 'strip', 'category'];
+export const SLOTS = ['hero', 'strip', 'category', 'popup', 'listing'];
 const CATEGORIES = ['', 'rings', 'earrings', 'bracelets', 'chains', 'pendants'];
 const LANGS = ['uz', 'ru', 'en'];
 const json = (v, d) => { try { return JSON.parse(v); } catch { return d; } };

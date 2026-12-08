@@ -5,6 +5,8 @@ import { otpMessage, smsConfigured } from './sms.mjs';
 import { refreshOrderStatus } from './orders.mjs';
 import { stats } from './stats.mjs';
 import { listBanners, saveBanner, uploadImage, listUploads } from './banners.mjs';
+import { listProducts, saveFlags, catalogInfo } from './products.mjs';
+import { telegramConfigured } from './notify.mjs';
 
 export const ROLES = ['admin', 'operator', 'content'];
 const SESSION_TTL = 12 * 3600, IDLE = 30 * 60, PBKDF2_ITERATIONS = 100000; // 100k — предел Cloudflare Workers
@@ -265,6 +267,25 @@ async function clientDetail(env, id) {
     sum: orders.filter(o => !o.deleted && o.status !== 'cancelled').reduce((n, o) => n + o.total, 0) }, orders };
 }
 
+// ---------- состояние систем (только администратор) ----------
+async function systemStatus(request, env, now) {
+  const count = (sql, ...a) => env.DB.prepare(sql).bind(...a).first().then(r => r.n);
+  const tick = await env.DB.prepare("SELECT value FROM kv WHERE key='tick_at'").first();
+  const lastSent = await env.DB.prepare("SELECT MAX(updated_at) AS t FROM order_parts WHERE submitted=1").first();
+  return {
+    now,
+    catalog: await catalogInfo(request, env),
+    jobs: { lastRun: tick ? Number(tick.value) : null },
+    billing: { configured: !!env.ORDER_API_URL, waiting: await count("SELECT COUNT(*) AS n FROM order_parts WHERE submitted=0 AND status NOT IN ('cancelled','review')"),
+      errors: await count('SELECT COUNT(*) AS n FROM order_parts WHERE last_error IS NOT NULL'), lastAccepted: lastSent?.t || null },
+    sms: { configured: smsConfigured(env), pending: await count("SELECT COUNT(*) AS n FROM sms_outbox WHERE state IN ('pending','sending')"),
+      failed: await count("SELECT COUNT(*) AS n FROM sms_outbox WHERE state='failed'"), uncertain: await count("SELECT COUNT(*) AS n FROM sms_outbox WHERE state='uncertain'"),
+      sentToday: await count("SELECT COUNT(*) AS n FROM sms_outbox WHERE state='sent' AND sent_at>=?", now - (now + 5 * 3600) % 86400) },
+    telegram: { configured: telegramConfigured(env), pending: await count("SELECT COUNT(*) AS n FROM notify_outbox WHERE state='pending'"), failed: await count("SELECT COUNT(*) AS n FROM notify_outbox WHERE state='failed'") },
+    payments: { configured: false },
+  };
+}
+
 // ---------- маршрутизация /api/admin/* ----------
 export async function adminRoute(request, env, path, now, send, respond) {
   if (path === '/api/admin/login' && request.method === 'POST') {
@@ -328,7 +349,17 @@ export async function adminRoute(request, env, path, now, send, respond) {
     await audit(env, staff.id, 'image_uploaded', r.upload.path, { size: r.upload.size }, now);
     return respond(r, 201);
   }
+  // видимость товаров — администратор и контент-менеджер
+  if (path === '/api/admin/products' && request.method === 'GET') { allow(staff, 'admin', 'content'); return respond(await listProducts(request, env, url)); }
+  m = path.match(/^\/api\/admin\/products\/([0-9a-zA-Z-]{1,64})$/);
+  if (m && request.method === 'PUT') {
+    allow(staff, 'admin', 'content');
+    const body = await jsonBody(request), r = await saveFlags(request, env, m[1], body, staff.id, now);
+    await audit(env, staff.id, 'product_flags', r.product.article, { hidden: r.product.hidden, pinned: r.product.pinned, badge: r.product.badge }, now);
+    return respond(r);
+  }
   allow(staff, 'admin');
+  if (path === '/api/admin/system' && request.method === 'GET') return respond(await systemStatus(request, env, now));
   if (path === '/api/admin/stats' && request.method === 'GET') return respond(await stats(env, url, now));
   if (path === '/api/admin/clients' && request.method === 'GET') return respond(await listClients(env, url));
   m = path.match(/^\/api\/admin\/clients\/([0-9a-f-]{36})$/);

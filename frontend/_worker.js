@@ -274,6 +274,104 @@ async function updateProfile(env, user, body, now) {
   return publicUser(row);
 }
 
+// server/products.mjs
+var catalogCache;
+async function catalogProducts(request, env) {
+  if (catalogCache?.until > Date.now()) return catalogCache.list;
+  const res = await env.ASSETS.fetch(new Request(new URL("/data/catalog.json", request.url)));
+  if (!res.ok) fail("CATALOG_UNAVAILABLE", 503);
+  const body = await res.json();
+  const list = (body.products || []).map((p) => ({
+    id: String(p.id),
+    name: p.name,
+    article: p.article,
+    cat: p.cat,
+    image: p.image || "",
+    price: p.price,
+    inStock: !!p.inStock,
+    isNew: !!p.isNew,
+    isBestseller: !!p.isBestseller
+  }));
+  catalogCache = { list, until: Date.now() + 6e4, generatedAt: body.generated_at || null };
+  return list;
+}
+async function catalogInfo(request, env) {
+  await catalogProducts(request, env).catch(() => null);
+  return { generatedAt: catalogCache?.generatedAt || null, count: catalogCache?.list.length || 0 };
+}
+var view = (p, f) => ({ ...p, hidden: !!f?.hidden, pinned: !!f?.pinned, badge: f?.badge || "" });
+async function listProducts(request, env, url) {
+  const q = (url.searchParams.get("q") || "").trim().toLowerCase().slice(0, 60), only = url.searchParams.get("only");
+  const page = Math.max(0, Number.parseInt(url.searchParams.get("page") || "0", 10) || 0);
+  const { results } = await env.DB.prepare("SELECT * FROM product_flags").all();
+  const flags = new Map(results.map((r) => [r.product_id, r]));
+  let list = await catalogProducts(request, env);
+  if (only === "flagged") list = list.filter((p) => {
+    const f = flags.get(p.id);
+    return f && (f.hidden || f.pinned || f.badge);
+  });
+  if (q) list = list.filter((p) => String(p.article).toLowerCase().includes(q) || String(p.name).toLowerCase().includes(q));
+  return { products: list.slice(page * 50, page * 50 + 50).map((p) => view(p, flags.get(p.id))), total: list.length, more: list.length > page * 50 + 50, page };
+}
+async function saveFlags(request, env, id, body, staffId, now) {
+  const list = await catalogProducts(request, env), product = list.find((p) => p.id === id);
+  if (!product) fail("PRODUCT_NOT_FOUND", 404);
+  if (!["", "new", "popular"].includes(body.badge ?? "")) fail("BADGE_INVALID");
+  const hidden = body.hidden ? 1 : 0, pinned = body.pinned ? 1 : 0, badge = body.badge || "";
+  if (!hidden && !pinned && !badge) await env.DB.prepare("DELETE FROM product_flags WHERE product_id=?").bind(id).run();
+  else await env.DB.prepare(`INSERT INTO product_flags(product_id,hidden,pinned,badge,staff_id,updated_at) VALUES (?,?,?,?,?,?)
+    ON CONFLICT(product_id) DO UPDATE SET hidden=excluded.hidden,pinned=excluded.pinned,badge=excluded.badge,staff_id=excluded.staff_id,updated_at=excluded.updated_at`).bind(id, hidden, pinned, badge, staffId, now).run();
+  return { product: view(product, { hidden, pinned, badge }) };
+}
+async function overridesScript(env) {
+  const { results } = await env.DB.prepare("SELECT product_id,hidden,pinned,badge FROM product_flags").all();
+  const data = {
+    hidden: results.filter((r) => r.hidden).map((r) => r.product_id),
+    pinned: results.filter((r) => r.pinned).map((r) => r.product_id),
+    badges: Object.fromEntries(results.filter((r) => r.badge).map((r) => [r.product_id, r.badge]))
+  };
+  return "window.SZ_OVERRIDES=" + JSON.stringify(data).replace(/</g, "\\u003c") + ";";
+}
+async function hiddenAmong(env, ids) {
+  if (!ids.length) return [];
+  const { results } = await env.DB.prepare(`SELECT product_id FROM product_flags WHERE hidden=1 AND product_id IN (${ids.map(() => "?").join(",")})`).bind(...ids).all();
+  return results.map((r) => r.product_id);
+}
+
+// server/notify.mjs
+var notifyStmt = (env, channel, text, id, now) => env.DB.prepare(`INSERT OR IGNORE INTO notify_outbox(id,channel,text,created_at) VALUES (?,?,?,?)`).bind(id, channel, text, now);
+var telegramConfigured = (env) => !!(env.TELEGRAM_BOT_TOKEN && (env.TELEGRAM_ORDERS_CHAT || env.TELEGRAM_ALERTS_CHAT));
+var money = (n) => new Intl.NumberFormat("ru-RU").format(Math.round(n)) + " \u0441\u0443\u043C";
+var newOrderText = (number, total, receive, count, preorder) => `\u{1F6CD} \u041D\u043E\u0432\u044B\u0439 \u0437\u0430\u043A\u0430\u0437 ${number}
+${money(total)} \xB7 ${count} \u0448\u0442. \xB7 ${receive === "courier" ? "\u043A\u0443\u0440\u044C\u0435\u0440" : "\u0441\u0430\u043C\u043E\u0432\u044B\u0432\u043E\u0437"}${preorder ? " \xB7 \u0435\u0441\u0442\u044C \u043F\u0440\u0435\u0434\u0437\u0430\u043A\u0430\u0437" : ""}
+sofizar.uz/admin`;
+async function drainNotify(env, now) {
+  await env.DB.prepare("UPDATE notify_outbox SET state='expired' WHERE state='pending' AND created_at<?").bind(now - 6 * 3600).run();
+  if (!telegramConfigured(env)) return { skipped: true };
+  const { results } = await env.DB.prepare("SELECT * FROM notify_outbox WHERE state='pending' ORDER BY created_at LIMIT 20").all();
+  let sent = 0;
+  for (const row of results) {
+    const chat = row.channel === "orders" ? env.TELEGRAM_ORDERS_CHAT || env.TELEGRAM_ALERTS_CHAT : env.TELEGRAM_ALERTS_CHAT || env.TELEGRAM_ORDERS_CHAT;
+    let ok = false;
+    try {
+      const res = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: chat, text: row.text, disable_web_page_preview: true }),
+        signal: AbortSignal.timeout(1e4)
+      });
+      ok = res.ok;
+    } catch {
+      ok = false;
+    }
+    if (ok) {
+      sent++;
+      await env.DB.prepare("UPDATE notify_outbox SET state='sent',sent_at=? WHERE id=?").bind(now, row.id).run();
+    } else await env.DB.prepare("UPDATE notify_outbox SET attempts=attempts+1,state=CASE WHEN attempts>=4 THEN 'failed' ELSE 'pending' END WHERE id=?").bind(row.id).run();
+  }
+  return { sent };
+}
+
 // server/orders.mjs
 var CATEGORIES = /* @__PURE__ */ new Set(["rings", "earrings", "bracelets", "chains", "pendants"]);
 var METALS = /* @__PURE__ */ new Set(["yellow", "rose", "white"]);
@@ -283,15 +381,15 @@ function orderNumber(id, now) {
   return "SZ-" + new Date(now * 1e3).toISOString().slice(2, 10).replaceAll("-", "") + "-" + suffix;
 }
 var rank = { new: 0, prep: 1, ready: 2, way: 3, done: 4 };
-var catalogCache;
+var catalogCache2;
 async function catalog(request, env) {
-  if (catalogCache?.until > Date.now()) return catalogCache.products;
+  if (catalogCache2?.until > Date.now()) return catalogCache2.products;
   const response2 = await env.ASSETS.fetch(new Request(new URL("/data/catalog.json", request.url)));
   if (!response2.ok) fail("CATALOG_UNAVAILABLE", 503);
   const body = await response2.json();
   if (!Array.isArray(body.products)) fail("CATALOG_UNAVAILABLE", 503);
   const products = new Map(body.products.filter((p) => CATEGORIES.has(p.cat) && METALS.has(p.metal)).map((p) => [p.id, p]));
-  catalogCache = { products, until: Date.now() + 6e4 };
+  catalogCache2 = { products, until: Date.now() + 6e4 };
   return products;
 }
 function priceLines(lines, products) {
@@ -355,6 +453,7 @@ async function placeOrder(request, env, user, body, now) {
   const comment = textField(body.comment, 700, "ORDER_INVALID");
   const location = deliveryPoint(body.location);
   const lines = priceLines(body.items, await catalog(request, env));
+  if ((await hiddenAmong(env, [...new Set(lines.map((l) => String(l.id)))])).length) fail("STOCK_CHANGED", 409);
   const deliveryFee = 0;
   const total = lines.reduce((n, l) => n + l.price * l.qty, deliveryFee);
   if (!Number.isSafeInteger(total) || !Number.isFinite(body.expectedTotal) || Math.abs(Math.round(body.expectedTotal * 100) - total) > 1) fail("PRICE_CHANGED", 409);
@@ -382,6 +481,8 @@ async function placeOrder(request, env, user, body, now) {
   }
   statements.push(env.DB.prepare(`INSERT INTO order_history(id,order_id,kind,detail,created_at)
     SELECT ?,?,'created',?,? WHERE EXISTS(SELECT 1 FROM orders WHERE id=? AND request_hash=?)`).bind(id + ":h0", id, JSON.stringify({ status: "new", total }), now, id, digest));
+  statements.push(env.DB.prepare(`INSERT OR IGNORE INTO notify_outbox(id,channel,text,created_at)
+    SELECT ?,'orders',?,? WHERE EXISTS(SELECT 1 FROM orders WHERE id=?)`).bind(id + ":n", newOrderText(number, total / 100, body.receive, lines.reduce((n, l) => n + l.qty, 0), lines.some((l) => l.type === "preorder")), now, id));
   statements.push(env.DB.prepare(`INSERT INTO sms_outbox(id,order_id,phone,message,created_at)
     SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM orders WHERE id=?)`).bind(id + ":0", id, user.phone, orderMessage(number, "new", user.language), now, id));
   await env.DB.batch(statements);
@@ -498,7 +599,10 @@ async function tick(env, now, send, callBilling = billing) {
             if (STATUSES.includes(status)) await setPartStatus(env, part, status, version, now, !version);
           } else if ([400, 409, 422].includes(response2.status)) {
             const detail = response2.body == null ? null : JSON.stringify(response2.body).slice(0, 2e3);
-            await env.DB.prepare("UPDATE order_parts SET status='review',lease_until=0,last_error=?,error_detail=? WHERE id=?").bind("BILLING_" + response2.status, detail, part.id).run();
+            await env.DB.batch([
+              env.DB.prepare("UPDATE order_parts SET status='review',lease_until=0,last_error=?,error_detail=? WHERE id=?").bind("BILLING_" + response2.status, detail, part.id),
+              notifyStmt(env, "alerts", `\u26A0\uFE0F 1\u0421 \u043D\u0435 \u043F\u0440\u0438\u043D\u044F\u043B\u0430 \u0437\u0430\u043A\u0430\u0437 ${part.id} (\u043E\u0442\u0432\u0435\u0442 ${response2.status}). \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0432 sofizar.uz/admin \u2192 \xAB\u041F\u0440\u043E\u0431\u043B\u0435\u043C\u043D\u044B\u0435 \u0437\u0430\u043A\u0430\u0437\u044B\xBB.`, part.id + ":review:" + now, now)
+            ]);
             await refreshOrderStatus(env, part.order_id, now);
           } else throw new Error("BILLING_" + response2.status);
         } catch {
@@ -509,13 +613,16 @@ async function tick(env, now, send, callBilling = billing) {
     const { results: active } = await env.DB.prepare("SELECT id FROM orders WHERE status NOT IN ('done','cancelled') ORDER BY updated_at LIMIT 100").all();
     for (const order of active) await refreshOrderStatus(env, order.id, now);
     await drainSms(env, now, send);
+    await drainNotify(env, now).catch(() => null);
+    await env.DB.prepare("INSERT INTO kv(key,value,updated_at) VALUES (?,?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at").bind("tick_at", String(now), now).run();
     await env.DB.batch([
       env.DB.prepare("DELETE FROM sessions WHERE expires_at<?").bind(now),
       env.DB.prepare("DELETE FROM otp_challenges WHERE expires_at<?").bind(now - 3600),
       env.DB.prepare("DELETE FROM staff_sessions WHERE expires_at<?").bind(now),
       env.DB.prepare("DELETE FROM staff_challenges WHERE expires_at<?").bind(now - 3600),
       env.DB.prepare("DELETE FROM rate_limits WHERE expires_at<?").bind(now - 86400),
-      env.DB.prepare("DELETE FROM integration_events WHERE created_at<?").bind(now - 30 * 86400)
+      env.DB.prepare("DELETE FROM integration_events WHERE created_at<?").bind(now - 30 * 86400),
+      env.DB.prepare("DELETE FROM notify_outbox WHERE state<>'pending' AND created_at<?").bind(now - 30 * 86400)
     ]);
     return { ok: true };
   } finally {
@@ -619,7 +726,7 @@ async function stats(env, url, now) {
 }
 
 // server/banners.mjs
-var SLOTS = ["hero", "strip", "category"];
+var SLOTS = ["hero", "strip", "category", "popup", "listing"];
 var CATEGORIES2 = ["", "rings", "earrings", "bracelets", "chains", "pendants"];
 var LANGS = ["uz", "ru", "en"];
 var json2 = (v, d) => {
@@ -629,7 +736,7 @@ var json2 = (v, d) => {
     return d;
   }
 };
-var view = (b) => ({
+var view2 = (b) => ({
   id: b.id,
   slot: b.slot,
   category: b.category,
@@ -648,7 +755,7 @@ async function publicBanners(env, now) {
   const { results } = await env.DB.prepare(`SELECT * FROM banners WHERE deleted_at IS NULL AND active=1
     AND (starts_at IS NULL OR starts_at<=?) AND (ends_at IS NULL OR ends_at>?) ORDER BY slot, sort, created_at`).bind(now, now).all();
   return { banners: results.map((b) => {
-    const v = view(b);
+    const v = view2(b);
     delete v.active;
     delete v.startsAt;
     delete v.updatedAt;
@@ -657,7 +764,7 @@ async function publicBanners(env, now) {
 }
 async function listBanners(env) {
   const { results } = await env.DB.prepare("SELECT * FROM banners WHERE deleted_at IS NULL ORDER BY slot, sort, created_at").all();
-  return { banners: results.map(view) };
+  return { banners: results.map(view2) };
 }
 var imagePath = (v) => {
   const s = textField(v, 300, "BANNER_INVALID");
@@ -705,7 +812,7 @@ async function saveBanner(env, id, body, now) {
     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET slot=excluded.slot,category=excluded.category,content=excluded.content,langs=excluded.langs,
     link=excluded.link,image_desktop=excluded.image_desktop,image_mobile=excluded.image_mobile,starts_at=excluded.starts_at,ends_at=excluded.ends_at,
     active=excluded.active,sort=excluded.sort,updated_at=excluded.updated_at`).bind(bid, d.slot, d.category, JSON.stringify(d.content), JSON.stringify(d.langs), d.link, d.imageDesktop, d.imageMobile, d.startsAt, d.endsAt, d.active, d.sort, now, now).run();
-  return { banner: view(await env.DB.prepare("SELECT * FROM banners WHERE id=?").bind(bid).first()) };
+  return { banner: view2(await env.DB.prepare("SELECT * FROM banners WHERE id=?").bind(bid).first()) };
 }
 var SIGNATURES = [
   ["image/webp", (b) => b[0] === 82 && b[1] === 73 && b[2] === 70 && b[3] === 70 && b[8] === 87 && b[9] === 69 && b[10] === 66 && b[11] === 80, "webp"],
@@ -1042,6 +1149,31 @@ async function clientDetail(env, id) {
     sum: orders.filter((o) => !o.deleted && o.status !== "cancelled").reduce((n, o) => n + o.total, 0)
   }, orders };
 }
+async function systemStatus(request, env, now) {
+  const count = (sql, ...a) => env.DB.prepare(sql).bind(...a).first().then((r) => r.n);
+  const tick2 = await env.DB.prepare("SELECT value FROM kv WHERE key='tick_at'").first();
+  const lastSent = await env.DB.prepare("SELECT MAX(updated_at) AS t FROM order_parts WHERE submitted=1").first();
+  return {
+    now,
+    catalog: await catalogInfo(request, env),
+    jobs: { lastRun: tick2 ? Number(tick2.value) : null },
+    billing: {
+      configured: !!env.ORDER_API_URL,
+      waiting: await count("SELECT COUNT(*) AS n FROM order_parts WHERE submitted=0 AND status NOT IN ('cancelled','review')"),
+      errors: await count("SELECT COUNT(*) AS n FROM order_parts WHERE last_error IS NOT NULL"),
+      lastAccepted: lastSent?.t || null
+    },
+    sms: {
+      configured: smsConfigured(env),
+      pending: await count("SELECT COUNT(*) AS n FROM sms_outbox WHERE state IN ('pending','sending')"),
+      failed: await count("SELECT COUNT(*) AS n FROM sms_outbox WHERE state='failed'"),
+      uncertain: await count("SELECT COUNT(*) AS n FROM sms_outbox WHERE state='uncertain'"),
+      sentToday: await count("SELECT COUNT(*) AS n FROM sms_outbox WHERE state='sent' AND sent_at>=?", now - (now + 5 * 3600) % 86400)
+    },
+    telegram: { configured: telegramConfigured(env), pending: await count("SELECT COUNT(*) AS n FROM notify_outbox WHERE state='pending'"), failed: await count("SELECT COUNT(*) AS n FROM notify_outbox WHERE state='failed'") },
+    payments: { configured: false }
+  };
+}
 async function adminRoute(request, env, path, now, send, respond) {
   if (path === "/api/admin/login" && request.method === "POST") {
     requireOrigin(request);
@@ -1118,7 +1250,19 @@ async function adminRoute(request, env, path, now, send, respond) {
     await audit(env, staff.id, "image_uploaded", r.upload.path, { size: r.upload.size }, now);
     return respond(r, 201);
   }
+  if (path === "/api/admin/products" && request.method === "GET") {
+    allow(staff, "admin", "content");
+    return respond(await listProducts(request, env, url));
+  }
+  m = path.match(/^\/api\/admin\/products\/([0-9a-zA-Z-]{1,64})$/);
+  if (m && request.method === "PUT") {
+    allow(staff, "admin", "content");
+    const body = await jsonBody(request), r = await saveFlags(request, env, m[1], body, staff.id, now);
+    await audit(env, staff.id, "product_flags", r.product.article, { hidden: r.product.hidden, pinned: r.product.pinned, badge: r.product.badge }, now);
+    return respond(r);
+  }
   allow(staff, "admin");
+  if (path === "/api/admin/system" && request.method === "GET") return respond(await systemStatus(request, env, now));
   if (path === "/api/admin/stats" && request.method === "GET") return respond(await stats(env, url, now));
   if (path === "/api/admin/clients" && request.method === "GET") return respond(await listClients(env, url));
   m = path.match(/^\/api\/admin\/clients\/([0-9a-f-]{36})$/);
@@ -1173,6 +1317,7 @@ function createHandler({ send = sendSms, clock = () => Math.floor(Date.now() / 1
       }
       if (!["GET", "POST", "PUT"].includes(request.method)) fail("METHOD_NOT_ALLOWED", 405);
       if (path.startsWith("/api/admin/")) return await adminRoute(request, env, path, now, send, response);
+      if (path === "/api/catalog/overrides.js" && request.method === "GET") return new Response(await overridesScript(env), { headers: { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "public, max-age=60", "X-Content-Type-Options": "nosniff" } });
       if (path === "/api/banners" && request.method === "GET") return response(await publicBanners(env, now), 200, { "Cache-Control": "public, max-age=60", Vary: "Accept-Encoding" });
       if (path === "/api/stats/hit" && request.method === "POST") {
         requireOrigin(request);

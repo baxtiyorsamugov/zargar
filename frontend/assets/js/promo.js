@@ -68,11 +68,62 @@
       ${c.title || c.text ? `<div class="category-banner-copy">${c.title ? `<b>${esc(c.title)}</b>` : ""}${c.text ? `<span>${esc(c.text)}</span>` : ""}${c.button ? `<em>${esc(c.button)}</em>` : ""}</div>` : ""}
     </${b.link ? "a" : "div"}>`);
   }
-  onRoute((r) => { route = r; renderCategory(); });
-  onChange(() => { renderStrip(); renderCategory(); });
+  // баннер между карточками каталога: после 8-й карточки, при каждой перерисовке списка
+  let listingBanners = [];
+  function renderListing() {
+    const grid = $("#catGrid"); if (!grid) return;
+    const cat = route.startsWith("catalog-") ? route.slice(8) : "";
+    const b = listingBanners.filter(forLang).find((x) => x.category === cat) || listingBanners.filter(forLang).find((x) => !x.category);
+    const current = $("#listingBanner", grid);
+    if (!b) { current?.remove(); return; }
+    const cards = [...grid.children].filter((el) => el.id !== "listingBanner");
+    if (cards.length < 8) { current?.remove(); return; }
+    if (current && current.previousElementSibling === cards[7] && current.dataset.id === b.id && current.dataset.lang === state.lang) return;
+    current?.remove();
+    const c = b.content[state.lang] || {};
+    cards[7].insertAdjacentHTML("afterend", `<${b.link ? "a" : "div"} class="listing-banner" id="listingBanner" data-id="${esc(b.id)}" data-lang="${esc(state.lang)}"${linkAttrs(b)}>
+      <picture>${b.imageMobile ? `<source media="(max-width: 700px)" srcset="${esc(b.imageMobile)}">` : ""}<img src="${esc(b.imageDesktop)}" alt="${esc(c.title || "")}" loading="lazy" decoding="async"></picture>
+      ${c.title || c.text || c.button ? `<div class="listing-banner-copy">${c.title ? `<b>${esc(c.title)}</b>` : ""}${c.text ? `<span>${esc(c.text)}</span>` : ""}${c.button ? `<em>${esc(c.button)}</em>` : ""}</div>` : ""}
+    </${b.link ? "a" : "div"}>`);
+  }
+  let gridObserver = null;
+  function watchGrid() {
+    const grid = $("#catGrid"); if (!grid || gridObserver) return;
+    gridObserver = new MutationObserver(() => renderListing());
+    gridObserver.observe(grid, { childList: true });
+  }
+
+  // всплывающее окно: один раз за визит, через 5 секунд, не в корзине и не в кабинете
+  let popupBanners = [];
+  function showPopup() {
+    const page = document.body.dataset.page || $("main[data-page]")?.dataset.page || "";
+    if (["cart", "account"].includes(page)) return;
+    const b = popupBanners.find(forLang); if (!b) return;
+    const key = "sz-popup-" + b.id;
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch { return; }
+    const c = b.content[state.lang] || {};
+    const dlg = document.createElement("dialog");
+    dlg.className = "promo-popup";
+    dlg.setAttribute("aria-label", c.title || "SOFIZAR");
+    dlg.innerHTML = `<button type="button" class="promo-popup-close" aria-label="×">×</button>
+      <${b.link ? "a" : "div"} class="promo-popup-body"${linkAttrs(b)}>${b.imageDesktop ? `<picture>${b.imageMobile ? `<source media="(max-width: 700px)" srcset="${esc(b.imageMobile)}">` : ""}<img src="${esc(b.imageDesktop)}" alt=""></picture>` : ""}
+      ${c.title || c.text || c.button ? `<div class="promo-popup-copy">${c.title ? `<b>${esc(c.title)}</b>` : ""}${c.text ? `<span>${esc(c.text)}</span>` : ""}${c.button ? `<em class="btn btn-dark">${esc(c.button)}</em>` : ""}</div>` : ""}</${b.link ? "a" : "div"}>`;
+    document.body.append(dlg);
+    const close = () => { dlg.close(); dlg.remove(); };
+    dlg.querySelector(".promo-popup-close").addEventListener("click", close);
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); });
+    dlg.showModal();
+  }
+
+  onRoute((r) => { route = r; renderCategory(); renderListing(); });
+  onChange(() => { renderStrip(); renderCategory(); renderListing(); });
   SZ.banners.then((list) => {
     strips = list.filter((b) => b.slot === "strip");
     categoryBanners = list.filter((b) => b.slot === "category");
+    listingBanners = list.filter((b) => b.slot === "listing");
+    popupBanners = list.filter((b) => b.slot === "popup");
     renderStrip(); renderCategory();
+    if (listingBanners.length) { watchGrid(); renderListing(); }
+    if (popupBanners.length) setTimeout(showPopup, 5000);
   });
 })();
