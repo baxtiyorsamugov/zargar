@@ -1,5 +1,5 @@
 import { ApiError, fail, jsonBody, requireOrigin, hash, equal, cookieValue, sessionCookie } from './security.mjs';
-import { session, csrf, publicUser, requestCode, verifyCode, updateProfile, vipLogin } from './auth.mjs';
+import { session, csrf, publicUser, requestCode, verifyCode, updateProfile, vipLogin, loginMethod, passwordLogin, setPassword } from './auth.mjs';
 import { sendSms, smsConfigured } from './sms.mjs';
 import { placeOrder, publicOrder, setPartStatus } from './orders.mjs';
 import { tick, drainSms, billing } from './jobs.mjs';
@@ -45,6 +45,11 @@ export function createHandler({ send = sendSms, clock = () => Math.floor(Date.no
       if (path === '/api/stats/hit' && request.method === 'POST') { requireOrigin(request); return response(await recordHit(request, env, await jsonBody(request, 2000), now)); }
       if (request.method !== 'GET') requireOrigin(request);
       if (path === '/api/auth/request' && request.method === 'POST') return response(await requestCode(request, env, await jsonBody(request), now, send));
+      if (path === '/api/auth/check' && request.method === 'POST') return response(await loginMethod(request, env, await jsonBody(request), now));
+      if (path === '/api/auth/login' && request.method === 'POST') {
+        const result = await passwordLogin(request, env, await jsonBody(request), now);
+        return response(result.data, 200, { 'Set-Cookie': result.cookie });
+      }
       if (path === '/api/auth/vip' && request.method === 'POST') {
         const result = await vipLogin(request, env, await jsonBody(request), now, callBilling);
         return response(result.data, 200, { 'Set-Cookie': result.cookie });
@@ -60,6 +65,7 @@ export function createHandler({ send = sendSms, clock = () => Math.floor(Date.no
         await env.DB.prepare('DELETE FROM sessions WHERE token_hash=?').bind(await hash(cookieValue(request))).run();
         return response({ ok: true }, 200, { 'Set-Cookie': sessionCookie(request, '', 0) });
       }
+      if (path === '/api/auth/password' && request.method === 'POST') return response(await setPassword(request, env, user, await jsonBody(request), now));
       if (path === '/api/profile' && request.method === 'PUT') return response({ user: await updateProfile(env, user, await jsonBody(request), now) });
       if (path === '/api/orders' && request.method === 'GET') {
         const { results } = await env.DB.prepare('SELECT * FROM orders WHERE user_id=? ORDER BY created_at DESC LIMIT 100').bind(user.id).all();

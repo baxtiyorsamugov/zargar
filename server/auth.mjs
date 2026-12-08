@@ -1,10 +1,11 @@
 import { ApiError, cookieValue, fail, hash, hmac, equal, otp, token, rate, normalizePhone, languages, profileData, sessionCookie, textField } from './security.mjs';
 import { otpMessage, smsConfigured } from './sms.mjs';
+import { hashPassword, checkPassword } from './passwords.mjs';
 export const publicUser = row => ({ id: row.id, phone: row.phone, first: row.first_name, last: row.last_name, email: row.email,
-  bday: row.birthday, lang: row.language, onboardingCompleted: !!row.onboarding_completed, addresses: JSON.parse(row.addresses), vip: !!row.vip_counterparty_id });
+  bday: row.birthday, lang: row.language, onboardingCompleted: !!row.onboarding_completed, addresses: JSON.parse(row.addresses), vip: !!row.vip_counterparty_id, hasPassword: !!row.password_hash });
 export async function session(request, env, now, required = true) {
   const raw = cookieValue(request);
-  const row = raw && /^[a-f0-9]{64}$/.test(raw) ? await env.DB.prepare(`SELECT users.*, sessions.csrf, sessions.token_hash FROM sessions
+  const row = raw && /^[a-f0-9]{64}$/.test(raw) ? await env.DB.prepare(`SELECT users.*, sessions.csrf, sessions.token_hash, sessions.via AS session_via, sessions.created_at AS session_at FROM sessions
     JOIN users ON users.id=sessions.user_id WHERE token_hash=? AND expires_at>?`).bind(await hash(raw), now).first() : null;
   if (!row && required) fail('AUTH_REQUIRED', 401);
   return row || null;
@@ -55,20 +56,60 @@ export async function verifyCode(request, env, body, now) {
   const consumed = await env.DB.prepare('UPDATE otp_challenges SET consumed_at=? WHERE id=? AND consumed_at IS NULL RETURNING id').bind(now, row.id).first();
   if (!consumed) fail('CODE_EXPIRED');
   const lang = languages.has(body.lang) ? body.lang : 'uz';
-  return startSession(request, env, row.phone, lang, now);
+  return startSession(request, env, row.phone, lang, now, null, 'sms');
 }
 // Пользователь по телефону (создаётся при первом входе) и новая сессия; прежняя сессия браузера закрывается.
-async function startSession(request, env, phone, lang, now, vipId) {
+async function startSession(request, env, phone, lang, now, vipId, via) {
   const inserted = await env.DB.prepare(`INSERT INTO users(id,phone,language,created_at,updated_at) VALUES (?,?,?,?,?)
     ON CONFLICT(phone) DO NOTHING`).bind(crypto.randomUUID(), phone, lang, now, now).run();
   if (vipId) await env.DB.prepare('UPDATE users SET vip_counterparty_id=?,updated_at=? WHERE phone=?').bind(vipId, now, phone).run();
   const user = await env.DB.prepare('SELECT * FROM users WHERE phone=?').bind(phone).first();
   const raw = token(), tokenHash = await hash(raw), csrfToken = token();
-  const statements = [env.DB.prepare('INSERT INTO sessions(token_hash,user_id,csrf,expires_at,created_at) VALUES (?,?,?,?,?)').bind(tokenHash, user.id, csrfToken, now + 2592000, now)];
+  const statements = [env.DB.prepare('INSERT INTO sessions(token_hash,user_id,csrf,expires_at,created_at,via) VALUES (?,?,?,?,?,?)').bind(tokenHash, user.id, csrfToken, now + 2592000, now, via || null)];
   const previous = cookieValue(request);
   if (previous) statements.push(env.DB.prepare('DELETE FROM sessions WHERE token_hash=?').bind(await hash(previous)));
   await env.DB.batch(statements);
   return { data: { user: publicUser(user), csrf: csrfToken, isNew: inserted.meta.changes === 1 }, cookie: sessionCookie(request, raw) };
+}
+
+// ---------- Покупатели: телефон + пароль ----------
+// Первый вход и «забыли пароль» — по SMS (requestCode/verifyCode), после SMS покупатель задаёт пароль,
+// дальше входит по номеру и паролю без SMS.
+const ipKey = async (request, env) => hmac(env.AUTH_SECRET, request.headers.get('cf-connecting-ip') || 'local');
+// Какой способ входа показать для номера: пароль или SMS
+export async function loginMethod(request, env, body, now) {
+  await rate(env.DB, 'check:' + await ipKey(request, env), 30, 600, now);
+  const phone = normalizePhone(body.phone);
+  const row = await env.DB.prepare('SELECT password_hash FROM users WHERE phone=?').bind(phone).first();
+  return { phone, method: row?.password_hash ? 'password' : 'sms' };
+}
+export async function passwordLogin(request, env, body, now) {
+  await rate(env.DB, 'pw-ip:' + await ipKey(request, env), 30, 600, now);
+  const phone = normalizePhone(body.phone);
+  // 5 попыток на номер за 15 минут, потом — подождать или войти по SMS
+  await rate(env.DB, 'pw-phone:' + await hmac(env.AUTH_SECRET, phone), 5, 900, now);
+  const row = await env.DB.prepare('SELECT password_hash FROM users WHERE phone=?').bind(phone).first();
+  if (!row?.password_hash || !await checkPassword(body.password, row.password_hash)) fail('PASSWORD_INVALID', 401);
+  const lang = languages.has(body.lang) ? body.lang : 'uz';
+  return startSession(request, env, phone, lang, now, null, 'password');
+}
+// Задать или сменить пароль. Без старого пароля — только если пароля ещё нет или вход был по SMS не больше 15 минут назад.
+export async function setPassword(request, env, user, body, now) {
+  const fresh = user.session_via === 'sms' && now - Number(user.session_at) <= 900;
+  if (user.password_hash && !fresh) {
+    await rate(env.DB, 'pw-change:' + user.id, 5, 900, now);
+    if (!await checkPassword(body.current, user.password_hash)) fail('PASSWORD_INVALID', 401);
+  }
+  const password = body.password;
+  if (typeof password !== 'string' || password.length < 8 || password.length > 128 || !/\D/.test(password) && password.length < 12) fail('PASSWORD_WEAK');
+  if (password.replace(/\D/g, '') === user.phone.replace(/\D/g, '').slice(-password.length) && /^\d+$/.test(password)) fail('PASSWORD_WEAK');
+  await env.DB.batch([
+    env.DB.prepare('UPDATE users SET password_hash=?,password_set_at=?,updated_at=? WHERE id=?').bind(await hashPassword(password), now, now, user.id),
+    // остальные сессии этого покупателя закрываются: новый пароль — новый вход на других устройствах
+    env.DB.prepare('DELETE FROM sessions WHERE user_id=? AND token_hash<>?').bind(user.id, user.token_hash),
+    env.DB.prepare("UPDATE sessions SET via='password' WHERE token_hash=?").bind(user.token_hash),
+  ]);
+  return { user: publicUser({ ...user, password_hash: 'set' }) };
 }
 
 // ---------- VIP-клиенты 1С: вход по логину и паролю из GET /v2/vip-clients ----------
@@ -90,7 +131,7 @@ export async function vipLogin(request, env, body, now, callBilling) {
   let phone;
   try { phone = normalizePhone(client.phone); } catch { fail('VIP_NO_PHONE', 422); }
   const lang = languages.has(body.lang) ? body.lang : 'uz';
-  return startSession(request, env, phone, lang, now, client.counterparty_id);
+  return startSession(request, env, phone, lang, now, client.counterparty_id, 'vip');
 }
 // Раз в час: клиента, которого нет в списке 1С, больше нет среди VIP — снимаем отметку и закрываем его сессии.
 export async function syncVip(env, now, callBilling) {
