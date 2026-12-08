@@ -156,7 +156,9 @@ function partView(part) {
   const payload = json(part.payload, {});
   return { id: part.id, type: payload.order_type, status: part.status, submitted: !!part.submitted, attempts: part.attempts,
     error: part.last_error || null, errorDetail: part.error_detail ? json(part.error_detail, part.error_detail) : null,
-    nextAttempt: part.next_attempt, delivery: payload.delivery || {}, payment: payload.payment || {} };
+    nextAttempt: part.next_attempt, delivery: payload.delivery || {}, payment: payload.payment || {},
+    billingStatus: part.billing_status || null, documentNumber: part.document_number || null, billingMessage: part.billing_message || null,
+    vip: !!payload.vip_counterparty_id, test: !!payload.is_test };
 }
 async function orderDetail(env, id) {
   const order = await env.DB.prepare(`SELECT orders.*, (${PROBLEM}) AS problem FROM orders WHERE id=?`).bind(id).first();
@@ -257,7 +259,7 @@ async function listClients(env, url) {
   return { clients: results.slice(0, 50).map(clientView), more: results.length > 50, page };
 }
 const clientView = u => ({ id: u.id, phone: u.phone, name: `${u.first_name} ${u.last_name}`.trim(), email: u.email, birthday: u.birthday, language: u.language,
-  createdAt: u.created_at, orders: u.order_count ?? undefined, sum: u.order_sum != null ? u.order_sum / 100 : undefined, lastOrder: u.last_order ?? undefined });
+  vip: !!u.vip_counterparty_id, createdAt: u.created_at, orders: u.order_count ?? undefined, sum: u.order_sum != null ? u.order_sum / 100 : undefined, lastOrder: u.last_order ?? undefined });
 async function clientDetail(env, id) {
   const user = await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(id).first();
   if (!user) fail('CLIENT_NOT_FOUND', 404);

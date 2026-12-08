@@ -1,7 +1,7 @@
 import { ApiError, cookieValue, fail, hash, hmac, equal, otp, token, rate, normalizePhone, languages, profileData, sessionCookie, textField } from './security.mjs';
 import { otpMessage, smsConfigured } from './sms.mjs';
 export const publicUser = row => ({ id: row.id, phone: row.phone, first: row.first_name, last: row.last_name, email: row.email,
-  bday: row.birthday, lang: row.language, onboardingCompleted: !!row.onboarding_completed, addresses: JSON.parse(row.addresses) });
+  bday: row.birthday, lang: row.language, onboardingCompleted: !!row.onboarding_completed, addresses: JSON.parse(row.addresses), vip: !!row.vip_counterparty_id });
 export async function session(request, env, now, required = true) {
   const raw = cookieValue(request);
   const row = raw && /^[a-f0-9]{64}$/.test(raw) ? await env.DB.prepare(`SELECT users.*, sessions.csrf, sessions.token_hash FROM sessions
@@ -55,15 +55,58 @@ export async function verifyCode(request, env, body, now) {
   const consumed = await env.DB.prepare('UPDATE otp_challenges SET consumed_at=? WHERE id=? AND consumed_at IS NULL RETURNING id').bind(now, row.id).first();
   if (!consumed) fail('CODE_EXPIRED');
   const lang = languages.has(body.lang) ? body.lang : 'uz';
+  return startSession(request, env, row.phone, lang, now);
+}
+// Пользователь по телефону (создаётся при первом входе) и новая сессия; прежняя сессия браузера закрывается.
+async function startSession(request, env, phone, lang, now, vipId) {
   const inserted = await env.DB.prepare(`INSERT INTO users(id,phone,language,created_at,updated_at) VALUES (?,?,?,?,?)
-    ON CONFLICT(phone) DO NOTHING`).bind(crypto.randomUUID(), row.phone, lang, now, now).run();
-  const user = await env.DB.prepare('SELECT * FROM users WHERE phone=?').bind(row.phone).first();
+    ON CONFLICT(phone) DO NOTHING`).bind(crypto.randomUUID(), phone, lang, now, now).run();
+  if (vipId) await env.DB.prepare('UPDATE users SET vip_counterparty_id=?,updated_at=? WHERE phone=?').bind(vipId, now, phone).run();
+  const user = await env.DB.prepare('SELECT * FROM users WHERE phone=?').bind(phone).first();
   const raw = token(), tokenHash = await hash(raw), csrfToken = token();
   const statements = [env.DB.prepare('INSERT INTO sessions(token_hash,user_id,csrf,expires_at,created_at) VALUES (?,?,?,?,?)').bind(tokenHash, user.id, csrfToken, now + 2592000, now)];
   const previous = cookieValue(request);
   if (previous) statements.push(env.DB.prepare('DELETE FROM sessions WHERE token_hash=?').bind(await hash(previous)));
   await env.DB.batch(statements);
   return { data: { user: publicUser(user), csrf: csrfToken, isNew: inserted.meta.changes === 1 }, cookie: sessionCookie(request, raw) };
+}
+
+// ---------- VIP-клиенты 1С: вход по логину и паролю из GET /v2/vip-clients ----------
+// Пароли сайт не хранит: при каждом входе спрашивает 1С. Телефон берётся из 1С — на него идут SMS о заказах.
+export async function vipLogin(request, env, body, now, callBilling) {
+  const ip = request.headers.get('cf-connecting-ip') || 'local';
+  await rate(env.DB, 'vip-ip:' + await hmac(env.AUTH_SECRET, ip), 20, 600, now);
+  const login = textField(body.login, 100, 'VIP_INVALID'), password = typeof body.password === 'string' ? body.password : '';
+  if (!login || !password || password.length > 200) fail('VIP_INVALID', 401);
+  await rate(env.DB, 'vip-login:' + await hmac(env.AUTH_SECRET, login.toLowerCase()), 5, 900, now);
+  let response;
+  try { response = await callBilling(env, '/vip-clients?login=' + encodeURIComponent(login)); }
+  catch { fail('VIP_UNAVAILABLE', 503); }
+  if (response.status !== 200 || !Array.isArray(response.body?.items)) fail('VIP_UNAVAILABLE', 503);
+  const client = response.body.items.find(c => String(c.login || '').toLowerCase() === login.toLowerCase());
+  // сравнение хэшей — за одинаковое время, независимо от того, где не совпало
+  const ok = equal(await hash('vip:' + (client ? String(client.password ?? '') : token())), await hash('vip:' + password));
+  if (!client || !ok || !/^[0-9a-f-]{36}$/i.test(client.counterparty_id || '')) fail('VIP_INVALID', 401);
+  let phone;
+  try { phone = normalizePhone(client.phone); } catch { fail('VIP_NO_PHONE', 422); }
+  const lang = languages.has(body.lang) ? body.lang : 'uz';
+  return startSession(request, env, phone, lang, now, client.counterparty_id);
+}
+// Раз в час: клиента, которого нет в списке 1С, больше нет среди VIP — снимаем отметку и закрываем его сессии.
+export async function syncVip(env, now, callBilling) {
+  const last = await env.DB.prepare("SELECT value FROM kv WHERE key='vip_sync_at'").first();
+  if (last && now - Number(last.value) < 3600) return;
+  await env.DB.prepare("INSERT INTO kv(key,value,updated_at) VALUES ('vip_sync_at',?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at").bind(String(now), now).run();
+  const { n } = await env.DB.prepare('SELECT COUNT(*) AS n FROM users WHERE vip_counterparty_id IS NOT NULL').first();
+  if (!n) return;
+  const response = await callBilling(env, '/vip-clients');
+  if (response.status !== 200 || !Array.isArray(response.body?.items)) return; // 1С недоступна — ничего не трогаем
+  const ids = JSON.stringify(response.body.items.map(c => String(c.counterparty_id || '').toLowerCase()).filter(Boolean));
+  const gone = `SELECT id FROM users WHERE vip_counterparty_id IS NOT NULL AND lower(vip_counterparty_id) NOT IN (SELECT value FROM json_each(?))`;
+  await env.DB.batch([
+    env.DB.prepare(`DELETE FROM sessions WHERE user_id IN (${gone})`).bind(ids),
+    env.DB.prepare(`UPDATE users SET vip_counterparty_id=NULL,updated_at=? WHERE id IN (${gone})`).bind(now, ids),
+  ]);
 }
 export async function updateProfile(env, user, body, now) {
   const p = profileData(body);

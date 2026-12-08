@@ -1,6 +1,10 @@
 import { fail, token } from './security.mjs';
 import { refreshOrderStatus, setPartStatus, STATUSES } from './orders.mjs';
 import { drainNotify, notifyStmt } from './notify.mjs';
+import { syncVip } from './auth.mjs';
+// Статусы заказа API 1С v2 → статусы сайта. returned (возврат) не меняет статус сайта: виден в админке.
+export const BILLING_STATUS = { accepted: 'new', awaiting_payment: 'new', paid: 'new', created: 'prep', assembling: 'prep',
+  ready_for_pickup: 'ready', in_delivery: 'way', completed: 'done', cancelled: 'cancelled', rejected: 'review' };
 export async function billing(env, path, body) {
   const base = env.ORDER_API_URL?.replace(/\/+$/, '');
   if (!base || !env.ORDER_API_USER || !env.ORDER_API_PASSWORD || !env.ORDER_API_TOKEN) fail('BILLING_UNAVAILABLE', 503);
@@ -50,12 +54,24 @@ export async function tick(env, now, send, callBilling = billing) {
           const response = await callBilling(env, '/orders' + (part.submitted ? '/' + encodeURIComponent(part.id) : ''), part.submitted ? undefined : JSON.parse(part.payload));
           if ([200, 201].includes(response.status)) {
             await env.DB.prepare('UPDATE order_parts SET submitted=1,attempts=0,next_attempt=?,lease_until=0,last_error=NULL WHERE id=?').bind(now + 120, part.id).run();
-            const raw = response.body?.status ?? response.body?.data?.status;
+            const data = response.body?.data ?? response.body ?? {};
+            const raw = data.status;
+            // номер документа приходит со статусом created и дальше сохраняется в заказе Billing
+            await env.DB.prepare('UPDATE order_parts SET billing_status=?,document_number=COALESCE(?,document_number),billing_message=? WHERE id=?')
+              .bind(typeof raw === 'string' ? raw.slice(0, 40) : null, typeof data.document_number === 'string' ? data.document_number.slice(0, 60) : null,
+                typeof data.message === 'string' ? data.message.slice(0, 500) : null, part.id).run();
             let mapping = {}; try { mapping = JSON.parse(env.BILLING_STATUS_MAP || '{}'); } catch { /* Unknown statuses stay unchanged. */ }
-            const status = mapping[raw] || raw;
-            // Monotonic provider version; polling without it still refuses backwards transitions.
-            const version = Number(response.body?.version ?? response.body?.data?.version);
-            if (STATUSES.includes(status)) await setPartStatus(env, part, status, version, now, !version);
+            const status = mapping[raw] || BILLING_STATUS[raw] || raw;
+            if (status === 'review') {
+              // rejected: учётная база не приняла заказ, причина — в message
+              await env.DB.batch([
+                env.DB.prepare("UPDATE order_parts SET status='review',last_error=?,error_detail=? WHERE id=? AND status<>'review'").bind('BILLING_REJECTED', JSON.stringify({ status: raw, message: data.message ?? null }).slice(0, 2000), part.id),
+                notifyStmt(env, 'alerts', `⚠️ 1С отклонила заказ ${part.id}${data.message ? ': ' + String(data.message).slice(0, 200) : ''}. Проверьте в sofizar.uz/admin → «Проблемные заказы».`, part.id + ':rejected', now),
+              ]);
+              await refreshOrderStatus(env, part.order_id, now);
+            // В v2 version — версия данных заказа (растёт при PATCH), а не статуса: статус сверяем без неё,
+            // назад по цепочке он всё равно не откатится.
+            } else if (STATUSES.includes(status)) await setPartStatus(env, part, status, 0, now, true);
           } else if ([400, 409, 422].includes(response.status)) {
             // ответ 1С сохраняем для админки (какой позиции не хватает и т.п.), без данных клиента
             const detail = response.body == null ? null : JSON.stringify(response.body).slice(0, 2000);
@@ -72,6 +88,7 @@ export async function tick(env, now, send, callBilling = billing) {
         }
       }
     }
+    if (env.ORDER_API_URL) await syncVip(env, now, callBilling).catch(() => null);
     // Repair a transition interrupted between the provider update and aggregate/outbox update.
     const { results: active } = await env.DB.prepare("SELECT id FROM orders WHERE status NOT IN ('done','cancelled') ORDER BY updated_at LIMIT 100").all();
     for (const order of active) await refreshOrderStatus(env, order.id, now);

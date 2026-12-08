@@ -13,6 +13,14 @@ export function orderNumber(id, now) {
 }
 const rank = { new: 0, prep: 1, ready: 2, way: 3, done: 4 };
 let catalogCache;
+// Размерный ряд товара из 1С (size_min…size_max в /v2/products): размеры, на которые изделие можно заказать,
+// шаг 0,5 (18, 18.5, …). От наличия не зависит; что есть в наличии — в sizes (из /v2/stock).
+export function rangeSizes(range) {
+  if (!Array.isArray(range) || range.length !== 2) return [];
+  const [min, max] = range.map(Number);
+  if (!(min > 0) || !(max >= min) || max - min > 30) return [];
+  return Array.from({ length: Math.floor((max - min) * 2 + 1e-9) + 1 }, (_, i) => Math.round((min + i / 2) * 100) / 100);
+}
 async function catalog(request, env) {
   if (catalogCache?.until > Date.now()) return catalogCache.products;
   const response = await env.ASSETS.fetch(new Request(new URL('/data/catalog.json', request.url)));
@@ -31,9 +39,12 @@ export function priceLines(lines, products) {
     if (!p || !Number.isInteger(qty) || qty < 1 || qty > 10 || !['stock', 'preorder'].includes(line.type)) fail('CART_INVALID');
     const size = line.size == null ? null : Number(line.size);
     const s = p.sizes?.find(s => Number(s.value) === size);
-    const sizeFromComment = !p.sizes?.length && p.cat === 'rings';
-    if (p.sizes?.length && !s || sizeFromComment && !(size >= 15 && size <= 22 && size * 2 % 1 === 0)) fail('SIZE_INVALID');
-    if (!p.sizes?.length && !sizeFromComment && size !== null) fail('SIZE_INVALID');
+    const range = rangeSizes(p.sizeRange), inRange = size !== null && range.includes(size);
+    const sized = !!p.sizes?.length || range.length > 0;
+    // кольцо без размеров и без размерного ряда в 1С: размер уходит комментарием
+    const sizeFromComment = !sized && p.cat === 'rings';
+    if (sized && !s && !inRange || sizeFromComment && !(size >= 15 && size <= 22 && size * 2 % 1 === 0)) fail('SIZE_INVALID');
+    if (!sized && !sizeFromComment && size !== null) fail('SIZE_INVALID');
     const v = (s?.variants || p.variants || []).find(v => Number(v.weight) === Number(line.weight));
     const key = [p.id, size, line.type, line.weight].join('|');
     const quantity = (quantities.get(key) || 0) + qty;
@@ -42,7 +53,7 @@ export function priceLines(lines, products) {
     const price = Math.round(Number(line.type === 'stock' ? v.price : p.preorderPrice) * 100);
     if (!Number.isSafeInteger(price) || price <= 0) fail('PRICE_CHANGED', 409);
     return { id: p.id, name: `${p.name} ${p.article}`.trim(), article: p.article, image: p.image || 'assets/img/sofizar/monogram.webp',
-      size, sizeId: s?.size_id || '', sizeFromComment, type: line.type, weight: line.type === 'stock' ? v.weight : null, qty, price };
+      size, sizeId: s?.size_id || '', sizeNum: !s?.size_id && inRange ? size : null, sizeFromComment, type: line.type, weight: line.type === 'stock' ? v.weight : null, qty, price };
   });
 }
 export const publicOrder = row => ({ id: row.id, number: row.number, date: new Date(row.created_at * 1000).toISOString(),
@@ -76,9 +87,14 @@ export async function placeOrder(request, env, user, body, now) {
     if (!group.length) continue;
     const partId = number + (type === 'stock' ? '-S' : '-P');
     const payload = { order_id: partId, order_type: type, currency: 'UZS', customer,
-      items: group.map(l => ({ item_id: l.id, size_id: l.sizeId, quantity: l.qty, price: l.price / 100, ...(type === 'stock' ? { weight: l.weight } : {}) })),
+      // заказ VIP-клиента 1С: контрагент из GET /v2/vip-clients
+      ...(user.vip_counterparty_id ? { vip_counterparty_id: user.vip_counterparty_id } : {}),
+      // тестовый режим: заказ не уходит в учётную базу и не держит остаток
+      ...(env.BILLING_TEST_ORDERS === '1' ? { is_test: true } : {}),
+      // размер: size_id из /v2/stock, а размер из ряда, которого нет в /v2/stock, — числом size (только предзаказ)
+      items: group.map(l => ({ item_id: l.id, ...(l.sizeNum != null ? { size: l.sizeNum } : { size_id: l.sizeId }), quantity: l.qty, price: l.price / 100, ...(type === 'stock' ? { weight: l.weight } : {}) })),
       total: group.reduce((n, l) => n + l.price * l.qty, 0) / 100,
-      delivery: { method: body.receive, ...(body.receive === 'courier' ? { address, ...(location ? { comment: mapComment(location) } : {}) } : {}) },
+      delivery: { method: body.receive, ...(body.receive === 'courier' ? { address, ...(location ? { location: { lat: location.lat, lon: location.lng }, comment: mapComment(location) } : {}) } : {}) },
       payment: { method: 'cash', status: 'unpaid' },
       comment: [comment, ...group.filter(l => l.sizeFromComment).map(l => `${l.article}: размер ${l.size}`)].filter(Boolean).join('; ').slice(0, 1000) };
     statements.push(env.DB.prepare(`INSERT INTO order_parts(id,order_id,payload,updated_at)

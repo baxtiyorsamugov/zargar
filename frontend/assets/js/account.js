@@ -50,7 +50,7 @@
     $('#accountLoading', root).hidden = true; $('#accountLogin', root).hidden = !!p; $('#accountLayout', root).hidden = !p;
     $('#hello', root).textContent = p?.first ? t('hello', p.first) : t('guestAccount');
     if (!p) return;
-    $('#accName', root).textContent = `${p.first} ${p.last}`.trim() || t('customer'); $('#accPhone', root).textContent = p.phone;
+    $('#accName', root).textContent = `${p.first} ${p.last}`.trim() || t('customer'); $('#accPhone', root).textContent = p.phone + (p.vip ? ' · ' + t('vipBadge') : '');
     $('#avatar', root).textContent = ((p.first[0] || '') + (p.last[0] || '')).toUpperCase() || '•';
     $('#stBonus', root).textContent = '0'; $('#bonusBig', root).textContent = '0'; $('#bonusBar', root).style.width = '0%';
     $('#bonusNext', root).textContent = ''; $('#ledger', root).innerHTML = `<li class="muted-empty">${t('bonusUnavailable')}</li>`;

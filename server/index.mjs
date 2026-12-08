@@ -1,5 +1,5 @@
 import { ApiError, fail, jsonBody, requireOrigin, hash, equal, cookieValue, sessionCookie } from './security.mjs';
-import { session, csrf, publicUser, requestCode, verifyCode, updateProfile } from './auth.mjs';
+import { session, csrf, publicUser, requestCode, verifyCode, updateProfile, vipLogin } from './auth.mjs';
 import { sendSms, smsConfigured } from './sms.mjs';
 import { placeOrder, publicOrder, setPartStatus } from './orders.mjs';
 import { tick, drainSms, billing } from './jobs.mjs';
@@ -19,7 +19,7 @@ export function createHandler({ send = sendSms, clock = () => Math.floor(Date.no
     const url = new URL(request.url), path = url.pathname.replace(/\/$/, ''), now = clock();
     if (!path.startsWith('/api/')) return env.ASSETS.fetch(request);
     try {
-      if (path === '/api/config' && request.method === 'GET') return response({ smsEnabled: !!env.DB && env.AUTH_SECRET?.length >= 32 && smsConfigured(env), turnstileSiteKey: env.TURNSTILE_SITE_KEY || '' });
+      if (path === '/api/config' && request.method === 'GET') return response({ smsEnabled: !!env.DB && env.AUTH_SECRET?.length >= 32 && smsConfigured(env), turnstileSiteKey: env.TURNSTILE_SITE_KEY || '', vipEnabled: !!env.ORDER_API_URL });
       if (!env.DB || !env.AUTH_SECRET || env.AUTH_SECRET.length < 32) fail('SERVICE_UNAVAILABLE', 503);
       if (path === '/api/internal/tick' && request.method === 'POST') {
         integrationAuth(request, env.JOB_SECRET);
@@ -45,6 +45,10 @@ export function createHandler({ send = sendSms, clock = () => Math.floor(Date.no
       if (path === '/api/stats/hit' && request.method === 'POST') { requireOrigin(request); return response(await recordHit(request, env, await jsonBody(request, 2000), now)); }
       if (request.method !== 'GET') requireOrigin(request);
       if (path === '/api/auth/request' && request.method === 'POST') return response(await requestCode(request, env, await jsonBody(request), now, send));
+      if (path === '/api/auth/vip' && request.method === 'POST') {
+        const result = await vipLogin(request, env, await jsonBody(request), now, callBilling);
+        return response(result.data, 200, { 'Set-Cookie': result.cookie });
+      }
       if (path === '/api/auth/verify' && request.method === 'POST') {
         const result = await verifyCode(request, env, await jsonBody(request), now);
         return response(result.data, 200, { 'Set-Cookie': result.cookie });
