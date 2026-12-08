@@ -15,8 +15,10 @@ export async function harness() {
   } else {
     mf = new Miniflare(convertV4MiniflareOptions({ modules: true, script: 'export default { fetch() { return new Response("test"); } };', compatibilityDate: '2026-11-01', d1Databases: ['DB'] }));
     DB = await mf.getD1Database('DB');
-    const schema = await readFile(new URL('../../server/migrations/0001.sql', import.meta.url), 'utf8');
-    for (const sql of schema.split(';').filter(s => s.trim())) await DB.prepare(sql).run();
+    for (const file of ['0001.sql', '0002.sql']) {
+      const schema = await readFile(new URL('../../server/migrations/' + file, import.meta.url), 'utf8');
+      for (const sql of schema.split(';').filter(s => s.trim() && !/^\s*(--[^\n]*\n\s*)*$/.test(s))) await DB.prepare(sql).run();
+    }
   }
   let now = 1800000000, smsError = null;
   const messages = [], billingCalls = [];

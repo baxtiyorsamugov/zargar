@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SOFIZAR — админ-панель</title>
+  <link rel="icon" href="../assets/img/sofizar/favicon.png" type="image/png">
+  <link rel="preload" href="../assets/fonts/ManropeVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/admin.css?v=admin-20261208">
+</head>
+<body>
+  <!-- вход -->
+  <main class="login" id="login" hidden>
+    <form class="login-card" id="loginForm" autocomplete="on">
+      <img src="../assets/img/sofizar/wordmark.webp" alt="SOFIZAR" class="login-logo">
+      <h1 data-t="loginTitle"></h1>
+      <div class="step" id="stepPhone">
+        <label><span data-t="phone"></span><input id="lPhone" type="tel" inputmode="tel" autocomplete="username" placeholder="+998 90 123 45 67" required></label>
+        <label id="lPassWrap"><span data-t="password"></span><input id="lPass" type="password" autocomplete="current-password"></label>
+        <p class="hint" data-t="firstLoginHint"></p>
+      </div>
+      <div class="step" id="stepCode" hidden>
+        <label><span data-t="smsCode"></span><input id="lCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="\d{6}"></label>
+        <label id="lNewWrap" hidden><span data-t="newPassword"></span><input id="lNew" type="password" autocomplete="new-password" minlength="10"></label>
+        <p class="hint" id="lNewHint" data-t="newPasswordHint" hidden></p>
+      </div>
+      <p class="error" id="lError" role="alert"></p>
+      <button class="btn primary" id="lSubmit" type="submit"></button>
+      <div class="lang-switch"><button type="button" data-lang="uz">UZ</button><button type="button" data-lang="ru">RU</button></div>
+    </form>
+  </main>
+
+  <!-- рабочая область -->
+  <div class="app" id="app" hidden>
+    <aside class="side">
+      <img src="../assets/img/sofizar/wordmark.webp" alt="SOFIZAR" class="side-logo">
+      <nav id="nav">
+        <a href="#orders" data-route="orders"><span data-t="orders"></span></a>
+        <a href="#problems" data-route="problems"><span data-t="problems"></span><b class="badge" id="problemCount" hidden></b></a>
+        <a href="#staff" data-route="staff" data-role="admin"><span data-t="staff"></span></a>
+        <a href="#audit" data-route="audit" data-role="admin"><span data-t="audit"></span></a>
+      </nav>
+      <div class="side-foot">
+        <div class="me" id="me"></div>
+        <div class="lang-switch"><button type="button" data-lang="uz">UZ</button><button type="button" data-lang="ru">RU</button></div>
+        <button class="btn ghost" id="logout" data-t="logout"></button>
+      </div>
+    </aside>
+    <main class="main" id="main" tabindex="-1"></main>
+  </div>
+
+  <!-- бланк заказа для печати -->
+  <section class="print-sheet" id="printSheet" aria-hidden="true"></section>
+
+  <script src="../assets/js/admin.js?v=admin-20261208"></script>
+</body>
+</html>

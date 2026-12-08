@@ -80,6 +80,8 @@ export async function placeOrder(request, env, user, body, now) {
     statements.push(env.DB.prepare(`INSERT INTO order_parts(id,order_id,payload,updated_at)
       SELECT ?,?,?,? WHERE EXISTS(SELECT 1 FROM orders WHERE id=?)`).bind(partId, id, JSON.stringify(payload), now, id));
   }
+  statements.push(env.DB.prepare(`INSERT INTO order_history(id,order_id,kind,detail,created_at)
+    SELECT ?,?,'created',?,? WHERE EXISTS(SELECT 1 FROM orders WHERE id=? AND request_hash=?)`).bind(id + ':h0', id, JSON.stringify({ status: 'new', total }), now, id, digest));
   statements.push(env.DB.prepare(`INSERT INTO sms_outbox(id,order_id,phone,message,created_at)
     SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM orders WHERE id=?)`).bind(id + ':0', id, user.phone, orderMessage(number, 'new', user.language), now, id));
   await env.DB.batch(statements);
@@ -100,6 +102,9 @@ export async function refreshOrderStatus(env, orderId, now) {
     env.DB.prepare(`INSERT OR IGNORE INTO sms_outbox(id,order_id,phone,message,sequence,created_at)
       SELECT ?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM orders WHERE id=? AND status_version=? AND status=?)`).bind(orderId + ':' + next, orderId,
         JSON.parse(order.customer).phone, orderMessage(order.number, status, order.language), next, now, orderId, next, status),
+    env.DB.prepare(`INSERT OR IGNORE INTO order_history(id,order_id,kind,detail,created_at)
+      SELECT ?,?,'status',?,? WHERE EXISTS(SELECT 1 FROM orders WHERE id=? AND status_version=? AND status=?)`).bind(orderId + ':h' + next, orderId,
+        JSON.stringify({ from: order.status, to: status }), now, orderId, next, status),
   ]);
 }
 export async function setPartStatus(env, part, status, version, now, pollWithoutVersion = false) {
