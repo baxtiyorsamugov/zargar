@@ -8,6 +8,21 @@
   // ---------- тексты ----------
   const T = {
     ru: {
+      stats: "Статистика", clients: "Клиенты", banners: "Баннеры и реклама",
+      visitors: "Посетители", views: "Просмотры страниц", registrations: "Регистрации", ordersKpi: "Заказы", customersKpi: "Покупатели", revenue: "Сумма заказов", avgCheck: "Средний чек", conversion: "Конверсия", cancelledKpi: "Отменено",
+      vsPrev: "к прошлому периоду", pYesterday: "Вчера", pMonth: "Этот месяц", pPrevMonth: "Прошлый месяц", from: "С", to: "По", show: "Показать",
+      byDay: "Посетители и заказы по дням", deliverySplit: "Доставка и самовывоз", kindSplit: "Наличие и предзаказ", sources: "Откуда пришли", devices: "Устройства",
+      topProducts: "Самые заказываемые товары", ordered: "Заказано, шт.", inOrders: "В заказах", exportCsv: "Выгрузить в Excel",
+      src: { direct: "Прямой заход", google: "Google", yandex: "Яндекс", instagram: "Instagram", telegram: "Telegram", facebook: "Facebook", other: "Другие сайты" },
+      dev: { mobile: "Телефон", tablet: "Планшет", desktop: "Компьютер" }, statsNote: "Посетители считаются самим сайтом: без IP-адресов, сотрудники и боты не учитываются.",
+      registered: "Регистрация", lastOrder: "Последний заказ", ordersCount: "Заказов", clientSearch: "Имя или телефон", addresses: "Адреса", email: "Email", birthday: "День рождения", backClients: "← Назад к клиентам",
+      bannerAdd: "Добавить баннер", slot: "Место", slots: { hero: "Главный слайдер", strip: "Полоса акции над шапкой", category: "Баннер в каталоге" },
+      category: "Категория", allCatalog: "Весь каталог", cats: { rings: "Кольца", earrings: "Серьги", bracelets: "Браслеты", chains: "Цепочки", pendants: "Подвески" },
+      imageDesktop: "Картинка для компьютера", imageMobile: "Картинка для телефона", sizeHint: { hero: "1920×800 и 750×1000", category: "1600×400 и 750×500", strip: "картинка не нужна" },
+      title: "Заголовок", text: "Текст", button: "Кнопка", link: "Ссылка (страница сайта или https://…)", langsShow: "Показывать на языках", startsAt: "Показ с", endsAt: "Показ до", sort: "Порядок", visible: "Показывать",
+      upload: "Загрузить", uploading: "Загрузка…", remove: "Убрать", deleteBanner: "Удалить баннер", noBanners: "Баннеров пока нет. Пока их нет, на сайте показывается стандартное оформление.",
+      bstate: { live: "На сайте", scheduled: "Запланирован", ended: "Завершён", off: "Скрыт" }, preview: "Предпросмотр", always: "без срока",
+      errB: { BANNER_IMAGE_REQUIRED: "Загрузите картинку для компьютера", BANNER_TEXT_REQUIRED: "Для полосы нужен текст хотя бы на одном языке", BANNER_LANGS_REQUIRED: "Выберите хотя бы один язык", BANNER_DATES_INVALID: "Дата окончания раньше даты начала", BANNER_LINK_INVALID: "Ссылка: адрес страницы сайта или https://…", UPLOAD_TOO_LARGE: "Файл больше 5 МБ", UPLOAD_TYPE: "Нужен JPG, PNG или WEBP", UPLOADS_UNAVAILABLE: "Загрузка картинок работает только на sofizar.uz" },
       loginTitle: "Вход для сотрудников", phone: "Телефон", password: "Пароль", smsCode: "Код из SMS", newPassword: "Новый пароль",
       firstLoginHint: "Первый вход: оставьте пароль пустым — придёт код по SMS, затем задайте свой пароль. Дальше — только номер и пароль.",
       newPasswordHint: "Минимум 10 символов. Его будете вводить при следующих входах.", next: "Получить код", enter: "Войти",
@@ -36,12 +51,27 @@
       activeCol: "Доступ", on: "включён", off: "выключен", noPassword: "пароль не задан", edit: "Изменить", resetPass: "Сбросить пароль", disable: "Выключить доступ", enable: "Включить доступ",
       staffHint: "Первый вход сотрудника — по коду из SMS, он сам задаёт пароль. Дальше входит по номеру и паролю.",
       when: "Когда", who: "Кто", what: "Действие", target: "Объект",
-      act: { login: "Вход", logout: "Выход", password_set: "Задал пароль", order_printed: "Печать бланка", order_note: "Заметка", order_cancelled: "Отмена заказа", order_deleted: "Удаление заказа", order_restored: "Восстановление заказа", order_retry: "Повтор отправки", order_resolved: "Проблема решена", staff_created: "Добавлен сотрудник", staff_updated: "Изменён сотрудник", staff_created_cli: "Добавлен сотрудник (сервер)", staff_reset_cli: "Сброс пароля (сервер)" },
+      act: { login: "Вход", logout: "Выход", password_set: "Задал пароль", order_printed: "Печать бланка", order_note: "Заметка", order_cancelled: "Отмена заказа", order_deleted: "Удаление заказа", order_restored: "Восстановление заказа", order_retry: "Повтор отправки", order_resolved: "Проблема решена", staff_created: "Добавлен сотрудник", staff_updated: "Изменён сотрудник", staff_created_cli: "Добавлен сотрудник (сервер)", staff_reset_cli: "Сброс пароля (сервер)", banner_created: "Добавлен баннер", banner_updated: "Изменён баннер", banner_deleted: "Удалён баннер", image_uploaded: "Загружена картинка" },
       e: { LOGIN_INVALID: "Неверный номер или пароль", LOGIN_LOCKED: "Слишком много попыток. Попробуйте через 15 минут", CODE_INVALID: "Неверный код", CODE_EXPIRED: "Код истёк, запросите новый", PASSWORD_WEAK: "Пароль — минимум 10 символов",
         SMS_UNAVAILABLE: "SMS временно недоступны", RATE_LIMIT: "Подождите минуту и попробуйте снова", PHONE_INVALID: "Проверьте номер", FORBIDDEN: "Нет прав на это действие", REASON_REQUIRED: "Укажите причину",
         STAFF_EXISTS: "Сотрудник с этим номером уже есть", SELF_LOCKOUT: "Нельзя убрать доступ или роль администратора у самого себя", NETWORK: "Нет связи с сервером", default: "Ошибка. Попробуйте ещё раз" },
     },
     uz: {
+      stats: "Statistika", clients: "Mijozlar", banners: "Bannerlar va reklama",
+      visitors: "Tashrif buyuruvchilar", views: "Sahifa koʻrishlar", registrations: "Roʻyxatdan oʻtganlar", ordersKpi: "Buyurtmalar", customersKpi: "Xaridorlar", revenue: "Buyurtmalar summasi", avgCheck: "Oʻrtacha chek", conversion: "Konversiya", cancelledKpi: "Bekor qilingan",
+      vsPrev: "oldingi davrga nisbatan", pYesterday: "Kecha", pMonth: "Shu oy", pPrevMonth: "Oʻtgan oy", from: "Dan", to: "Gacha", show: "Koʻrsatish",
+      byDay: "Kunlar boʻyicha tashriflar va buyurtmalar", deliverySplit: "Yetkazish va olib ketish", kindSplit: "Mavjud va oldindan buyurtma", sources: "Qayerdan kelishdi", devices: "Qurilmalar",
+      topProducts: "Eng koʻp buyurtma qilingan mahsulotlar", ordered: "Buyurtma, dona", inOrders: "Buyurtmalarda", exportCsv: "Excelga yuklash",
+      src: { direct: "Toʻgʻridan-toʻgʻri", google: "Google", yandex: "Yandex", instagram: "Instagram", telegram: "Telegram", facebook: "Facebook", other: "Boshqa saytlar" },
+      dev: { mobile: "Telefon", tablet: "Planshet", desktop: "Kompyuter" }, statsNote: "Tashriflarni saytning oʻzi hisoblaydi: IP-manzilsiz, xodimlar va botlar hisobga olinmaydi.",
+      registered: "Roʻyxatdan oʻtgan", lastOrder: "Oxirgi buyurtma", ordersCount: "Buyurtmalar", clientSearch: "Ism yoki telefon", addresses: "Manzillar", email: "Email", birthday: "Tugʻilgan kun", backClients: "← Mijozlarga qaytish",
+      bannerAdd: "Banner qoʻshish", slot: "Joy", slots: { hero: "Asosiy slayder", strip: "Shapka ustidagi aksiya qatori", category: "Katalogdagi banner" },
+      category: "Kategoriya", allCatalog: "Butun katalog", cats: { rings: "Uzuklar", earrings: "Sirgʻalar", bracelets: "Bilaguzuklar", chains: "Zanjirlar", pendants: "Kulonlar" },
+      imageDesktop: "Kompyuter uchun rasm", imageMobile: "Telefon uchun rasm", sizeHint: { hero: "1920×800 va 750×1000", category: "1600×400 va 750×500", strip: "rasm kerak emas" },
+      title: "Sarlavha", text: "Matn", button: "Tugma", link: "Havola (sayt sahifasi yoki https://…)", langsShow: "Qaysi tillarda koʻrsatish", startsAt: "Koʻrsatish boshlanishi", endsAt: "Koʻrsatish tugashi", sort: "Tartib", visible: "Koʻrsatish",
+      upload: "Yuklash", uploading: "Yuklanmoqda…", remove: "Olib tashlash", deleteBanner: "Bannerni oʻchirish", noBanners: "Hozircha bannerlar yoʻq. Ular boʻlmaganda saytda standart bezak koʻrinadi.",
+      bstate: { live: "Saytda", scheduled: "Rejalashtirilgan", ended: "Tugagan", off: "Yashirin" }, preview: "Oldindan koʻrish", always: "muddatsiz",
+      errB: { BANNER_IMAGE_REQUIRED: "Kompyuter uchun rasm yuklang", BANNER_TEXT_REQUIRED: "Qator uchun kamida bitta tilda matn kerak", BANNER_LANGS_REQUIRED: "Kamida bitta tilni tanlang", BANNER_DATES_INVALID: "Tugash sanasi boshlanishidan oldin", BANNER_LINK_INVALID: "Havola: sayt sahifasi yoki https://…", UPLOAD_TOO_LARGE: "Fayl 5 MB dan katta", UPLOAD_TYPE: "JPG, PNG yoki WEBP kerak", UPLOADS_UNAVAILABLE: "Rasm yuklash faqat sofizar.uz da ishlaydi" },
       loginTitle: "Xodimlar uchun kirish", phone: "Telefon", password: "Parol", smsCode: "SMS kodi", newPassword: "Yangi parol",
       firstLoginHint: "Birinchi kirish: parolni boʻsh qoldiring — SMS kod keladi, soʻng oʻz parolingizni qoʻying. Keyin faqat raqam va parol.",
       newPasswordHint: "Kamida 10 ta belgi. Keyingi kirishlarda shuni kiritasiz.", next: "Kod olish", enter: "Kirish",
@@ -70,7 +100,7 @@
       activeCol: "Kirish", on: "yoqilgan", off: "oʻchirilgan", noPassword: "parol qoʻyilmagan", edit: "Oʻzgartirish", resetPass: "Parolni tiklash", disable: "Kirishni oʻchirish", enable: "Kirishni yoqish",
       staffHint: "Xodim birinchi marta SMS kod bilan kirib, oʻz parolini qoʻyadi. Keyin raqam va parol bilan kiradi.",
       when: "Qachon", who: "Kim", what: "Amal", target: "Obyekt",
-      act: { login: "Kirish", logout: "Chiqish", password_set: "Parol qoʻydi", order_printed: "Varaqa chop etildi", order_note: "Eslatma", order_cancelled: "Buyurtma bekor qilindi", order_deleted: "Buyurtma oʻchirildi", order_restored: "Buyurtma tiklandi", order_retry: "Qayta yuborish", order_resolved: "Muammo hal qilindi", staff_created: "Xodim qoʻshildi", staff_updated: "Xodim oʻzgartirildi", staff_created_cli: "Xodim qoʻshildi (server)", staff_reset_cli: "Parol tiklandi (server)" },
+      act: { login: "Kirish", logout: "Chiqish", password_set: "Parol qoʻydi", order_printed: "Varaqa chop etildi", order_note: "Eslatma", order_cancelled: "Buyurtma bekor qilindi", order_deleted: "Buyurtma oʻchirildi", order_restored: "Buyurtma tiklandi", order_retry: "Qayta yuborish", order_resolved: "Muammo hal qilindi", staff_created: "Xodim qoʻshildi", staff_updated: "Xodim oʻzgartirildi", staff_created_cli: "Xodim qoʻshildi (server)", staff_reset_cli: "Parol tiklandi (server)", banner_created: "Banner qoʻshildi", banner_updated: "Banner oʻzgartirildi", banner_deleted: "Banner oʻchirildi", image_uploaded: "Rasm yuklandi" },
       e: { LOGIN_INVALID: "Raqam yoki parol notoʻgʻri", LOGIN_LOCKED: "Urinishlar juda koʻp. 15 daqiqadan soʻng urinib koʻring", CODE_INVALID: "Kod notoʻgʻri", CODE_EXPIRED: "Kod eskirdi, yangisini oling", PASSWORD_WEAK: "Parol kamida 10 ta belgi",
         SMS_UNAVAILABLE: "SMS vaqtincha ishlamayapti", RATE_LIMIT: "Bir daqiqa kutib, qayta urinib koʻring", PHONE_INVALID: "Raqamni tekshiring", FORBIDDEN: "Bu amal uchun huquq yoʻq", REASON_REQUIRED: "Sababni kiriting",
         STAFF_EXISTS: "Bu raqamli xodim allaqachon bor", SELF_LOCKOUT: "Oʻzingizdan administrator huquqini olib boʻlmaydi", NETWORK: "Server bilan aloqa yoʻq", default: "Xato. Qayta urinib koʻring" },
@@ -78,7 +108,7 @@
   };
   let lang = (() => { try { return localStorage.getItem("sz-admin-lang") || "ru"; } catch { return "ru"; } })();
   const t = (k) => k.split(".").reduce((o, p) => o?.[p], T[lang]) ?? k;
-  const errText = code => T[lang].e[code] || T[lang].e.default;
+  const errText = code => T[lang].e[code] || T[lang].errB?.[code] || T[lang].e.default;
 
   // ---------- форматирование ----------
   const money = n => new Intl.NumberFormat("ru-RU").format(Math.round(n)) + (lang === "uz" ? " soʻm" : " сум");
@@ -149,9 +179,12 @@
   function start(staff) {
     me = staff; $("#login").hidden = true; $("#app").hidden = false;
     $("#me").innerHTML = `<b>${esc(staff.name)}</b>${esc(t("roles." + staff.role))}`;
-    $$("[data-role]").forEach(a => { a.hidden = staff.role !== a.dataset.role; });
+    $$("[data-role]").forEach(a => { a.hidden = !a.dataset.role.split(" ").includes(staff.role); });
+    try { localStorage.setItem("sz-staff", "1"); } catch {} // сотрудники не попадают в статистику посещений сайта
     applyLang();
-    if (!location.hash || (staff.role !== "admin" && /^#(staff|audit)/.test(location.hash))) location.hash = "#orders"; else route();
+    const home = staff.role === "content" ? "#banners" : "#orders";
+    const allowed = $$("#nav a").filter(a => !a.hidden).map(a => "#" + a.dataset.route);
+    if (!location.hash || !allowed.some(h => location.hash === h || (h === "#orders" && location.hash.startsWith("#order/")))) location.hash = home; else route();
     refreshSummary();
   }
 
@@ -160,11 +193,15 @@
   window.addEventListener("hashchange", () => me && route());
   function route() {
     const h = location.hash.slice(1) || "orders", [name, arg] = h.split("/");
-    $$("#nav a").forEach(a => a.classList.toggle("on", a.dataset.route === (name === "order" ? lastList : name)));
+    $$("#nav a").forEach(a => a.classList.toggle("on", a.dataset.route === (name === "order" ? lastList : name === "client" ? "clients" : name)));
     if (name === "order" && arg) return viewOrder(arg);
     if (name === "staff" && me.role === "admin") return viewStaff();
     if (name === "audit" && me.role === "admin") return viewAudit();
-    if (me.role === "content") { main().innerHTML = `<div class="empty">${esc(t("roles.content"))}: ${lang === "uz" ? "bannerlar boʻlimi 2-bosqichda" : "раздел баннеров — на этапе 2"}</div>`; return; }
+    if (name === "stats" && me.role === "admin") return viewStats();
+    if (name === "clients" && me.role === "admin") return viewClients();
+    if (name === "client" && arg && me.role === "admin") return viewClient(arg);
+    if (name === "banners" && ["admin", "content"].includes(me.role)) return viewBanners();
+    if (me.role === "content") return viewBanners();
     lastList = name === "problems" ? "problems" : "orders";
     return viewOrders(lastList === "problems");
   }
@@ -372,6 +409,208 @@
       <div class="table-wrap"><table><thead><tr><th>${esc(t("when"))}</th><th>${esc(t("who"))}</th><th>${esc(t("what"))}</th><th>${esc(t("target"))}</th></tr></thead><tbody>
       ${r.entries.map(e => `<tr style="cursor:default"><td>${esc(dt(e.at))}</td><td>${esc(e.staff || "—")}</td><td>${esc(t("act." + e.action))}${e.detail.reason || e.detail.text ? `<div class="small muted">${esc(e.detail.reason || e.detail.text)}</div>` : ""}</td><td class="small">${esc(e.target.replace(/^order:/, "").replace(/^staff:.*/, e.detail.name || ""))}</td></tr>`).join("") || `<tr><td colspan="4" class="empty">—</td></tr>`}
       </tbody></table></div>`;
+  }
+
+  // ---------- статистика (ТЗ 2) ----------
+  const tashkentDay = (ts = Date.now() / 1000) => new Date((ts + 5 * 3600) * 1000).toISOString().slice(0, 10);
+  const addDays = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
+  const statsPeriod = { from: tashkentDay(), to: tashkentDay(), preset: "today" };
+  function presetRange(p) {
+    const today = tashkentDay(), m = today.slice(0, 8) + "01";
+    if (p === "today") return [today, today];
+    if (p === "yesterday") return [addDays(today, -1), addDays(today, -1)];
+    if (p === "7") return [addDays(today, -6), today];
+    if (p === "30") return [addDays(today, -29), today];
+    if (p === "month") return [m, today];
+    if (p === "prevMonth") { const end = addDays(m, -1); return [end.slice(0, 8) + "01", end]; }
+    return [statsPeriod.from, statsPeriod.to];
+  }
+  const delta = (cur, prev) => {
+    if (!prev && !cur) return "";
+    if (!prev) return `<span class="delta up">+${cur}</span>`;
+    const p = Math.round((cur - prev) / prev * 100);
+    return `<span class="delta ${p >= 0 ? "up" : "down"}">${p >= 0 ? "+" : ""}${p}%</span>`;
+  };
+  const fmtN = n => new Intl.NumberFormat("ru-RU").format(n);
+  function bars(rows, total) {
+    return `<div class="bars">${rows.map(([label, n]) => `<div class="bar-row"><span>${esc(label)}</span><div class="bar"><i style="width:${total ? Math.round(n / total * 100) : 0}%"></i></div><b>${fmtN(n)}</b><em>${total ? Math.round(n / total * 100) : 0}%</em></div>`).join("")}</div>`;
+  }
+  function dayChart(daily) {
+    const W = 760, H = 220, pad = 28, n = daily.length, maxV = Math.max(1, ...daily.map(d => d.visitors)), maxO = Math.max(1, ...daily.map(d => d.orders));
+    const x = i => pad + (n === 1 ? (W - 2 * pad) / 2 : i * (W - 2 * pad) / (n - 1)), bw = Math.max(3, Math.min(24, (W - 2 * pad) / n * 0.6));
+    const yV = v => H - pad - v / maxV * (H - 2 * pad), yO = v => H - pad - v / maxO * (H - 2 * pad);
+    const line = daily.map((d, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${yO(d.orders).toFixed(1)}`).join("");
+    const step = Math.ceil(n / 8);
+    return `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="${esc(t("byDay"))}">
+      <line x1="${pad}" x2="${W - pad}" y1="${H - pad}" y2="${H - pad}" class="axis"/>
+      ${daily.map((d, i) => `<rect x="${(x(i) - bw / 2).toFixed(1)}" y="${yV(d.visitors).toFixed(1)}" width="${bw.toFixed(1)}" height="${(H - pad - yV(d.visitors)).toFixed(1)}" rx="2" class="bv"><title>${esc(d.day)}: ${d.visitors} / ${d.orders}</title></rect>`).join("")}
+      ${n > 1 ? `<path d="${line}" class="lo"/>` : ""}${daily.map((d, i) => `<circle cx="${x(i).toFixed(1)}" cy="${yO(d.orders).toFixed(1)}" r="3" class="po"/>`).join("")}
+      ${daily.map((d, i) => i % step === 0 || i === n - 1 ? `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle">${esc(d.day.slice(8))}.${esc(d.day.slice(5, 7))}</text>` : "").join("")}
+      <text x="${pad}" y="14" class="lv">${esc(t("visitors"))}: ${fmtN(maxV)} max</text><text x="${W - pad}" y="14" text-anchor="end" class="lo-t">${esc(t("ordersKpi"))}: ${fmtN(maxO)} max</text>
+    </svg>`;
+  }
+  async function viewStats() {
+    const [from, to] = presetRange(statsPeriod.preset); statsPeriod.from = from; statsPeriod.to = to;
+    main().innerHTML = `<div class="head"><div><h1>${esc(t("stats"))}</h1><p class="hint">${esc(t("statsNote"))}</p></div></div>
+      <form class="filters" id="period">
+        <select name="preset">${[["today", "pToday"], ["yesterday", "pYesterday"], ["7", "p7"], ["30", "p30"], ["month", "pMonth"], ["prevMonth", "pPrevMonth"], ["custom", "period"]].map(([v, k]) => `<option value="${v}" ${statsPeriod.preset === v ? "selected" : ""}>${esc(t(k))}</option>`).join("")}</select>
+        <label class="inline">${esc(t("from"))}<input type="date" name="from" value="${from}"></label><label class="inline">${esc(t("to"))}<input type="date" name="to" value="${to}"></label>
+      </form><div id="statsBody"><div class="empty">…</div></div>`;
+    const form = $("#period");
+    form.addEventListener("change", e => {
+      const fd = new FormData(form);
+      if (e.target.name === "preset") statsPeriod.preset = fd.get("preset"); else { statsPeriod.preset = "custom"; statsPeriod.from = fd.get("from"); statsPeriod.to = fd.get("to"); }
+      viewStats();
+    });
+    let d; try { d = await api(`/stats?from=${from}&to=${to}`); } catch (err) { if (err.code !== "AUTH_REQUIRED") $("#statsBody").innerHTML = `<div class="empty">${esc(errText(err.code))}</div>`; return; }
+    const c = d.current, p = d.previous;
+    const k = (key, val, prev, fmt = fmtN, cls = "") => `<div class="kpi ${cls}"><b>${fmt(val)}</b><span>${esc(t(key))}</span>${delta(val, prev)}</div>`;
+    const totalOrders = d.receive.pickup + d.receive.courier, visitsTotal = d.sources.reduce((n, r) => n + r.n, 0);
+    $("#statsBody").innerHTML = `
+      <div class="kpis">${k("visitors", c.visitors, p.visitors)}${k("registrations", c.registrations, p.registrations)}${k("customersKpi", c.customers, p.customers)}${k("ordersKpi", c.orders, p.orders)}
+        ${k("revenue", c.revenue, p.revenue, money)}${k("avgCheck", c.avgCheck, p.avgCheck, money)}${k("conversion", c.conversion, p.conversion, v => v + "%")}${c.cancelled ? k("cancelledKpi", c.cancelled, p.cancelled, fmtN, "bad") : ""}</div>
+      <p class="hint" style="margin:-6px 0 14px">${esc(t("vsPrev"))}: ${esc(d.prevFrom)} — ${esc(d.prevTo)} · ${esc(t("views"))}: ${fmtN(c.views)}</p>
+      ${d.daily.length > 1 ? `<div class="panel"><h2>${esc(t("byDay"))}</h2>${dayChart(d.daily)}<div class="legend"><span class="lv-k">${esc(t("visitors"))}</span><span class="lo-k">${esc(t("ordersKpi"))}</span></div></div>` : ""}
+      <div class="grid3">
+        <div class="panel"><h2>${esc(t("deliverySplit"))}</h2>${bars([[t("rc.courier"), d.receive.courier], [t("rc.pickup"), d.receive.pickup]], totalOrders)}</div>
+        <div class="panel"><h2>${esc(t("kindSplit"))}</h2>${bars([[t("stock"), d.kind.stock], [t("preorder"), d.kind.preorder]], totalOrders)}</div>
+        <div class="panel"><h2>${esc(t("sources"))}</h2>${bars(d.sources.map(r => [t("src." + r.source), r.n]), visitsTotal)}<h2 style="margin-top:14px">${esc(t("devices"))}</h2>${bars(d.devices.map(r => [t("dev." + r.device), r.n]), visitsTotal)}</div>
+      </div>
+      <div class="head" style="margin-top:6px"><h2 style="margin:0">${esc(t("topProducts"))}</h2><button class="btn" id="csv" ${d.top.length ? "" : "disabled"}>${esc(t("exportCsv"))}</button></div>
+      <div class="table-wrap"><table class="items"><thead><tr><th></th><th>${esc(t("items"))}</th><th>${esc(t("article"))}</th><th class="num">${esc(t("ordered"))}</th><th class="num hide-m">${esc(t("inOrders"))}</th><th class="num">${esc(t("sum"))}</th></tr></thead><tbody>
+        ${d.top.map(r => `<tr style="cursor:default"><td><img src="../${esc(r.image)}" alt="" loading="lazy"></td><td>${esc(r.name)}</td><td>${esc(r.article)}</td><td class="num"><b>${fmtN(r.qty)}</b></td><td class="num hide-m">${fmtN(r.orders)}</td><td class="num">${esc(money(r.sum))}</td></tr>`).join("") || `<tr><td colspan="6" class="empty">${esc(t("empty"))}</td></tr>`}
+      </tbody></table></div>`;
+    $("#csv").onclick = () => {
+      const rows = [[t("items"), t("article"), t("ordered"), t("inOrders"), t("sum")], ...d.top.map(r => [r.name, r.article, r.qty, r.orders, Math.round(r.sum)])];
+      const csv = "﻿" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\r\n");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+      a.download = `sofizar-top-${d.from}_${d.to}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+  }
+
+  // ---------- клиенты ----------
+  const clientFilter = { q: "" };
+  async function viewClients() {
+    main().innerHTML = `<div class="head"><h1>${esc(t("clients"))}</h1></div>
+      <form class="filters" id="cf" role="search"><input type="search" name="q" placeholder="${esc(t("clientSearch"))}" value="${esc(clientFilter.q)}"></form>
+      <div class="table-wrap"><table><thead><tr><th>${esc(t("customer"))}</th><th>${esc(t("phone"))}</th><th class="hide-m">${esc(t("registered"))}</th><th class="num">${esc(t("ordersCount"))}</th><th class="num">${esc(t("sum"))}</th><th class="hide-m">${esc(t("lastOrder"))}</th></tr></thead><tbody id="crows"></tbody></table>
+      <div class="more" id="cmore" hidden><button class="btn" type="button">${esc(t("loadMore"))}</button></div></div>`;
+    let page = 0, timer;
+    async function load(p, reset) {
+      try {
+        const r = await api(`/clients?page=${p}${clientFilter.q ? "&q=" + encodeURIComponent(clientFilter.q) : ""}`); page = p;
+        const html = r.clients.map(c => `<tr data-id="${esc(c.id)}" tabindex="0"><td><b>${esc(c.name || "—")}</b></td><td>${esc(phoneFmt(c.phone))}</td><td class="hide-m">${esc(dt(c.createdAt))}</td>
+          <td class="num">${c.orders}</td><td class="num">${esc(money(c.sum))}</td><td class="hide-m">${c.lastOrder ? esc(dt(c.lastOrder)) : "—"}</td></tr>`).join("");
+        const tb = $("#crows"); if (!tb) return;
+        if (reset) tb.innerHTML = html || `<tr><td colspan="6" class="empty">—</td></tr>`; else tb.insertAdjacentHTML("beforeend", html);
+        $("#cmore").hidden = !r.more;
+        $$("#crows tr[data-id]").forEach(tr => { tr.onclick = () => { location.hash = "#client/" + tr.dataset.id; }; tr.onkeydown = e => { if (e.key === "Enter") tr.onclick(); }; });
+      } catch (err) { if (err.code !== "AUTH_REQUIRED") $("#crows").innerHTML = `<tr><td colspan="6" class="empty">${esc(errText(err.code))}</td></tr>`; }
+    }
+    $("#cf").addEventListener("input", e => { clearTimeout(timer); timer = setTimeout(() => { clientFilter.q = e.target.value.trim(); load(0, true); }, 250); });
+    $("#cf").addEventListener("submit", e => e.preventDefault());
+    $("#cmore button").onclick = () => load(page + 1, false);
+    load(0, true);
+  }
+  async function viewClient(id) {
+    main().innerHTML = `<div class="empty">…</div>`;
+    let d; try { d = await api("/clients/" + encodeURIComponent(id)); } catch (err) { if (err.code !== "AUTH_REQUIRED") main().innerHTML = `<div class="empty">${esc(errText(err.code))}</div>`; return; }
+    const c = d.client; lastList = "orders";
+    main().innerHTML = `<a class="back" href="#clients">${esc(t("backClients"))}</a>
+      <div class="head"><div><h1>${esc(c.name || phoneFmt(c.phone))}</h1><div class="muted"><a href="tel:${esc(c.phone)}">${esc(phoneFmt(c.phone))}</a></div></div></div>
+      <div class="kpis"><div class="kpi"><b>${c.orders}</b><span>${esc(t("ordersCount"))}</span></div><div class="kpi"><b>${esc(money(c.sum))}</b><span>${esc(t("sum"))}</span></div></div>
+      <div class="grid2"><div class="table-wrap"><table><thead><tr><th>${esc(t("number"))}</th><th>${esc(t("date"))}</th><th>${esc(t("status"))}</th><th class="num">${esc(t("sum"))}</th></tr></thead><tbody>
+        ${d.orders.map(o => `<tr data-id="${esc(o.id)}" class="${o.deleted ? "deleted" : ""}"><td><b>${esc(o.number)}</b></td><td>${esc(dt(o.createdAt))}</td><td>${tag(o.status, t("st." + o.status))}</td><td class="num">${esc(money(o.total))}</td></tr>`).join("") || `<tr><td colspan="4" class="empty">${esc(t("empty"))}</td></tr>`}
+      </tbody></table></div>
+      <div class="panel"><dl class="kv"><dt>${esc(t("registered"))}</dt><dd>${esc(dt(c.createdAt))}</dd><dt>${esc(t("email"))}</dt><dd>${esc(c.email || "—")}</dd><dt>${esc(t("birthday"))}</dt><dd>${esc(c.birthday || "—")}</dd>
+        <dt>${esc(t("language"))}</dt><dd>${esc(String(c.language || "").toUpperCase())}</dd><dt>${esc(t("addresses"))}</dt><dd>${(c.addresses || []).map(a => esc(a.text)).join("<br>") || "—"}</dd></dl></div></div>`;
+    $$("tr[data-id]", main()).forEach(tr => { tr.onclick = () => { location.hash = "#order/" + tr.dataset.id; }; });
+  }
+
+  // ---------- баннеры (ТЗ 1) ----------
+  const bannerState = b => { const now = Date.now() / 1000; return !b.active ? "off" : b.startsAt && b.startsAt > now ? "scheduled" : b.endsAt && b.endsAt <= now ? "ended" : "live"; };
+  const toLocal = ts => ts ? new Date((ts + 5 * 3600) * 1000).toISOString().slice(0, 16) : "";
+  const fromLocal = v => v ? Math.floor(Date.parse(v + ":00Z") / 1000) - 5 * 3600 : null; // поля даты — по времени Ташкента
+  async function viewBanners() {
+    main().innerHTML = `<div class="empty">…</div>`;
+    let r; try { r = await api("/banners"); } catch (err) { if (err.code !== "AUTH_REQUIRED") main().innerHTML = `<div class="empty">${esc(errText(err.code))}</div>`; return; }
+    const slotOrder = ["hero", "strip", "category"];
+    main().innerHTML = `<div class="head"><h1>${esc(t("banners"))}</h1><button class="btn primary" id="addBanner">${esc(t("bannerAdd"))}</button></div>
+      ${r.banners.length ? slotOrder.map(slot => { const list = r.banners.filter(b => b.slot === slot); if (!list.length) return "";
+        return `<h2>${esc(t("slots." + slot))}</h2><div class="banner-grid">${list.map(b => { const c = b.content[lang] || b.content.ru || {}; const st = bannerState(b);
+          return `<button class="banner-card" data-id="${esc(b.id)}">${b.imageDesktop ? `<img src="../${esc(b.imageDesktop)}" alt="">` : `<div class="strip-prev">${esc(c.title || c.text || "")}</div>`}
+            <div class="bc-body"><b>${esc(c.title || c.text || "—")}</b><div class="small muted">${b.slot === "category" ? esc(b.category ? t("cats." + b.category) : t("allCatalog")) + " · " : ""}${esc(b.langs.join(", ").toUpperCase())} · ${b.startsAt || b.endsAt ? esc((b.startsAt ? dt(b.startsAt) : "…") + " — " + (b.endsAt ? dt(b.endsAt) : "…")) : esc(t("always"))}</div>
+            ${tag(st === "live" ? "done" : st === "scheduled" ? "new" : "cancelled", t("bstate." + st))}</div></button>`; }).join("")}</div>`; }).join("") : `<div class="empty panel">${esc(t("noBanners"))}</div>`}`;
+    $("#addBanner").onclick = () => bannerDialog(null);
+    $$(".banner-card", main()).forEach(el => { el.onclick = () => bannerDialog(r.banners.find(b => b.id === el.dataset.id)); });
+  }
+  // картинка уменьшается и переводится в WEBP прямо в браузере — на сервер уходит лёгкий файл
+  async function prepareImage(file, maxW, maxH) {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw Object.assign(new Error(), { code: "UPLOAD_TYPE" });
+    if (file.size > 25 * 1024 * 1024) throw Object.assign(new Error(), { code: "UPLOAD_TOO_LARGE" });
+    const bmp = await createImageBitmap(file), scale = Math.min(1, maxW / bmp.width, maxH / bmp.height);
+    const canvas = document.createElement("canvas"); canvas.width = Math.round(bmp.width * scale); canvas.height = Math.round(bmp.height * scale);
+    canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    let blob = await new Promise(r => canvas.toBlob(r, "image/webp", 0.86));
+    if (!blob || blob.type !== "image/webp") blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", 0.88));
+    return { blob, width: canvas.width, height: canvas.height };
+  }
+  async function uploadFile(file, maxW, maxH) {
+    const { blob, width, height } = await prepareImage(file, maxW, maxH);
+    const res = await fetch("/api/admin/uploads", { method: "POST", credentials: "same-origin", headers: { "X-SZ-Request": "1", "X-CSRF-Token": csrf, "Content-Type": blob.type, "X-Image-Width": width, "X-Image-Height": height }, body: blob });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw Object.assign(new Error(), { code: data.error?.code || "default" });
+    return data.upload.path;
+  }
+  function bannerDialog(b) {
+    const langs = ["uz", "ru", "en"], dlg = document.createElement("dialog"); dlg.className = "wide";
+    const v = b || { slot: "hero", category: "", content: {}, langs, link: "", imageDesktop: "", imageMobile: "", startsAt: null, endsAt: null, active: true, sort: 0 };
+    dlg.innerHTML = `<form method="dialog" id="bf"><h2>${esc(b ? t("edit") : t("bannerAdd"))}</h2>
+      <div class="form2"><label>${esc(t("slot"))}<select name="slot">${["hero", "strip", "category"].map(s => `<option value="${s}" ${v.slot === s ? "selected" : ""}>${esc(t("slots." + s))}</option>`).join("")}</select></label>
+        <label data-only="category">${esc(t("category"))}<select name="category"><option value="">${esc(t("allCatalog"))}</option>${["rings", "earrings", "bracelets", "chains", "pendants"].map(c => `<option value="${c}" ${v.category === c ? "selected" : ""}>${esc(t("cats." + c))}</option>`).join("")}</select></label></div>
+      <div class="form2" data-hide="strip">${["imageDesktop", "imageMobile"].map(k => `<div class="img-field" data-key="${k}"><span class="lbl">${esc(t(k))}</span><div class="img-box">${v[k] ? `<img src="../${esc(v[k])}" alt="">` : ""}</div>
+          <div class="row" style="justify-content:flex-start"><label class="btn file-btn">${esc(t("upload"))}<input type="file" accept="image/jpeg,image/png,image/webp" hidden></label><button type="button" class="btn ghost clear">${esc(t("remove"))}</button></div></div>`).join("")}</div>
+      <p class="hint" data-hide="strip" id="sizeHint"></p>
+      ${langs.map(l => `<fieldset><legend>${l.toUpperCase()} <label class="inline"><input type="checkbox" name="lang-${l}" ${v.langs.includes(l) ? "checked" : ""}>${esc(t("visible"))}</label></legend>
+        <div class="form3"><label>${esc(t("title"))}<input name="title-${l}" maxlength="120" value="${esc(v.content[l]?.title || "")}"></label><label>${esc(t("text"))}<input name="text-${l}" maxlength="300" value="${esc(v.content[l]?.text || "")}"></label><label>${esc(t("button"))}<input name="button-${l}" maxlength="40" value="${esc(v.content[l]?.button || "")}"></label></div></fieldset>`).join("")}
+      <label>${esc(t("link"))}<input name="link" maxlength="500" value="${esc(v.link)}" placeholder="catalog.html#rings"></label>
+      <div class="form3"><label>${esc(t("startsAt"))}<input type="datetime-local" name="startsAt" value="${toLocal(v.startsAt)}"></label><label>${esc(t("endsAt"))}<input type="datetime-local" name="endsAt" value="${toLocal(v.endsAt)}"></label><label>${esc(t("sort"))}<input type="number" name="sort" value="${v.sort}" min="-999" max="999"></label></div>
+      <label class="inline"><input type="checkbox" name="active" ${v.active ? "checked" : ""}>${esc(t("visible"))}</label>
+      <p class="error" role="alert"></p>
+      <div class="row">${b ? `<button type="button" class="btn danger" id="bdel" style="margin-right:auto">${esc(t("deleteBanner"))}</button>` : ""}<button class="btn" value="cancel" formnovalidate>${esc(t("close"))}</button><button class="btn primary" value="ok">${esc(t("confirm"))}</button></div></form>`;
+    document.body.append(dlg);
+    const form = $("#bf", dlg), err = $(".error", dlg), images = { imageDesktop: v.imageDesktop, imageMobile: v.imageMobile };
+    const limits = { hero: { imageDesktop: [1920, 1100], imageMobile: [1000, 1400] }, category: { imageDesktop: [1600, 800], imageMobile: [1000, 900] }, strip: {} };
+    const sync = () => { const slot = form.slot.value; $$("[data-only]", form).forEach(el => { el.hidden = el.dataset.only !== slot; }); $$("[data-hide]", form).forEach(el => { el.hidden = el.dataset.hide === slot; });
+      $("#sizeHint", form).textContent = t("sizeHint." + slot); };
+    form.slot.addEventListener("change", sync); sync();
+    $$(".img-field", form).forEach(box => {
+      const key = box.dataset.key, input = $("input[type=file]", box);
+      input.addEventListener("change", async () => {
+        const file = input.files[0]; if (!file) return; err.textContent = ""; $(".img-box", box).innerHTML = `<span class="muted">${esc(t("uploading"))}</span>`;
+        try { const [w, h] = limits[form.slot.value][key] || [1920, 1400]; images[key] = await uploadFile(file, w, h); $(".img-box", box).innerHTML = `<img src="../${esc(images[key])}" alt="">`; }
+        catch (e) { $(".img-box", box).innerHTML = ""; err.textContent = errText(e.code); }
+        input.value = "";
+      });
+      $(".clear", box).onclick = () => { images[key] = ""; $(".img-box", box).innerHTML = ""; };
+    });
+    $("#bdel", dlg)?.addEventListener("click", async () => {
+      if (!confirm(t("deleteBanner") + "?")) return;
+      try { await api("/banners/" + b.id, { delete: true }, "PUT"); dlg.close(); toast(t("ok")); viewBanners(); } catch (e) { err.textContent = errText(e.code); }
+    });
+    form.addEventListener("submit", async (e) => {
+      if (e.submitter?.value !== "ok") return;
+      e.preventDefault(); err.textContent = "";
+      const fd = new FormData(form), content = {};
+      langs.forEach(l => { content[l] = { title: fd.get("title-" + l).trim(), text: fd.get("text-" + l).trim(), button: fd.get("button-" + l).trim() }; });
+      const body = { slot: fd.get("slot"), category: fd.get("category") || "", content, langs: langs.filter(l => fd.get("lang-" + l)), link: fd.get("link").trim(),
+        imageDesktop: fd.get("slot") === "strip" ? "" : images.imageDesktop, imageMobile: fd.get("slot") === "strip" ? "" : images.imageMobile,
+        startsAt: fromLocal(fd.get("startsAt")), endsAt: fromLocal(fd.get("endsAt")), sort: Number(fd.get("sort")) || 0, active: !!fd.get("active") };
+      try { await (b ? api("/banners/" + b.id, body, "PUT") : api("/banners", body)); dlg.close(); toast(t("ok")); viewBanners(); }
+      catch (x) { err.textContent = errText(x.code); }
+    });
+    dlg.addEventListener("close", () => dlg.remove());
+    dlg.showModal();
   }
 
   // ---------- старт ----------

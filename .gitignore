@@ -18,3 +18,4 @@ node_modules/
 wrangler.local.toml
 *.sqlite*
 coverage/
+uploads/

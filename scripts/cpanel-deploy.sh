@@ -14,14 +14,19 @@ STAMP="$HOME/.sofizar-deployed"
 
 if [ ! -d "$REPO/.git" ]; then
   git clone -q --depth 1 --filter=blob:none --sparse https://github.com/baxtiyorsamugov/zargar.git "$REPO"
-  git -C "$REPO" sparse-checkout set frontend server
+  git -C "$REPO" sparse-checkout set frontend server scripts
 fi
 cd "$REPO"
-# сайт + серверная часть (API) — остальное из репозитория на хостинге не нужно
-git sparse-checkout set frontend server
+# сайт + серверная часть (API) + скрипты деплоя — остальное из репозитория на хостинге не нужно
+git sparse-checkout set frontend server scripts
 git fetch -q --depth 1 origin main
 git reset -q --hard origin/main
 REV="$(git rev-parse HEAD)"
+# скрипт обновляет сам себя и шаблон .htaccess из репозитория (сработает со следующего запуска)
+for pair in "cpanel-deploy.sh:sofizar-deploy.sh" "cpanel.htaccess:sofizar.htaccess"; do
+  src="$REPO/scripts/${pair%%:*}" dst="$HOME/bin/${pair##*:}"
+  if [ -f "$src" ] && ! cmp -s "$src" "$dst"; then cp "$src" "$dst.new" && chmod +x "$dst.new" && mv "$dst.new" "$dst"; fi
+done
 OLD="$(cat "$STAMP" 2>/dev/null || true)"
 
 # ничего не изменилось — выходим тихо
@@ -32,11 +37,11 @@ fi
 mkdir -p "$WEB"
 # --delete убирает старые файлы сайта; служебные папки хостинга не трогаем.
 # Файлы Cloudflare (_worker.js, _routes.json, _headers) на хостинге не нужны.
-KEEP='^(\.well-known|cgi-bin|api|\.htaccess\.local)$'
+KEEP='^(\.well-known|cgi-bin|api|uploads|\.htaccess\.local)$'
 SKIP='^(_worker\.js|_routes\.json|_headers|_redirects)$'
 if command -v rsync >/dev/null 2>&1; then
   rsync -a --delete \
-    --exclude '.well-known/' --exclude 'cgi-bin/' --exclude '.htaccess.local' \
+    --exclude '.well-known/' --exclude 'cgi-bin/' --exclude 'api/' --exclude 'uploads/' --exclude '.htaccess.local' \
     --exclude '_worker.js' --exclude '_routes.json' --exclude '_headers' --exclude '_redirects' \
     "$REPO/frontend/" "$WEB/"
 else

@@ -17,56 +17,73 @@
   let requestedSeason = season;
   let changingSeason = false;
 
+  // Первый экран: два фильма бренда + баннеры из админки (слот «hero») как дополнительные слайды.
   const films = $$(".hero-films video", root);
-  const filmButtons = $$("[data-film-index]", root);
+  const heroBanner = $(".hero-banner", root);
+  const dotsBox = $(".hero-dots", root);
   const filmArrows = $$("[data-film-step]", root);
   const playButton = $("#heroPlay", root);
+  let slides = [...films];
   let activeFilm = 0;
   let playing = !reducedMotion.matches;
   let filmInView = false;
+  let imageTimer = 0;
+  const isVideo = (el) => el.tagName === "VIDEO";
 
+  function renderDots() {
+    dotsBox.innerHTML = slides.map((_, i) => `<button type="button" data-film-index="${i}"></button>`).join("");
+    $$("[data-film-index]", dotsBox).forEach((button, index) => button.addEventListener("click", () => selectFilm(index)));
+  }
   function renderFilmLabels() {
     playButton.setAttribute("aria-label", t(playing ? "pauseFilm" : "playFilm"));
     playButton.classList.toggle("is-paused", !playing);
-    filmButtons.forEach((button, index) => {
+    $$("[data-film-index]", dotsBox).forEach((button, index) => {
       button.setAttribute("aria-label", `${t("showFilm")} ${index + 1}`);
       button.setAttribute("aria-pressed", index === activeFilm);
     });
     filmArrows.forEach((button) => {
       button.setAttribute("aria-label", t(button.dataset.filmStep === "-1" ? "prevFilm" : "nextFilm"));
     });
+    const controls = slides.length > 1;
+    dotsBox.hidden = !controls; filmArrows.forEach((b) => { b.hidden = !controls; });
   }
 
   function updatePlayback() {
-    const video = films[activeFilm];
-    if (!playing || !filmInView || document.hidden) {
-      video.pause();
+    clearTimeout(imageTimer);
+    const slide = slides[activeFilm];
+    heroBanner.classList.toggle("is-banner-slide", !isVideo(slide));
+    if (!isVideo(slide)) {
+      // картинка из админки: 7 секунд, затем следующий слайд
+      if (playing && filmInView && !document.hidden && slides.length > 1) imageTimer = setTimeout(() => selectFilm((activeFilm + 1) % slides.length), 7000);
       return;
     }
-    if (!video.hasAttribute("src")) video.src = `assets/video/sofizar-${video.dataset.film}.mp4`;
-    video.play().catch((error) => {
-      if (error.name === "AbortError" || video !== films[activeFilm]) return;
+    if (!playing || !filmInView || document.hidden) {
+      slide.pause();
+      return;
+    }
+    if (!slide.hasAttribute("src")) slide.src = `assets/video/sofizar-${slide.dataset.film}.mp4`;
+    slide.play().catch((error) => {
+      if (error.name === "AbortError" || slide !== slides[activeFilm]) return;
       playing = false;
       renderFilmLabels();
     });
   }
 
   function selectFilm(index) {
-    if (index === activeFilm) return;
-    films[activeFilm].pause();
+    if (index === activeFilm || !slides[index]) return;
+    if (isVideo(slides[activeFilm])) slides[activeFilm].pause();
     activeFilm = index;
-    films.forEach((video, i) => video.classList.toggle("is-active", i === index));
-    if (films[index].ended) films[index].currentTime = 0;
+    slides.forEach((el, i) => el.classList.toggle("is-active", i === index));
+    if (isVideo(slides[index]) && slides[index].ended) slides[index].currentTime = 0;
     renderFilmLabels();
     updatePlayback();
   }
 
-  films.forEach((video, index) => video.addEventListener("ended", () => {
-    if (playing && index === activeFilm) selectFilm((index + 1) % films.length);
+  films.forEach((video) => video.addEventListener("ended", () => {
+    if (playing && video === slides[activeFilm]) selectFilm((activeFilm + 1) % slides.length);
   }));
-  filmButtons.forEach((button, index) => button.addEventListener("click", () => selectFilm(index)));
   filmArrows.forEach((button) => button.addEventListener("click", () => {
-    selectFilm((activeFilm + Number(button.dataset.filmStep) + films.length) % films.length);
+    selectFilm((activeFilm + Number(button.dataset.filmStep) + slides.length) % slides.length);
   }));
   playButton.addEventListener("click", () => {
     playing = !playing;
@@ -78,7 +95,33 @@
     filmInView = entry.isIntersecting;
     updatePlayback();
   });
-  filmObserver.observe($(".hero-banner", root));
+  filmObserver.observe(heroBanner);
+
+  // баннеры из админки
+  let heroBanners = [];
+  function renderHeroBanners() {
+    $$(".hero-slide", heroBanner).forEach((el) => el.remove());
+    const lang = SZ.state.lang;
+    const own = heroBanners.filter((b) => b.langs.includes(lang));
+    const box = $(".hero-films", heroBanner);
+    const added = own.map((b) => {
+      const c = b.content[lang] || {};
+      const el = document.createElement(b.link ? "a" : "div");
+      el.className = "hero-slide";
+      if (b.link) el.href = b.link;
+      el.innerHTML = `<picture>${b.imageMobile ? `<source media="(max-width: 700px)" srcset="${SZ.esc(b.imageMobile)}">` : ""}<img src="${SZ.esc(b.imageDesktop)}" alt="${SZ.esc(c.title || "SOFIZAR")}" loading="lazy" decoding="async"></picture>
+        ${c.title || c.text || c.button ? `<div class="hero-slide-copy">${c.title ? `<h2>${SZ.esc(c.title)}</h2>` : ""}${c.text ? `<p>${SZ.esc(c.text)}</p>` : ""}${c.button ? `<span class="btn btn-dark">${SZ.esc(c.button)}</span>` : ""}</div>` : ""}`;
+      box.append(el);
+      return el;
+    });
+    const current = slides[activeFilm];
+    slides = [...films, ...added];
+    activeFilm = Math.max(0, slides.indexOf(current));
+    slides.forEach((el, i) => el.classList.toggle("is-active", i === activeFilm));
+    renderDots(); renderFilmLabels(); updatePlayback();
+  }
+  renderDots();
+  SZ.banners?.then((list) => { heroBanners = list.filter((b) => b.slot === "hero"); if (heroBanners.length) renderHeroBanners(); });
 
   function renderSeason() {
     const labels = t("seasons");
@@ -193,4 +236,5 @@
   });
 
   onChange(render);
+  onChange(() => { if (heroBanners.length) renderHeroBanners(); });
 })();

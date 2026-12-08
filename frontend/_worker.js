@@ -523,6 +523,214 @@ async function tick(env, now, send, callBilling = billing) {
   }
 }
 
+// server/stats.mjs
+var TZ_OFFSET = 5 * 3600;
+var dayOf = (ts) => new Date((ts + TZ_OFFSET) * 1e3).toISOString().slice(0, 10);
+var dayStart = (day) => Date.parse(day + "T00:00:00Z") / 1e3 - TZ_OFFSET;
+var SOURCES = /* @__PURE__ */ new Set(["direct", "google", "yandex", "instagram", "telegram", "facebook", "other"]);
+var DEVICES = /* @__PURE__ */ new Set(["mobile", "tablet", "desktop"]);
+var BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|pingdom|monitor|curl|wget|python|axios/i;
+async function recordHit(request, env, body, now) {
+  if (BOT.test(request.headers.get("user-agent") || "")) return { ok: true };
+  if (typeof body.vid !== "string" || !/^[a-f0-9-]{36}$/.test(body.vid)) fail("VISIT_INVALID");
+  const vid = await hmac(env.AUTH_SECRET, "visit:" + body.vid);
+  await rate(env.DB, "hit:" + vid, 300, 3600, now);
+  const source = SOURCES.has(body.source) ? body.source : "other", device = DEVICES.has(body.device) ? body.device : "desktop";
+  const region = /^[A-Z]{2}$/.test(body.region || "") ? body.region : "";
+  await env.DB.prepare(`INSERT INTO visits(day,vid,views,device,source,region,first_at) VALUES (?,?,1,?,?,?,?)
+    ON CONFLICT(day,vid) DO UPDATE SET views=views+1`).bind(dayOf(now), vid, device, source, region, now).run();
+  return { ok: true };
+}
+var json = (v, d) => {
+  try {
+    return JSON.parse(v);
+  } catch {
+    return d;
+  }
+};
+async function summary(env, from, to) {
+  const a = dayStart(from), b = dayStart(to) + 86400;
+  const visits = await env.DB.prepare("SELECT COUNT(DISTINCT vid) AS visitors, COALESCE(SUM(views),0) AS views FROM visits WHERE day>=? AND day<=?").bind(from, to).first();
+  const regs = await env.DB.prepare("SELECT COUNT(*) AS n FROM users WHERE created_at>=? AND created_at<?").bind(a, b).first();
+  const { results: orders } = await env.DB.prepare("SELECT user_id,status,receive,total,items,created_at FROM orders WHERE deleted_at IS NULL AND created_at>=? AND created_at<?").bind(a, b).all();
+  const valid = orders.filter((o) => o.status !== "cancelled");
+  const revenue = valid.reduce((n, o) => n + o.total, 0) / 100;
+  return {
+    visitors: visits.visitors,
+    views: visits.views,
+    registrations: regs.n,
+    orders: valid.length,
+    cancelled: orders.length - valid.length,
+    customers: new Set(valid.map((o) => o.user_id)).size,
+    revenue,
+    avgCheck: valid.length ? Math.round(revenue / valid.length) : 0,
+    conversion: visits.visitors ? Math.round(valid.length / visits.visitors * 1e4) / 100 : 0,
+    _orders: valid
+  };
+}
+async function stats(env, url, now) {
+  const today = dayOf(now), ok = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || "") && Number.isFinite(Date.parse(d));
+  let from = url.searchParams.get("from"), to = url.searchParams.get("to");
+  if (!ok(from)) from = today;
+  if (!ok(to)) to = today;
+  if (from > to) [from, to] = [to, from];
+  const days = Math.round((Date.parse(to) - Date.parse(from)) / 864e5) + 1;
+  if (days > 400) fail("PERIOD_TOO_LONG");
+  const prevTo = new Date(Date.parse(from) - 864e5).toISOString().slice(0, 10), prevFrom = new Date(Date.parse(from) - days * 864e5).toISOString().slice(0, 10);
+  const [cur, prev] = await Promise.all([summary(env, from, to), summary(env, prevFrom, prevTo)]);
+  const receive = { pickup: 0, courier: 0 }, kind = { stock: 0, preorder: 0 }, top = /* @__PURE__ */ new Map(), byDay = /* @__PURE__ */ new Map();
+  for (let i = 0; i < days; i++) byDay.set(new Date(Date.parse(from) + i * 864e5).toISOString().slice(0, 10), { visitors: 0, orders: 0, revenue: 0 });
+  for (const o of cur._orders) {
+    receive[o.receive] = (receive[o.receive] || 0) + 1;
+    const items = json(o.items, []), d = byDay.get(dayOf(o.created_at));
+    if (d) {
+      d.orders++;
+      d.revenue += o.total / 100;
+    }
+    if (items.some((i) => i.type === "preorder")) kind.preorder++;
+    if (items.some((i) => i.type === "stock")) kind.stock++;
+    for (const i of items) {
+      const row = top.get(i.id) || { id: i.id, name: i.name, article: i.article, image: i.image, qty: 0, sum: 0, orders: 0 };
+      row.qty += i.qty;
+      row.sum += i.price * i.qty / 100;
+      row.orders++;
+      top.set(i.id, row);
+    }
+  }
+  const { results: daily } = await env.DB.prepare("SELECT day, COUNT(*) AS visitors FROM visits WHERE day>=? AND day<=? GROUP BY day").bind(from, to).all();
+  for (const r of daily) if (byDay.has(r.day)) byDay.get(r.day).visitors = r.visitors;
+  const { results: sources } = await env.DB.prepare("SELECT source, COUNT(*) AS n FROM visits WHERE day>=? AND day<=? GROUP BY source ORDER BY n DESC").bind(from, to).all();
+  const { results: devices } = await env.DB.prepare("SELECT device, COUNT(*) AS n FROM visits WHERE day>=? AND day<=? GROUP BY device ORDER BY n DESC").bind(from, to).all();
+  const strip = ({ _orders, ...rest }) => rest;
+  return {
+    from,
+    to,
+    prevFrom,
+    prevTo,
+    current: strip(cur),
+    previous: strip(prev),
+    receive,
+    kind,
+    top: [...top.values()].sort((x, y) => y.qty - x.qty || y.sum - x.sum).slice(0, 100),
+    daily: [...byDay.entries()].map(([day, v]) => ({ day, ...v })),
+    sources,
+    devices
+  };
+}
+
+// server/banners.mjs
+var SLOTS = ["hero", "strip", "category"];
+var CATEGORIES2 = ["", "rings", "earrings", "bracelets", "chains", "pendants"];
+var LANGS = ["uz", "ru", "en"];
+var json2 = (v, d) => {
+  try {
+    return JSON.parse(v);
+  } catch {
+    return d;
+  }
+};
+var view = (b) => ({
+  id: b.id,
+  slot: b.slot,
+  category: b.category,
+  content: json2(b.content, {}),
+  langs: json2(b.langs, LANGS),
+  link: b.link,
+  imageDesktop: b.image_desktop,
+  imageMobile: b.image_mobile,
+  startsAt: b.starts_at,
+  endsAt: b.ends_at,
+  active: !!b.active,
+  sort: b.sort,
+  updatedAt: b.updated_at
+});
+async function publicBanners(env, now) {
+  const { results } = await env.DB.prepare(`SELECT * FROM banners WHERE deleted_at IS NULL AND active=1
+    AND (starts_at IS NULL OR starts_at<=?) AND (ends_at IS NULL OR ends_at>?) ORDER BY slot, sort, created_at`).bind(now, now).all();
+  return { banners: results.map((b) => {
+    const v = view(b);
+    delete v.active;
+    delete v.startsAt;
+    delete v.updatedAt;
+    return v;
+  }) };
+}
+async function listBanners(env) {
+  const { results } = await env.DB.prepare("SELECT * FROM banners WHERE deleted_at IS NULL ORDER BY slot, sort, created_at").all();
+  return { banners: results.map(view) };
+}
+var imagePath = (v) => {
+  const s = textField(v, 300, "BANNER_INVALID");
+  if (s && !/^uploads\/[a-z0-9/_-]+\.(webp|jpe?g|png)$/i.test(s)) fail("BANNER_INVALID");
+  return s;
+};
+var link = (v) => {
+  const s = textField(v, 500, "BANNER_INVALID");
+  if (s && !/^(https:\/\/|\/|[a-z0-9-]+\.html)/i.test(s)) fail("BANNER_LINK_INVALID");
+  return s;
+};
+var time = (v) => v == null || v === "" ? null : Number.isSafeInteger(v) && v > 0 ? v : fail("BANNER_INVALID");
+function bannerData(body) {
+  if (!SLOTS.includes(body.slot)) fail("BANNER_INVALID");
+  const category = body.slot === "category" ? CATEGORIES2.includes(body.category) ? body.category : fail("BANNER_INVALID") : "";
+  const content = {};
+  for (const l of LANGS) {
+    const c = body.content?.[l] || {};
+    content[l] = { title: textField(c.title, 120, "BANNER_INVALID"), text: textField(c.text, 300, "BANNER_INVALID"), button: textField(c.button, 40, "BANNER_INVALID") };
+  }
+  const langs = Array.isArray(body.langs) ? LANGS.filter((l) => body.langs.includes(l)) : LANGS;
+  if (!langs.length) fail("BANNER_LANGS_REQUIRED");
+  const d = {
+    slot: body.slot,
+    category,
+    content,
+    langs,
+    link: link(body.link),
+    imageDesktop: imagePath(body.imageDesktop),
+    imageMobile: imagePath(body.imageMobile),
+    startsAt: time(body.startsAt),
+    endsAt: time(body.endsAt),
+    active: body.active === false ? 0 : 1,
+    sort: Number.isSafeInteger(body.sort) ? body.sort : 0
+  };
+  if (d.slot !== "strip" && !d.imageDesktop) fail("BANNER_IMAGE_REQUIRED");
+  if (d.slot === "strip" && !langs.some((l) => content[l].text || content[l].title)) fail("BANNER_TEXT_REQUIRED");
+  if (d.startsAt && d.endsAt && d.endsAt <= d.startsAt) fail("BANNER_DATES_INVALID");
+  return d;
+}
+async function saveBanner(env, id, body, now) {
+  const d = bannerData(body), bid = id || crypto.randomUUID();
+  if (id && !await env.DB.prepare("SELECT id FROM banners WHERE id=? AND deleted_at IS NULL").bind(id).first()) fail("BANNER_NOT_FOUND", 404);
+  await env.DB.prepare(`INSERT INTO banners(id,slot,category,content,langs,link,image_desktop,image_mobile,starts_at,ends_at,active,sort,created_at,updated_at)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET slot=excluded.slot,category=excluded.category,content=excluded.content,langs=excluded.langs,
+    link=excluded.link,image_desktop=excluded.image_desktop,image_mobile=excluded.image_mobile,starts_at=excluded.starts_at,ends_at=excluded.ends_at,
+    active=excluded.active,sort=excluded.sort,updated_at=excluded.updated_at`).bind(bid, d.slot, d.category, JSON.stringify(d.content), JSON.stringify(d.langs), d.link, d.imageDesktop, d.imageMobile, d.startsAt, d.endsAt, d.active, d.sort, now, now).run();
+  return { banner: view(await env.DB.prepare("SELECT * FROM banners WHERE id=?").bind(bid).first()) };
+}
+var SIGNATURES = [
+  ["image/webp", (b) => b[0] === 82 && b[1] === 73 && b[2] === 70 && b[3] === 70 && b[8] === 87 && b[9] === 69 && b[10] === 66 && b[11] === 80, "webp"],
+  ["image/jpeg", (b) => b[0] === 255 && b[1] === 216 && b[2] === 255, "jpg"],
+  ["image/png", (b) => b[0] === 137 && b[1] === 80 && b[2] === 78 && b[3] === 71, "png"]
+];
+async function uploadImage(env, request, staff, now) {
+  if (!env.UPLOADS) fail("UPLOADS_UNAVAILABLE", 503);
+  const length = Number(request.headers.get("content-length") || 0);
+  if (length > 5 * 1024 * 1024) fail("UPLOAD_TOO_LARGE", 413);
+  const bytes = new Uint8Array(await request.arrayBuffer());
+  if (!bytes.length || bytes.length > 5 * 1024 * 1024) fail("UPLOAD_TOO_LARGE", 413);
+  const sig = SIGNATURES.find(([, test]) => test(bytes));
+  if (!sig) fail("UPLOAD_TYPE", 415);
+  const id = crypto.randomUUID(), path = `uploads/banners/${new Date(now * 1e3).toISOString().slice(0, 7)}/${id}.${sig[2]}`;
+  const width = Number(request.headers.get("x-image-width")) || 0, height = Number(request.headers.get("x-image-height")) || 0;
+  await env.UPLOADS.put(path, bytes, sig[0]);
+  await env.DB.prepare("INSERT INTO uploads(id,path,type,size,width,height,staff_id,created_at) VALUES (?,?,?,?,?,?,?,?)").bind(id, path, sig[0], bytes.length, Math.min(width, 2e4), Math.min(height, 2e4), staff.id, now).run();
+  return { upload: { id, path, type: sig[0], size: bytes.length, width, height } };
+}
+async function listUploads(env) {
+  const { results } = await env.DB.prepare("SELECT id,path,type,size,width,height,created_at FROM uploads ORDER BY created_at DESC LIMIT 200").all();
+  return { uploads: results };
+}
+
 // server/admin.mjs
 var ROLES = ["admin", "operator", "content"];
 var SESSION_TTL = 12 * 3600;
@@ -624,7 +832,7 @@ async function openSession(request, env, staff, now, newPassword = null) {
   await env.DB.batch(statements);
   return { data: { staff: publicStaff({ ...staff, password_hash: staff.password_hash || newPassword }), csrf: csrfToken }, cookie: adminCookie(request, raw, SESSION_TTL) };
 }
-var json = (value, fallback) => {
+var json3 = (value, fallback) => {
   try {
     return JSON.parse(value);
   } catch {
@@ -632,7 +840,7 @@ var json = (value, fallback) => {
   }
 };
 function listItem(row) {
-  const customer = json(row.customer, {}), items = json(row.items, []);
+  const customer = json3(row.customer, {}), items = json3(row.items, []);
   return {
     id: row.id,
     number: row.number,
@@ -688,7 +896,7 @@ async function listOrders(env, url) {
   return { orders: results.slice(0, 50).map(listItem), more: results.length > 50, page };
 }
 function partView(part) {
-  const payload = json(part.payload, {});
+  const payload = json3(part.payload, {});
   return {
     id: part.id,
     type: payload.order_type,
@@ -696,7 +904,7 @@ function partView(part) {
     submitted: !!part.submitted,
     attempts: part.attempts,
     error: part.last_error || null,
-    errorDetail: part.error_detail ? json(part.error_detail, part.error_detail) : null,
+    errorDetail: part.error_detail ? json3(part.error_detail, part.error_detail) : null,
     nextAttempt: part.next_attempt,
     delivery: payload.delivery || {},
     payment: payload.payment || {}
@@ -712,7 +920,7 @@ async function orderDetail(env, id) {
     env.DB.prepare("SELECT id,state,attempts,last_error,created_at,sent_at,sequence FROM sms_outbox WHERE order_id=? ORDER BY sequence").bind(id).all()
   ]);
   const views = parts.map(partView), delivery = views.find((p) => p.delivery?.method)?.delivery || { method: order.receive };
-  const items = json(order.items, []).map((i) => ({ ...i, price: i.price / 100 }));
+  const items = json3(order.items, []).map((i) => ({ ...i, price: i.price / 100 }));
   for (const p of views) if (p.errorDetail) {
     const text = JSON.stringify(p.errorDetail);
     p.missing = items.filter((i) => text.includes(i.id) || i.article && text.includes(i.article)).map((i) => ({ name: i.name, article: i.article, size: i.size, weight: i.weight }));
@@ -723,7 +931,7 @@ async function orderDetail(env, id) {
       language: order.language,
       comment: order.comment,
       items,
-      customer: json(order.customer, {}),
+      customer: json3(order.customer, {}),
       delivery,
       deletedAt: order.deleted_at,
       deleteReason: order.delete_reason,
@@ -731,7 +939,7 @@ async function orderDetail(env, id) {
     },
     parts: views,
     sms: sms.map((s) => ({ id: s.id, state: s.state, attempts: s.attempts, error: s.last_error, createdAt: s.created_at, sentAt: s.sent_at })),
-    history: history.map((h) => ({ kind: h.kind, detail: json(h.detail, {}), staff: h.staff_name || null, at: h.created_at }))
+    history: history.map((h) => ({ kind: h.kind, detail: json3(h.detail, {}), staff: h.staff_name || null, at: h.created_at }))
   };
 }
 async function orderAction(env, staff, id, body, now, send) {
@@ -796,6 +1004,44 @@ async function saveStaff(env, actor, id, body, now) {
   await env.DB.batch(statements);
   return { staff: publicStaff(await env.DB.prepare("SELECT * FROM staff WHERE id=?").bind(id).first()) };
 }
+async function listClients(env, url) {
+  const q = (url.searchParams.get("q") || "").trim().slice(0, 40), page = Math.max(0, Number.parseInt(url.searchParams.get("page") || "0", 10) || 0);
+  const digits = q.replace(/\D/g, ""), args = [];
+  let where = "1=1";
+  if (q) {
+    where = "(users.phone LIKE ? OR users.first_name LIKE ? OR users.last_name LIKE ?)";
+    args.push("%" + (digits.length >= 3 ? digits : q) + "%", "%" + q + "%", "%" + q + "%");
+  }
+  const { results } = await env.DB.prepare(`SELECT users.*, COUNT(orders.id) AS order_count,
+      COALESCE(SUM(CASE WHEN orders.status<>'cancelled' THEN orders.total ELSE 0 END),0) AS order_sum, MAX(orders.created_at) AS last_order
+    FROM users LEFT JOIN orders ON orders.user_id=users.id AND orders.deleted_at IS NULL
+    WHERE ${where} GROUP BY users.id ORDER BY users.created_at DESC LIMIT 51 OFFSET ?`).bind(...args, page * 50).all();
+  return { clients: results.slice(0, 50).map(clientView), more: results.length > 50, page };
+}
+var clientView = (u) => ({
+  id: u.id,
+  phone: u.phone,
+  name: `${u.first_name} ${u.last_name}`.trim(),
+  email: u.email,
+  birthday: u.birthday,
+  language: u.language,
+  createdAt: u.created_at,
+  orders: u.order_count ?? void 0,
+  sum: u.order_sum != null ? u.order_sum / 100 : void 0,
+  lastOrder: u.last_order ?? void 0
+});
+async function clientDetail(env, id) {
+  const user = await env.DB.prepare("SELECT * FROM users WHERE id=?").bind(id).first();
+  if (!user) fail("CLIENT_NOT_FOUND", 404);
+  const { results } = await env.DB.prepare("SELECT orders.*, 0 AS problem FROM orders WHERE user_id=? ORDER BY created_at DESC LIMIT 200").bind(id).all();
+  const orders = results.map(listItem);
+  return { client: {
+    ...clientView(user),
+    addresses: json3(user.addresses, []),
+    orders: orders.filter((o) => !o.deleted).length,
+    sum: orders.filter((o) => !o.deleted && o.status !== "cancelled").reduce((n, o) => n + o.total, 0)
+  }, orders };
+}
 async function adminRoute(request, env, path, now, send, respond) {
   if (path === "/api/admin/login" && request.method === "POST") {
     requireOrigin(request);
@@ -838,7 +1084,45 @@ async function adminRoute(request, env, path, now, send, respond) {
       (SELECT COUNT(*) FROM orders WHERE deleted_at IS NULL AND ${PROBLEM}) AS problems`).bind(day).first();
     return respond({ today: row.today, active: row.active, problems: row.problems });
   }
+  if (path === "/api/admin/banners" && request.method === "GET") {
+    allow(staff, "admin", "content");
+    return respond(await listBanners(env));
+  }
+  if (path === "/api/admin/banners" && request.method === "POST") {
+    allow(staff, "admin", "content");
+    const r = await saveBanner(env, null, await jsonBody(request), now);
+    await audit(env, staff.id, "banner_created", "banner:" + r.banner.id, { slot: r.banner.slot, title: r.banner.content.ru?.title || r.banner.content.uz?.title || "" }, now);
+    return respond(r, 201);
+  }
+  m = path.match(/^\/api\/admin\/banners\/([0-9a-f-]{36})$/);
+  if (m && request.method === "PUT") {
+    allow(staff, "admin", "content");
+    const body = await jsonBody(request);
+    if (body.delete === true) {
+      const row = await env.DB.prepare("UPDATE banners SET deleted_at=?,updated_at=? WHERE id=? AND deleted_at IS NULL RETURNING id").bind(now, now, m[1]).first();
+      if (!row) fail("BANNER_NOT_FOUND", 404);
+      await audit(env, staff.id, "banner_deleted", "banner:" + m[1], {}, now);
+      return respond({ ok: true });
+    }
+    const r = await saveBanner(env, m[1], body, now);
+    await audit(env, staff.id, "banner_updated", "banner:" + m[1], { slot: r.banner.slot, active: r.banner.active }, now);
+    return respond(r);
+  }
+  if (path === "/api/admin/uploads" && request.method === "GET") {
+    allow(staff, "admin", "content");
+    return respond(await listUploads(env));
+  }
+  if (path === "/api/admin/uploads" && request.method === "POST") {
+    allow(staff, "admin", "content");
+    const r = await uploadImage(env, request, staff, now);
+    await audit(env, staff.id, "image_uploaded", r.upload.path, { size: r.upload.size }, now);
+    return respond(r, 201);
+  }
   allow(staff, "admin");
+  if (path === "/api/admin/stats" && request.method === "GET") return respond(await stats(env, url, now));
+  if (path === "/api/admin/clients" && request.method === "GET") return respond(await listClients(env, url));
+  m = path.match(/^\/api\/admin\/clients\/([0-9a-f-]{36})$/);
+  if (m && request.method === "GET") return respond(await clientDetail(env, m[1]));
   if (path === "/api/admin/staff" && request.method === "GET") {
     const { results } = await env.DB.prepare("SELECT * FROM staff ORDER BY active DESC, created_at").all();
     return respond({ staff: results.map(publicStaff) });
@@ -850,7 +1134,7 @@ async function adminRoute(request, env, path, now, send, respond) {
     const page = Math.max(0, Number.parseInt(url.searchParams.get("page") || "0", 10) || 0);
     const { results } = await env.DB.prepare(`SELECT audit_log.*, staff.name AS staff_name FROM audit_log LEFT JOIN staff ON staff.id=audit_log.staff_id
       ORDER BY audit_log.created_at DESC, audit_log.rowid DESC LIMIT 101 OFFSET ?`).bind(page * 100).all();
-    return respond({ entries: results.slice(0, 100).map((r) => ({ action: r.action, target: r.target, detail: json(r.detail, {}), staff: r.staff_name, at: r.created_at })), more: results.length > 100 });
+    return respond({ entries: results.slice(0, 100).map((r) => ({ action: r.action, target: r.target, detail: json3(r.detail, {}), staff: r.staff_name, at: r.created_at })), more: results.length > 100 });
   }
   fail("NOT_FOUND", 404);
 }
@@ -889,6 +1173,11 @@ function createHandler({ send = sendSms, clock = () => Math.floor(Date.now() / 1
       }
       if (!["GET", "POST", "PUT"].includes(request.method)) fail("METHOD_NOT_ALLOWED", 405);
       if (path.startsWith("/api/admin/")) return await adminRoute(request, env, path, now, send, response);
+      if (path === "/api/banners" && request.method === "GET") return response(await publicBanners(env, now), 200, { "Cache-Control": "public, max-age=60", Vary: "Accept-Encoding" });
+      if (path === "/api/stats/hit" && request.method === "POST") {
+        requireOrigin(request);
+        return response(await recordHit(request, env, await jsonBody(request, 2e3), now));
+      }
       if (request.method !== "GET") requireOrigin(request);
       if (path === "/api/auth/request" && request.method === "POST") return response(await requestCode(request, env, await jsonBody(request), now, send));
       if (path === "/api/auth/verify" && request.method === "POST") {
