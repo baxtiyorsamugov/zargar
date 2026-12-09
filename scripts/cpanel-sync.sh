@@ -22,6 +22,13 @@ export OUT_DIR="$WEB/data"
 echo "$(date '+%F %T') sync start"
 # фото из репозитория (выгрузка 02.12.2026) уже на месте — заново качаем только новые и изменённые
 "$NODE" "$REPO/api-sync/sync.mjs" --seed-state 2026-12-02T16:00:00+05:00
+# фото из 1С приходят в исходном размере (до 1–2 МБ) — уменьшаем до 800 px, JPEG q80, как в репозитории
+PY="$(command -v python3 || true)"
+if [ -n "$PY" ] && "$PY" -c 'import PIL' 2>/dev/null; then
+  IMG_DIR="$WEB/data/img" KEEP_ORIG=0 "$PY" "$REPO/api-sync/resize_images.py" || echo "$(date '+%F %T') resize: были ошибки"
+else
+  echo "$(date '+%F %T') resize пропущен: нет python3 с Pillow (python3 -m pip install --user Pillow)"
+fi
 # дальше деплой не перезаписывает data/ версией из репозитория
 touch "$WEB/data/.host-sync"
 # версия в ссылке = хеш файла, чтобы браузеры и кеш хостинга сразу взяли новый каталог
