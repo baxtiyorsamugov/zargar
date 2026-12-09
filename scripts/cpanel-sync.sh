@@ -22,6 +22,13 @@ export OUT_DIR="$WEB/data"
 echo "$(date '+%F %T') sync start"
 # фото из репозитория (выгрузка 02.12.2026) уже на месте — заново качаем только новые и изменённые
 "$NODE" "$REPO/api-sync/sync.mjs" --seed-state 2026-12-02T16:00:00+05:00
+# фото из 1С приходят в исходном размере (до 1–2 МБ) — уменьшаем до 800 px, JPEG q80, как в репозитории.
+# Нужен sharp в ~/sofizar-tools (npm i sharp — один раз).
+if [ -d "$HOME/sofizar-tools/node_modules/sharp" ]; then
+  SHARP_DIR="$HOME/sofizar-tools" IMG_DIR="$WEB/data/img" "$NODE" "$REPO/api-sync/resize-images.mjs" || echo "$(date '+%F %T') resize: были ошибки"
+else
+  echo "$(date '+%F %T') resize пропущен: нет ~/sofizar-tools/node_modules/sharp"
+fi
 # дальше деплой не перезаписывает data/ версией из репозитория
 touch "$WEB/data/.host-sync"
 # версия в ссылке = хеш файла, чтобы браузеры и кеш хостинга сразу взяли новый каталог
