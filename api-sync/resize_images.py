@@ -18,14 +18,12 @@ MAX = 800
 # можно ограничить время одного запуска: RESIZE_BUDGET=150 python resize_images.py (повторный запуск продолжит)
 BUDGET = float(os.environ.get("RESIZE_BUDGET", "0"))
 HERE = Path(__file__).resolve().parent
-# на хостинге: IMG_DIR=~/public_html/data/img, KEEP_ORIG=0 (оригиналы не храним — при надобности 1С отдаст заново)
-IMG = Path(os.environ.get("IMG_DIR") or HERE.parent / "frontend" / "data" / "img")
-ORIG = None if os.environ.get("KEEP_ORIG") == "0" else HERE.parent.parent / "api-samples" / "img-orig"
+IMG = HERE.parent / "frontend" / "data" / "img"
+ORIG = HERE.parent.parent / "api-samples" / "img-orig"
 
 
 def main() -> int:
-    if ORIG:
-        ORIG.mkdir(parents=True, exist_ok=True)
+    ORIG.mkdir(parents=True, exist_ok=True)
     done = skipped = failed = 0
     before = after = 0
     t0 = time.time()
@@ -40,8 +38,7 @@ def main() -> int:
                     skipped += 1
                     continue
                 size0 = f.stat().st_size
-                if ORIG:
-                    shutil.copy2(f, ORIG / f.name)
+                shutil.copy2(f, ORIG / f.name)
                 im.draft("RGB", (MAX, MAX))  # JPEG декодируется сразу в уменьшенном виде — в разы быстрее
                 im = ImageOps.exif_transpose(im).convert("RGB")
                 im.thumbnail((MAX, MAX), Image.LANCZOS)
