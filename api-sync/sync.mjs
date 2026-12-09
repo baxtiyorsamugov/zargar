@@ -75,7 +75,11 @@ async function syncImages(api, catalog, imgDir) {
     if (state[p.id] === p.image_updated_at && existsSync(file)) { same++; continue; }
     if (!state[p.id] && SEED && Date.parse(p.image_updated_at) <= SEED && existsSync(file)) { state[p.id] = p.image_updated_at; same++; continue; }
     const r = await api.getImage(p.id, { ifModifiedSince: existsSync(file) ? state[p.id] : undefined });
-    if (r.status === 200) { writeAtomic(file, r.buffer); state[p.id] = p.image_updated_at; got++; }
+    if (r.status === 200) {
+      writeAtomic(file, r.buffer); state[p.id] = p.image_updated_at; got++;
+      // прогресс сохраняется каждые 100 фото: оборвалась выгрузка — следующая продолжит с этого места
+      if (got % 100 === 0) writeAtomic(statePath, JSON.stringify(state, null, 1));
+    }
     else if (r.status === 304) { state[p.id] = p.image_updated_at; same++; }
     else { missing++; p.image = null; }
   }
