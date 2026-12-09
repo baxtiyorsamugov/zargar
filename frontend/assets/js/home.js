@@ -61,7 +61,7 @@
       slide.pause();
       return;
     }
-    if (!slide.hasAttribute("src")) slide.src = `assets/video/sofizar-${slide.dataset.film}.mp4`;
+    if (!slide.hasAttribute("src")) slide.src = `assets/video/sofizar-${slide.dataset.film}.mp4?v=film-20261209`;
     slide.play().catch((error) => {
       if (error.name === "AbortError" || slide !== slides[activeFilm]) return;
       playing = false;
