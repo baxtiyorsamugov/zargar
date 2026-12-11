@@ -438,10 +438,6 @@ async function hiddenAmong(env, ids) {
 // server/notify.mjs
 var notifyStmt = (env, channel, text, id, now) => env.DB.prepare(`INSERT OR IGNORE INTO notify_outbox(id,channel,text,created_at) VALUES (?,?,?,?)`).bind(id, channel, text, now);
 var telegramConfigured = (env) => !!(env.TELEGRAM_BOT_TOKEN && (env.TELEGRAM_ORDERS_CHAT || env.TELEGRAM_ALERTS_CHAT));
-var money = (n) => new Intl.NumberFormat("ru-RU").format(Math.round(n)) + " \u0441\u0443\u043C";
-var newOrderText = (number, total, receive, count, preorder) => `\u{1F6CD} \u041D\u043E\u0432\u044B\u0439 \u0437\u0430\u043A\u0430\u0437 ${number}
-${money(total)} \xB7 ${count} \u0448\u0442. \xB7 ${receive === "courier" ? "\u043A\u0443\u0440\u044C\u0435\u0440" : "\u0441\u0430\u043C\u043E\u0432\u044B\u0432\u043E\u0437"}${preorder ? " \xB7 \u0435\u0441\u0442\u044C \u043F\u0440\u0435\u0434\u0437\u0430\u043A\u0430\u0437" : ""}
-sofizar.uz/admin`;
 async function drainNotify(env, now) {
   await env.DB.prepare("UPDATE notify_outbox SET state='expired' WHERE state='pending' AND created_at<?").bind(now - 6 * 3600).run();
   if (!telegramConfigured(env)) return { skipped: true };
@@ -477,6 +473,8 @@ function orderNumber(id, now) {
   const suffix = Number.parseInt(id.replaceAll("-", "").slice(0, 12), 16).toString(10).padStart(15, "0");
   return "SZ-" + new Date(now * 1e3).toISOString().slice(2, 10).replaceAll("-", "") + "-" + suffix;
 }
+var PAY_WINDOW = 1800;
+var paymentsEnabled = (env) => env.PAYMENTS_ENABLED === "1";
 var rank = { new: 0, prep: 1, ready: 2, way: 3, done: 4 };
 var catalogCache2;
 function rangeSizes(range) {
@@ -536,6 +534,7 @@ var publicOrder = (row) => ({
   number: row.number,
   date: new Date(row.created_at * 1e3).toISOString(),
   status: row.status,
+  payUntil: row.status === "pay" && row.pay_until ? new Date(row.pay_until * 1e3).toISOString() : null,
   receive: row.receive,
   total: row.total / 100,
   deliveryFee: row.delivery_fee / 100,
@@ -544,6 +543,7 @@ var publicOrder = (row) => ({
 });
 async function placeOrder(request, env, user, body, now) {
   if (!user.first_name || !user.last_name) fail("PROFILE_REQUIRED", 422);
+  if (!paymentsEnabled(env)) fail("PAYMENT_UNAVAILABLE", 503);
   const key = request.headers.get("idempotency-key");
   if (!/^[a-f0-9-]{36}$/.test(key || "")) fail("IDEMPOTENCY_REQUIRED");
   const digest = await hash(JSON.stringify(body));
@@ -565,8 +565,8 @@ async function placeOrder(request, env, user, body, now) {
   if (!Number.isSafeInteger(total) || !Number.isFinite(body.expectedTotal) || Math.abs(Math.round(body.expectedTotal * 100) - total) > 1) fail("PRICE_CHANGED", 409);
   const id = crypto.randomUUID(), number = orderNumber(id, now);
   const customer = { name: `${user.first_name} ${user.last_name}`, phone: user.phone, ...user.email ? { email: user.email } : {} };
-  const statements = [env.DB.prepare(`INSERT INTO orders(id,number,user_id,request_key,request_hash,language,receive,total,delivery_fee,customer,items,comment,created_at,updated_at)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(user_id,request_key) DO NOTHING`).bind(id, number, user.id, key, digest, user.language, body.receive, total, deliveryFee, JSON.stringify(customer), JSON.stringify(lines), comment, now, now)];
+  const statements = [env.DB.prepare(`INSERT INTO orders(id,number,user_id,request_key,request_hash,language,status,pay_until,receive,total,delivery_fee,customer,items,comment,created_at,updated_at)
+    VALUES (?,?,?,?,?,?,'pay',?,?,?,?,?,?,?,?,?) ON CONFLICT(user_id,request_key) DO NOTHING`).bind(id, number, user.id, key, digest, user.language, now + PAY_WINDOW, body.receive, total, deliveryFee, JSON.stringify(customer), JSON.stringify(lines), comment, now, now)];
   for (const type of ["stock", "preorder"]) {
     const group = lines.filter((l) => l.type === type);
     if (!group.length) continue;
@@ -584,25 +584,32 @@ async function placeOrder(request, env, user, body, now) {
       items: group.map((l) => ({ item_id: l.id, ...l.sizeNum != null ? { size: l.sizeNum } : { size_id: l.sizeId }, quantity: l.qty, price: l.price / 100, ...type === "stock" ? { weight: l.weight } : {} })),
       total: group.reduce((n, l) => n + l.price * l.qty, 0) / 100,
       delivery: { method: body.receive, ...body.receive === "courier" ? { address, ...location ? { location: { lat: location.lat, lon: location.lng }, comment: mapComment(location) } : {} } : {} },
-      payment: { method: "cash", status: "unpaid" },
+      // в 1С заказ уходит только после подтверждения оплаты банком
+      payment: { method: "online", status: "paid" },
       comment: [comment, ...group.filter((l) => l.sizeFromComment).map((l) => `${l.article}: \u0440\u0430\u0437\u043C\u0435\u0440 ${l.size}`)].filter(Boolean).join("; ").slice(0, 1e3)
     };
     statements.push(env.DB.prepare(`INSERT INTO order_parts(id,order_id,payload,updated_at)
       SELECT ?,?,?,? WHERE EXISTS(SELECT 1 FROM orders WHERE id=?)`).bind(partId, id, JSON.stringify(payload), now, id));
   }
   statements.push(env.DB.prepare(`INSERT INTO order_history(id,order_id,kind,detail,created_at)
-    SELECT ?,?,'created',?,? WHERE EXISTS(SELECT 1 FROM orders WHERE id=? AND request_hash=?)`).bind(id + ":h0", id, JSON.stringify({ status: "new", total }), now, id, digest));
-  statements.push(env.DB.prepare(`INSERT OR IGNORE INTO notify_outbox(id,channel,text,created_at)
-    SELECT ?,'orders',?,? WHERE EXISTS(SELECT 1 FROM orders WHERE id=?)`).bind(id + ":n", newOrderText(number, total / 100, body.receive, lines.reduce((n, l) => n + l.qty, 0), lines.some((l) => l.type === "preorder")), now, id));
-  statements.push(env.DB.prepare(`INSERT INTO sms_outbox(id,order_id,phone,message,created_at)
-    SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM orders WHERE id=?)`).bind(id + ":0", id, user.phone, orderMessage(number, "new", user.language), now, id));
+    SELECT ?,?,'created',?,? WHERE EXISTS(SELECT 1 FROM orders WHERE id=? AND request_hash=?)`).bind(id + ":h0", id, JSON.stringify({ status: "pay", total }), now, id, digest));
   await env.DB.batch(statements);
   const saved = await env.DB.prepare("SELECT * FROM orders WHERE user_id=? AND request_key=?").bind(user.id, key).first();
   if (saved.request_hash !== digest) fail("IDEMPOTENCY_CONFLICT", 409);
   return { order: publicOrder(saved), duplicate: saved.id !== id };
 }
+async function expireUnpaid(env, now) {
+  const due = "SELECT id FROM orders WHERE status='pay' AND paid_at IS NULL AND pay_until<?";
+  await env.DB.batch([
+    env.DB.prepare(`INSERT OR IGNORE INTO order_history(id,order_id,kind,detail,created_at)
+      SELECT id||':expired',id,'cancelled','{"reason":"payment_timeout","from":"pay"}',? FROM orders WHERE status='pay' AND paid_at IS NULL AND pay_until<?`).bind(now, now),
+    env.DB.prepare(`UPDATE order_parts SET status='cancelled',updated_at=? WHERE order_id IN (${due})`).bind(now, now),
+    env.DB.prepare(`UPDATE orders SET status='cancelled',status_version=status_version+1,updated_at=? WHERE status='pay' AND paid_at IS NULL AND pay_until<?`).bind(now, now)
+  ]);
+}
 async function refreshOrderStatus(env, orderId, now) {
   const order = await env.DB.prepare("SELECT * FROM orders WHERE id=?").bind(orderId).first();
+  if (!order || order.paid_at == null) return;
   const { results: parts } = await env.DB.prepare("SELECT status FROM order_parts WHERE order_id=?").bind(orderId).all();
   const values = parts.map((p) => p.status);
   let status = values.every((s) => s === "cancelled") ? "cancelled" : values.some((s) => s === "review" || s === "cancelled") ? "review" : values.reduce((a, b) => rank[a] < rank[b] ? a : b, "done");
@@ -702,9 +709,11 @@ async function tick(env, now, send, callBilling = billing) {
   if (!lock || lock.owner !== owner) return { busy: true };
   try {
     await env.DB.prepare("UPDATE sms_outbox SET state='uncertain',last_error='SEND_INTERRUPTED' WHERE state='sending' AND lease_until<?").bind(now).run();
+    await expireUnpaid(env, now);
     if (env.ORDER_API_URL) {
       const { results: parts } = await env.DB.prepare(`SELECT * FROM order_parts WHERE next_attempt<=? AND lease_until<=?
-        AND status NOT IN ('done','cancelled','review') ORDER BY next_attempt LIMIT 3`).bind(now, now).all();
+        AND status NOT IN ('done','cancelled','review')
+        AND EXISTS(SELECT 1 FROM orders o WHERE o.id=order_parts.order_id AND o.paid_at IS NOT NULL) ORDER BY next_attempt LIMIT 3`).bind(now, now).all();
       for (const part of parts) {
         await env.DB.prepare("UPDATE order_parts SET lease_until=? WHERE id=?").bind(now + 90, part.id).run();
         try {
@@ -796,7 +805,7 @@ async function summary(env, from, to) {
   const visits = await env.DB.prepare("SELECT COUNT(DISTINCT vid) AS visitors, COALESCE(SUM(views),0) AS views FROM visits WHERE day>=? AND day<=?").bind(from, to).first();
   const regs = await env.DB.prepare("SELECT COUNT(*) AS n FROM users WHERE created_at>=? AND created_at<?").bind(a, b).first();
   const { results: orders } = await env.DB.prepare("SELECT user_id,status,receive,total,items,created_at FROM orders WHERE deleted_at IS NULL AND created_at>=? AND created_at<?").bind(a, b).all();
-  const valid = orders.filter((o) => o.status !== "cancelled");
+  const valid = orders.filter((o) => o.status !== "cancelled" && o.status !== "pay");
   const revenue = valid.reduce((n, o) => n + o.total, 0) / 100;
   return {
     visitors: visits.visitors,
@@ -1079,7 +1088,8 @@ function listItem(row) {
     count: items.reduce((n, i) => n + i.qty, 0),
     preorder: items.some((i) => i.type === "preorder"),
     stock: items.some((i) => i.type === "stock"),
-    payment: { status: "on_delivery" },
+    // заказы до онлайн-оплаты (без платежа банка) — «при получении»
+    payment: { status: row.paid_at == null ? "unpaid" : row.payment_ref ? "paid" : "on_delivery" },
     deleted: !!row.deleted_at,
     problem: !!row.problem
   };
@@ -1245,7 +1255,7 @@ async function listClients(env, url) {
     args.push("%" + (digits.length >= 3 ? digits : q) + "%", "%" + q + "%", "%" + q + "%");
   }
   const { results } = await env.DB.prepare(`SELECT users.*, COUNT(orders.id) AS order_count,
-      COALESCE(SUM(CASE WHEN orders.status<>'cancelled' THEN orders.total ELSE 0 END),0) AS order_sum, MAX(orders.created_at) AS last_order
+      COALESCE(SUM(CASE WHEN orders.status NOT IN ('cancelled','pay') THEN orders.total ELSE 0 END),0) AS order_sum, MAX(orders.created_at) AS last_order
     FROM users LEFT JOIN orders ON orders.user_id=users.id AND orders.deleted_at IS NULL
     WHERE ${where} GROUP BY users.id ORDER BY users.created_at DESC LIMIT 51 OFFSET ?`).bind(...args, page * 50).all();
   return { clients: results.slice(0, 50).map(clientView), more: results.length > 50, page };
@@ -1272,7 +1282,7 @@ async function clientDetail(env, id) {
     ...clientView(user),
     addresses: json3(user.addresses, []),
     orders: orders.filter((o) => !o.deleted).length,
-    sum: orders.filter((o) => !o.deleted && o.status !== "cancelled").reduce((n, o) => n + o.total, 0)
+    sum: orders.filter((o) => !o.deleted && o.status !== "cancelled" && o.status !== "pay").reduce((n, o) => n + o.total, 0)
   }, orders };
 }
 async function systemStatus(request, env, now) {
@@ -1337,7 +1347,7 @@ async function adminRoute(request, env, path, now, send, respond) {
     allow(staff, "admin", "operator");
     const day = now - (now + 5 * 3600) % 86400;
     const row = await env.DB.prepare(`SELECT
-      (SELECT COUNT(*) FROM orders WHERE deleted_at IS NULL AND created_at>=?) AS today,
+      (SELECT COUNT(*) FROM orders WHERE deleted_at IS NULL AND status<>'pay' AND created_at>=?) AS today,
       (SELECT COUNT(*) FROM orders WHERE deleted_at IS NULL AND status IN ('new','prep','ready','way')) AS active,
       (SELECT COUNT(*) FROM orders WHERE deleted_at IS NULL AND ${PROBLEM}) AS problems`).bind(day).first();
     return respond({ today: row.today, active: row.active, problems: row.problems });
@@ -1422,7 +1432,7 @@ function createHandler({ send = sendSms, clock = () => Math.floor(Date.now() / 1
     const url = new URL(request.url), path = url.pathname.replace(/\/$/, ""), now = clock();
     if (!path.startsWith("/api/")) return env.ASSETS.fetch(request);
     try {
-      if (path === "/api/config" && request.method === "GET") return response({ smsEnabled: !!env.DB && env.AUTH_SECRET?.length >= 32 && smsConfigured(env), turnstileSiteKey: env.TURNSTILE_SITE_KEY || "", vipEnabled: !!env.ORDER_API_URL });
+      if (path === "/api/config" && request.method === "GET") return response({ smsEnabled: !!env.DB && env.AUTH_SECRET?.length >= 32 && smsConfigured(env), turnstileSiteKey: env.TURNSTILE_SITE_KEY || "", vipEnabled: !!env.ORDER_API_URL, paymentsEnabled: paymentsEnabled(env) });
       if (!env.DB || !env.AUTH_SECRET || env.AUTH_SECRET.length < 32) fail("SERVICE_UNAVAILABLE", 503);
       if (path === "/api/internal/tick" && request.method === "POST") {
         integrationAuth(request, env.JOB_SECRET);

@@ -27,7 +27,7 @@ async function summary(env, from, to) {
   const visits = await env.DB.prepare('SELECT COUNT(DISTINCT vid) AS visitors, COALESCE(SUM(views),0) AS views FROM visits WHERE day>=? AND day<=?').bind(from, to).first();
   const regs = await env.DB.prepare('SELECT COUNT(*) AS n FROM users WHERE created_at>=? AND created_at<?').bind(a, b).first();
   const { results: orders } = await env.DB.prepare('SELECT user_id,status,receive,total,items,created_at FROM orders WHERE deleted_at IS NULL AND created_at>=? AND created_at<?').bind(a, b).all();
-  const valid = orders.filter(o => o.status !== 'cancelled');
+  const valid = orders.filter(o => o.status !== 'cancelled' && o.status !== 'pay'); // неоплаченный — ещё не заказ
   const revenue = valid.reduce((n, o) => n + o.total, 0) / 100;
   return { visitors: visits.visitors, views: visits.views, registrations: regs.n, orders: valid.length, cancelled: orders.length - valid.length,
     customers: new Set(valid.map(o => o.user_id)).size, revenue, avgCheck: valid.length ? Math.round(revenue / valid.length) : 0,

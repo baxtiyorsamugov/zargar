@@ -1,5 +1,5 @@
 import { fail, token } from './security.mjs';
-import { refreshOrderStatus, setPartStatus, STATUSES } from './orders.mjs';
+import { refreshOrderStatus, setPartStatus, expireUnpaid, STATUSES } from './orders.mjs';
 import { drainNotify, notifyStmt } from './notify.mjs';
 import { syncVip } from './auth.mjs';
 // Статусы заказа API 1С v2 → статусы сайта. returned (возврат) не меняет статус сайта: виден в админке.
@@ -45,9 +45,11 @@ export async function tick(env, now, send, callBilling = billing) {
   try {
     // A process may have died after sending. Keep these for provider reconciliation, not automatic resend.
     await env.DB.prepare("UPDATE sms_outbox SET state='uncertain',last_error='SEND_INTERRUPTED' WHERE state='sending' AND lease_until<?").bind(now).run();
+    await expireUnpaid(env, now);
     if (env.ORDER_API_URL) {
       const { results: parts } = await env.DB.prepare(`SELECT * FROM order_parts WHERE next_attempt<=? AND lease_until<=?
-        AND status NOT IN ('done','cancelled','review') ORDER BY next_attempt LIMIT 3`).bind(now, now).all();
+        AND status NOT IN ('done','cancelled','review')
+        AND EXISTS(SELECT 1 FROM orders o WHERE o.id=order_parts.order_id AND o.paid_at IS NOT NULL) ORDER BY next_attempt LIMIT 3`).bind(now, now).all();
       for (const part of parts) {
         await env.DB.prepare('UPDATE order_parts SET lease_until=? WHERE id=?').bind(now + 90, part.id).run();
         try {

@@ -598,24 +598,41 @@ html[data-tab-focus] .action:focus .action-tooltip { opacity: 1; visibility: vis
 @media (max-width: 420px) { .stats { grid-template-columns: 1fr 1fr; } }
 
 /* Подвал */
-.footer { margin-top: clamp(48px, 7vw, 88px); background: var(--page-bg); color: var(--ink-soft); border-top: 1px solid var(--champagne-line); padding-block: 56px 32px; font-size: var(--fs-s); }
-.footer-grid { display: grid; grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr)); gap: var(--space-8); }
-.footer .logo { width: 170px; margin-bottom: 16px; }
-.footer h3 { color: var(--ink); font-size: var(--fs-m); letter-spacing: 0; margin-bottom: 14px; }
-.footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.footer a:hover { color: var(--champagne-gold); text-decoration: underline; }
-.footer-contact small { display: block; color: var(--ink-soft); font-size: var(--fs-xs); margin-bottom: 2px; }
+.footer { margin-top: clamp(48px, 7vw, 88px); background: var(--page-bg); color: var(--ink-soft); border-top: 1px solid var(--champagne-line); padding-block: 56px 28px; font-size: var(--fs-s); }
+.footer-grid { display: grid; grid-template-columns: 1.25fr 1fr 1.1fr 1.45fr; gap: var(--space-8); align-items: start; }
+.footer .logo { display: inline-block; width: 170px; margin-bottom: 18px; }
+.footer-brand p { max-width: 300px; line-height: 1.6; }
+.footer h3 { color: var(--ink); font-size: var(--fs-m); font-weight: 650; letter-spacing: 0; margin-bottom: 16px; }
+.footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.footer a { color: inherit; transition: color .2s var(--ease); }
+.footer a:hover { color: var(--champagne-gold); }
+.footer .ico { width: 20px; height: 20px; flex: none; color: var(--champagne-gold); }
+.footer-links a { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); }
+.footer-links a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.footer-contact { padding-left: var(--space-8); border-left: 1px solid var(--champagne-line); }
+.footer-contact li { display: flex; align-items: flex-start; gap: 12px; color: var(--ink); line-height: 1.45; }
+.footer-contact li .ico { margin-top: 1px; }
+.footer-contact small { display: block; color: var(--ink-soft); font-size: var(--fs-xs); margin-top: 1px; }
 .contact-number { display: inline-block; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .social-links { display: flex; flex-wrap: wrap; gap: 10px; }
-.social-link { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; max-width: 100%; padding: 10px 14px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--ink); font-size: var(--fs-s); transition: background .2s var(--ease), color .2s var(--ease); }
-.social-link .ico { width: 18px; height: 18px; }
+.social-link { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; max-width: 100%; padding: 10px 18px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--ink); font-size: var(--fs-s); transition: background .2s var(--ease), color .2s var(--ease); }
+.social-link .ico { width: 18px; height: 18px; color: currentColor; }
 .social-link:hover { background: var(--control-hover); color: var(--champagne-gold); }
 .social-link:focus-visible { outline: 2px solid var(--champagne-gold); outline-offset: 3px; }
 .social-handle { color: var(--ink-soft); font-size: var(--fs-xs); }
-.footer-contact .social-links { margin-top: 18px; }
-.footer .social-link:hover { text-decoration: none; }
-.fineprint { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--champagne-line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--ink-soft); }
-@media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-grid > :first-child { grid-column: 1 / -1; } }
+.footer-contact .social-links { margin-top: 20px; }
+.footer-pay { margin-top: 44px; display: grid; justify-items: center; gap: 14px; text-align: center; }
+.footer-pay-title { display: flex; align-items: center; gap: 18px; width: min(100%, 380px); margin: 0 !important; }
+.footer-pay-title::before, .footer-pay-title::after { content: ""; flex: 1; height: 1px; background: var(--champagne-line); }
+.pay-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.pay-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 112px; height: 40px; padding: 0 18px; border: 1px solid var(--champagne-gold); border-radius: 10px; background: #fff; }
+.pay-badge img { display: block; height: 16px; width: auto; }
+.pay-badge img[alt="Humo"] { height: 30px; }
+.footer-secure { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: var(--fs-xs); color: var(--ink-soft); }
+.footer-secure .ico { width: 16px; height: 16px; }
+.fineprint { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--champagne-line); display: flex; justify-content: center; color: var(--ink-soft); }
+@media (max-width: 1000px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-contact { padding-left: 0; border-left: 0; } }
+@media (max-width: 600px) { .footer-grid { grid-template-columns: 1fr; gap: var(--space-6, 28px); } }
 
 /* Тост */
 .toast { width: max-content; max-width: calc(100vw - 32px); position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 60; display: flex; align-items: center; gap: 10px;
@@ -855,7 +872,7 @@ dialog.modal::backdrop { background: rgba(54,41,31,.45); backdrop-filter: blur(4
 .o-chev { width: 18px; height: 18px; color: var(--ink-soft); transition: transform .25s var(--ease); }
 .order.is-open .o-chev { transform: rotate(90deg); }
 .pill { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 700; white-space: nowrap; }
-.pill-new, .pill-prep { background: #FFF1D6; color: #8A5A0B; }
+.pill-pay, .pill-new, .pill-prep { background: #FFF1D6; color: #8A5A0B; }
 .pill-ready { background: var(--warm-pill); color: var(--champagne-gold); }
 .pill-way { background: var(--warm-tint); color: var(--ink-soft); }
 .pill-done { background: #F2EDE6; color: var(--ink-soft); }

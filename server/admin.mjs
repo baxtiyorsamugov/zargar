@@ -108,7 +108,8 @@ function listItem(row) {
   return { id: row.id, number: row.number, createdAt: row.created_at, status: row.status, receive: row.receive, total: row.total / 100,
     customer: { name: customer.name || '', phone: customer.phone || '' }, count: items.reduce((n, i) => n + i.qty, 0),
     preorder: items.some(i => i.type === 'preorder'), stock: items.some(i => i.type === 'stock'),
-    payment: { status: 'on_delivery' }, deleted: !!row.deleted_at, problem: !!row.problem };
+    // заказы до онлайн-оплаты (без платежа банка) — «при получении»
+    payment: { status: row.paid_at == null ? 'unpaid' : row.payment_ref ? 'paid' : 'on_delivery' }, deleted: !!row.deleted_at, problem: !!row.problem };
 }
 // условие «проблемный заказ»: 1С отказала / ошибка отправки / SMS не ушла, и это ещё не отмечено решённым
 const PROBLEM = `(orders.status='review' OR EXISTS(SELECT 1 FROM order_parts p WHERE p.order_id=orders.id AND p.last_error IS NOT NULL
@@ -239,7 +240,7 @@ async function listClients(env, url) {
   let where = '1=1';
   if (q) { where = '(users.phone LIKE ? OR users.first_name LIKE ? OR users.last_name LIKE ?)'; args.push('%' + (digits.length >= 3 ? digits : q) + '%', '%' + q + '%', '%' + q + '%'); }
   const { results } = await env.DB.prepare(`SELECT users.*, COUNT(orders.id) AS order_count,
-      COALESCE(SUM(CASE WHEN orders.status<>'cancelled' THEN orders.total ELSE 0 END),0) AS order_sum, MAX(orders.created_at) AS last_order
+      COALESCE(SUM(CASE WHEN orders.status NOT IN ('cancelled','pay') THEN orders.total ELSE 0 END),0) AS order_sum, MAX(orders.created_at) AS last_order
     FROM users LEFT JOIN orders ON orders.user_id=users.id AND orders.deleted_at IS NULL
     WHERE ${where} GROUP BY users.id ORDER BY users.created_at DESC LIMIT 51 OFFSET ?`).bind(...args, page * 50).all();
   return { clients: results.slice(0, 50).map(clientView), more: results.length > 50, page };
@@ -252,7 +253,7 @@ async function clientDetail(env, id) {
   const { results } = await env.DB.prepare('SELECT orders.*, 0 AS problem FROM orders WHERE user_id=? ORDER BY created_at DESC LIMIT 200').bind(id).all();
   const orders = results.map(listItem);
   return { client: { ...clientView(user), addresses: json(user.addresses, []), orders: orders.filter(o => !o.deleted).length,
-    sum: orders.filter(o => !o.deleted && o.status !== 'cancelled').reduce((n, o) => n + o.total, 0) }, orders };
+    sum: orders.filter(o => !o.deleted && o.status !== 'cancelled' && o.status !== 'pay').reduce((n, o) => n + o.total, 0) }, orders };
 }
 
 // ---------- состояние систем (только администратор) ----------
@@ -303,7 +304,7 @@ export async function adminRoute(request, env, path, now, send, respond) {
     allow(staff, 'admin', 'operator');
     const day = now - (now + 5 * 3600) % 86400; // начало суток по Ташкенту (UTC+5)
     const row = await env.DB.prepare(`SELECT
-      (SELECT COUNT(*) FROM orders WHERE deleted_at IS NULL AND created_at>=?) AS today,
+      (SELECT COUNT(*) FROM orders WHERE deleted_at IS NULL AND status<>'pay' AND created_at>=?) AS today,
       (SELECT COUNT(*) FROM orders WHERE deleted_at IS NULL AND status IN ('new','prep','ready','way')) AS active,
       (SELECT COUNT(*) FROM orders WHERE deleted_at IS NULL AND ${PROBLEM}) AS problems`).bind(day).first();
     return respond({ today: row.today, active: row.active, problems: row.problems });

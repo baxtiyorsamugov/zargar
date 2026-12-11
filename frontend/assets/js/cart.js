@@ -150,7 +150,16 @@
     try { value ? sessionStorage.setItem(pendingKey(), JSON.stringify(value)) : sessionStorage.removeItem(pendingKey()); } catch { /* In-memory retries still use the same key. */ }
   }
   function lockCheckout(locked) { $$("#coForm input:not([readonly])", root).forEach(input => { input.readOnly = locked; }); }
+  // заказ принимается только после оплаты: пока онлайн-оплата не подключена, оформление закрыто
+  let paymentsEnabled = true;
+  auth.api('/config').then((config) => {
+    paymentsEnabled = !!config.paymentsEnabled;
+    $("#checkoutBtn", root).disabled = !paymentsEnabled;
+    const note = $(".pay-note", root);
+    note.dataset.i18n = paymentsEnabled ? "payNote" : "payClosed"; note.textContent = t(note.dataset.i18n);
+  }).catch(() => {});
   $("#checkoutBtn", root).addEventListener("click", async (event) => {
+    if (!paymentsEnabled) return;
     const button = event.currentTarget; button.disabled = true;
     let user;
     try { user = await auth.require(); } finally { button.disabled = false; }

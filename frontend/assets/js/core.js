@@ -4,6 +4,7 @@
   const SPA = !!window.SZ_SPA; // превью-сборка: все страницы в одном файле, переходы по #
 
   const CONTACTS = {
+    email: "info@sofizar.uz",
     sales: { display: "+998 93 919-99-93", tel: "+998939199993" },
     information: { display: "+998 93 919-99-94", tel: "+998939199994" },
     socials: {
@@ -56,6 +57,12 @@
     <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3.5 20 8v8l-8 4.5L4 16V8z"/><path d="M4 8l8 4.5L20 8M12 12.5v8"/></symbol>
     <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 21c-4 0-6.5-2.6-6.5-6 0-4 3.5-5.5 4-10 3 1.5 4.5 4 4.5 6 1-1 1.5-2 1.5-3 2 1.5 3 4.2 3 6.8 0 3.6-2.5 6.2-6.5 6.2Z"/></symbol>
     <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V11M11 10V5a1.5 1.5 0 0 1 3 0v6M14 10.5V7a1.5 1.5 0 0 1 3 0v6.5c0 4-2.5 7-6.5 7-2.5 0-4-1.2-5.5-3.5L3.5 13a1.6 1.6 0 0 1 2.6-1.8L8 13.5"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7M12 16.8v.2"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20.5H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></symbol>
+    <symbol id="i-license" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20.5H6z"/><path d="M14 3.5v4h4M9 10.5h6"/><circle cx="12" cy="15" r="2.2"/><path d="m10.8 17-.6 2.5 1.8-.9 1.8.9-.6-2.5"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3.5 9 12 4l8.5 5zM5.5 9.5v8M10 9.5v8M14 9.5v8M18.5 9.5v8M3.5 20h17"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></symbol>
   </defs></svg>`;
 
   /* ---------- Переводы ---------- */
@@ -74,6 +81,7 @@
       c_rings: "Uzuklar", c_earrings: "Sirgʻalar", c_bracelets: "Bilaguzuklar", c_chains: "Zanjirlar",
       c_pendants: "Kulonlar", c_sets: "Toʻplamlar", c_gifts: "Sovgʻalar",
       newItems: "Yangi mahsulotlar", sales: "Aksiyalar", info: "Maʼlumot",
+      legalInfo: "Huquqiy maʼlumot", licensesDocs: "Litsenziya va hujjatlar", requisites: "Kompaniya rekvizitlari", payMethodsTitle: "Toʻlov usullari", securePay: "Bank kartalari orqali xavfsiz toʻlov",
       footerAbout: "SOFIZAR — Oʻzbekistonning zargarlik brendi. 25 yildan ortiq tajriba va zamonaviy texnologiyalar.",
       demo: "",
       p1: "Burama uzuk", p2: "Tomchi sirgʻalar", p3: "Tomchi marjonli zanjir", p4: "Zanjir bilaguzuk",
@@ -113,7 +121,7 @@
       address: "Manzil", addressPh: "Koʻcha, uy", mapTitle: "Yetkazib berish nuqtasini xaritada belgilang", mapSearchPh: "Koʻcha, uy yoki moʻljal", mapFind: "Topish", mapLocate: "Mening joylashuvim", mapSearching: "Qidirilmoqda…", mapNotFound: "Hech narsa topilmadi — xaritani surib nuqtani belgilang", mapError: "Qidiruv ishlamadi. Xaritani surib nuqtani belgilang", mapNoGeo: "Joylashuvni aniqlab boʻlmadi — xaritada belgilang", mapOutOfZone: "Yetkazib berish Oʻzbekiston boʻylab. Bu manzil uchun menejer siz bilan bogʻlanadi", addrFlat: "Xonadon, podyezd, qavat", addrFlatPh: "Masalan, 2-podyezd, 5-qavat, 18-xonadon", mapPointRequired: "Xaritada yetkazib berish nuqtasini belgilang",
       summary: "Buyurtma", subtotal: "Mahsulotlar", discount: "Chegirma", deliveryCost: "Yetkazib berish", free: "Bepul", total: "Jami",
       promo: "Promokod", promoPh: "Masalan, SOFIZAR10", apply: "Qoʻllash", promoOk: "Promokod qoʻllandi: −10%", promoBad: "Bunday promokod yoʻq. Tekshirib qayta kiriting.",
-      checkout: "Buyurtma berish", payNote: "Toʻlov faqat onlayn: Uzcard, Humo yoki Visa karta orqali.",
+      checkout: "Buyurtma berish", payNote: "Buyurtma faqat onlayn toʻlovdan soʻng qabul qilinadi: Uzcard, Humo yoki Visa karta orqali.", payClosed: "Buyurtma berish onlayn toʻlov bilan birga ochiladi — tez orada.",
       bonusEarn: (n) => `Bu buyurtma uchun +${n} bonus ball`,
       emptyTitle: "Savat boʻsh", emptyText: "Yoqqan buyumni savatga qoʻshing, u shu yerda paydo boʻladi.", toCatalog: "Katalogga oʻtish",
       recommend: "Sizga yoqishi mumkin",
@@ -127,7 +135,7 @@
       activeOrders: "Faol buyurtmalar", activeOrdersSub: "tayyorlanmoqda yoki yoʻlda", bonusPts: "Bonus ballar", bonusPtsSub: "1 ball = 1 soʻm",
       favCount: "Sevimlilar", favCountSub: "saqlangan buyumlar", recentOrders: "Oxirgi buyurtmalar", allOrders: "Barcha buyurtmalar",
       tabActive: "Faol", tabHistory: "Tarix", order: "Buyurtma", pieces: (n) => `${n} ta mahsulot`,
-      st_new: "Qabul qilindi", st_prep: "Tayyorlanmoqda", st_ready: "Doʻkonda kutmoqda", st_way: "Yoʻlda", st_done: "Topshirildi", st_cancel: "Bekor qilindi",
+      st_pay: "Toʻlov kutilmoqda", st_new: "Qabul qilindi", st_prep: "Tayyorlanmoqda", st_ready: "Doʻkonda kutmoqda", st_way: "Yoʻlda", st_done: "Topshirildi", st_cancel: "Bekor qilindi",
       steps: ["Qabul qilindi", "Tayyorlanmoqda", "Tayyor", "Topshirildi"],
       repeat: "Qayta buyurtma", orderItems: "Tarkibi", noOrders: "Faol buyurtmalar yoʻq. Yangi mahsulotlarni koʻrib chiqing.",
       favEmpty: "Sevimlilar roʻyxati boʻsh. Mahsulot kartochkasidagi yurakchani bosing.",
@@ -153,6 +161,7 @@
       c_rings: "Кольца", c_earrings: "Серьги", c_bracelets: "Браслеты", c_chains: "Цепи",
       c_pendants: "Кулоны", c_sets: "Комплекты", c_gifts: "Подарки",
       newItems: "Новинки", sales: "Акции", info: "Информация",
+      legalInfo: "Правовая информация", licensesDocs: "Лицензии и документы", requisites: "Реквизиты компании", payMethodsTitle: "Способы оплаты", securePay: "Безопасная оплата банковскими картами",
       footerAbout: "SOFIZAR — ювелирный бренд Узбекистана. Более 25 лет опыта и современные технологии.",
       demo: "",
       p1: "Кольцо-переплетение", p2: "Серьги-капли", p3: "Цепь с подвеской-каплей", p4: "Браслет-цепь",
@@ -190,7 +199,7 @@
       address: "Адрес", addressPh: "Улица, дом", mapTitle: "Укажите точку доставки на карте", mapSearchPh: "Улица, дом или ориентир", mapFind: "Найти", mapLocate: "Моё местоположение", mapSearching: "Ищем…", mapNotFound: "Ничего не нашли — подвиньте карту и поставьте точку", mapError: "Поиск не сработал. Подвиньте карту и поставьте точку", mapNoGeo: "Не удалось определить местоположение — укажите точку на карте", mapOutOfZone: "Доставляем по Узбекистану. По этому адресу менеджер свяжется с вами", addrFlat: "Квартира, подъезд, этаж", addrFlatPh: "Например, подъезд 2, этаж 5, кв. 18", mapPointRequired: "Укажите точку доставки на карте",
       summary: "Ваш заказ", subtotal: "Товары", discount: "Скидка", deliveryCost: "Доставка", free: "Бесплатно", total: "Итого",
       promo: "Промокод", promoPh: "Например, SOFIZAR10", apply: "Применить", promoOk: "Промокод применён: −10%", promoBad: "Такого промокода нет. Проверьте и введите снова.",
-      checkout: "Оформить заказ", payNote: "Оплата только онлайн: картой Uzcard, Humo или Visa.",
+      checkout: "Оформить заказ", payNote: "Заказ принимается только после онлайн-оплаты картой Uzcard, Humo или Visa.", payClosed: "Оформление заказа откроется вместе с онлайн-оплатой — совсем скоро.",
       bonusEarn: (n) => `+${n} бонусных баллов за этот заказ`,
       emptyTitle: "Корзина пуста", emptyText: "Добавьте понравившееся украшение, и оно появится здесь.", toCatalog: "Перейти в каталог",
       recommend: "Вам может понравиться",
@@ -203,7 +212,7 @@
       activeOrders: "Активные заказы", activeOrdersSub: "собираются или в пути", bonusPts: "Бонусные баллы", bonusPtsSub: "1 балл = 1 сум",
       favCount: "Избранное", favCountSub: "сохранённых украшений", recentOrders: "Последние заказы", allOrders: "Все заказы",
       tabActive: "Активные", tabHistory: "История", order: "Заказ", pieces: (n) => `${n} шт.`,
-      st_new: "Принят", st_prep: "Собирается", st_ready: "Ждёт в магазине", st_way: "В пути", st_done: "Получен", st_cancel: "Отменён",
+      st_pay: "Ждёт оплаты", st_new: "Принят", st_prep: "Собирается", st_ready: "Ждёт в магазине", st_way: "В пути", st_done: "Получен", st_cancel: "Отменён",
       steps: ["Принят", "Собирается", "Готов", "Получен"],
       repeat: "Повторить заказ", orderItems: "Состав", noOrders: "Активных заказов нет. Загляните в новинки.",
       favEmpty: "В избранном пока пусто. Нажмите на сердечко на карточке товара.",
@@ -229,6 +238,7 @@
       c_rings: "Rings", c_earrings: "Earrings", c_bracelets: "Bracelets", c_chains: "Chains",
       c_pendants: "Pendants", c_sets: "Sets", c_gifts: "Gifts",
       newItems: "New arrivals", sales: "Offers", info: "Information",
+      legalInfo: "Legal information", licensesDocs: "Licenses & documents", requisites: "Company details", payMethodsTitle: "Payment methods", securePay: "Secure payment by bank card",
       footerAbout: "SOFIZAR is a jewelry brand from Uzbekistan, bringing together over 25 years of experience and modern technology.",
       demo: "",
       p1: "Twist ring", p2: "Drop hoop earrings", p3: "Drop pendant necklace", p4: "Chain bracelet",
@@ -266,7 +276,7 @@
       address: "Address", addressPh: "Street, building", mapTitle: "Mark the delivery point on the map", mapSearchPh: "Street, building or landmark", mapFind: "Find", mapLocate: "My location", mapSearching: "Searching…", mapNotFound: "Nothing found — move the map to set the point", mapError: "Search failed. Move the map to set the point", mapNoGeo: "Could not get your location — set the point on the map", mapOutOfZone: "We deliver across Uzbekistan. A manager will contact you about this address", addrFlat: "Apartment, entrance, floor", addrFlatPh: "E.g. entrance 2, floor 5, apt 18", mapPointRequired: "Mark the delivery point on the map",
       summary: "Your order", subtotal: "Items", discount: "Discount", deliveryCost: "Delivery", free: "Free", total: "Total",
       promo: "Promo code", promoPh: "For example, SOFIZAR10", apply: "Apply", promoOk: "Promo code applied: −10%", promoBad: "This promo code doesn't exist. Check it and try again.",
-      checkout: "Place order", payNote: "Online payment only: by Uzcard, Humo or Visa card.",
+      checkout: "Place order", payNote: "Orders are accepted only after online payment by Uzcard, Humo or Visa card.", payClosed: "Checkout opens together with online payment — very soon.",
       bonusEarn: (n) => `+${n} bonus points for this order`,
       emptyTitle: "Your bag is empty", emptyText: "Add a piece you like and it will show up here.", toCatalog: "Go to catalog",
       recommend: "You may also like",
@@ -279,7 +289,7 @@
       activeOrders: "Active orders", activeOrdersSub: "being prepared or on the way", bonusPts: "Bonus points", bonusPtsSub: "1 point = 1 UZS",
       favCount: "Favorites", favCountSub: "saved pieces", recentOrders: "Recent orders", allOrders: "All orders",
       tabActive: "Active", tabHistory: "History", order: "Order", pieces: (n) => `${n} items`,
-      st_new: "Received", st_prep: "Preparing", st_ready: "Ready in store", st_way: "On the way", st_done: "Collected", st_cancel: "Cancelled",
+      st_pay: "Awaiting payment", st_new: "Received", st_prep: "Preparing", st_ready: "Ready in store", st_way: "On the way", st_done: "Collected", st_cancel: "Cancelled",
       steps: ["Received", "Preparing", "Ready", "Collected"],
       repeat: "Order again", orderItems: "Items", noOrders: "No active orders. Take a look at new arrivals.",
       favEmpty: "Your favorites list is empty. Tap the heart on a product card.",
@@ -568,29 +578,36 @@
     return `
     <footer class="footer" id="footer"><div class="wrap">
       <div class="footer-grid">
-        <div><span class="logo" role="img" aria-label="SOFIZAR"><img src="assets/img/sofizar/wordmark.webp" alt=""></span><p data-i18n="footerAbout"></p></div>
-        <div><h3 data-i18n="catalog"></h3><ul>
-          ${CATS.map((c) => `<li><a href="${href("catalog-" + c)}" data-i18n="c_${c}"></a></li>`).join("")}
-          <li><a href="${href("catalog-sale")}" data-i18n="sales"></a></li></ul></div>
-        <div><h3 data-i18n="forBuyers"></h3><ul>
-          <li><a href="${href("about")}" data-i18n="aboutNav"></a></li><li><a href="${href("delivery")}" data-i18n="delivery"></a></li>
-          <li><a href="${href("payment")}" data-i18n="payment"></a></li>
-          <li><a href="${href("warranty")}" data-i18n="warranty"></a></li>
-          <li><a href="${href("faq")}" data-i18n="faq"></a></li></ul></div>
-        <div><h3 data-i18n="account"></h3><ul>
-          <li><a href="${href("orders")}" data-i18n="orders"></a></li><li><a href="${href("favorites")}" data-i18n="favs"></a></li>
-          <li><a href="${href("bonus")}" data-i18n="bonus"></a></li><li><a href="${href("cart")}" data-i18n="cart"></a></li></ul></div>
+        <div class="footer-brand"><a class="logo" href="${href("home")}" aria-label="SOFIZAR"><img src="assets/img/sofizar/wordmark.webp" alt=""></a><p data-i18n="footerAbout"></p></div>
+        <nav class="footer-col" aria-labelledby="fBuyers"><h3 id="fBuyers" data-i18n="forBuyers"></h3><ul class="footer-links">
+          <li><a href="${href("delivery")}"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg><span data-i18n="delivery"></span></a></li>
+          <li><a href="${href("payment")}"><svg class="ico" aria-hidden="true"><use href="#i-card"/></svg><span data-i18n="payment"></span></a></li>
+          <li><a href="${href("warranty")}"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="warranty"></span></a></li>
+          <li><a href="${href("faq")}"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg><span data-i18n="faq"></span></a></li></ul></nav>
+        <nav class="footer-col" aria-labelledby="fLegal"><h3 id="fLegal" data-i18n="legalInfo"></h3><ul class="footer-links">
+          <li><a href="${href("about")}#documents"><svg class="ico" aria-hidden="true"><use href="#i-license"/></svg><span data-i18n="licensesDocs"></span></a></li>
+          <li><a href="${href("about")}#requisites"><svg class="ico" aria-hidden="true"><use href="#i-bank"/></svg><span data-i18n="requisites"></span></a></li>
+          <li><a href="${href("about")}"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span data-i18n="aboutNav"></span></a></li></ul></nav>
         <div class="footer-contact"><h3 data-i18n="contact"></h3><ul>
-          <li><small data-i18n="salesDepartment"></small><a class="contact-number" data-contact-phone="sales"></a></li>
-          <li><small data-i18n="informationPhone"></small><a class="contact-number" data-contact-phone="information"></a></li>
-          <li><small data-i18n="mainOffice"></small><a data-office-map target="_blank" rel="noopener" data-i18n="officeAddress"></a></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span><a class="contact-number" data-contact-phone="sales"></a><small data-i18n="salesDepartment"></small></span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span><a class="contact-number" data-contact-phone="information"></a><small data-i18n="informationPhone"></small></span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span><a href="mailto:${CONTACTS.email}">${CONTACTS.email}</a></span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span><a data-office-map target="_blank" rel="noopener" data-i18n="officeAddress"></a></span></li>
         </ul>
         <div class="social-links">
           <a class="social-link" data-social-link="instagram" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg><span>Instagram</span></a>
           <a class="social-link" data-social-link="telegram" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-telegram"/></svg><span>Telegram</span></a>
         </div></div>
       </div>
-      <div class="fineprint"><span>© 2026 SOFIZAR</span><span data-i18n="demo"></span></div>
+      <div class="footer-pay">
+        <h3 class="footer-pay-title" data-i18n="payMethodsTitle"></h3>
+        <div class="pay-badges">
+          <span class="pay-badge"><img src="assets/img/pay-uzcard.webp" alt="Uzcard" width="96" height="16" loading="lazy"></span>
+          <span class="pay-badge"><img src="assets/img/pay-humo.webp" alt="Humo" width="40" height="24" loading="lazy"></span>
+        </div>
+        <p class="footer-secure"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="securePay"></span></p>
+      </div>
+      <div class="fineprint"><span>© 2026 SOFIZAR</span></div>
     </div></footer>
     <button type="button" class="back-top" id="backTop">
       <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>

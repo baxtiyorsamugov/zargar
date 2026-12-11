@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { harness, cartBody, pendant } from './helpers/server.mjs';
 import { ApiError, normalizePhone } from '../server/security.mjs';
 import { tick, drainSms } from '../server/jobs.mjs';
-import { setPartStatus } from '../server/orders.mjs';
+import { setPartStatus, markPaid } from '../server/orders.mjs';
 async function using(t) { const h = await harness(); t.after(() => h.close()); return h; }
 async function profiled(h, phone) { const c = h.client(); await c.login(phone); await c.request('/profile', { first: 'Aziza', last: 'Karimova', email: '', bday: '', lang: 'ru' }, { method: 'PUT' }); return c; }
 test('phone validation accepts Uzbekistan formatting and rejects arbitrary destinations', () => {
@@ -146,6 +146,7 @@ test('polling without a version does not overwrite webhook versions; later webho
 test('notifications preserve per-order sequence even when two transitions share the same second', async t => {
   const h = await using(t), c = await profiled(h); h.smsFailure(new ApiError('SMS_REJECTED', 503));
   await c.request('/orders', cartBody(), { headers: { 'Idempotency-Key': randomUUID() } });
+  await drainSms(h.env, h.now(), h.send); // первое SMS «принят» (после оплаты) не ушло — ждёт повтора
   const part = await h.DB.prepare('SELECT * FROM order_parts').first(); await setPartStatus(h.env, part, 'ready', 1, h.now());
   h.smsFailure(null); const count = h.messages.length; await drainSms(h.env, h.now(), h.send);
   assert.equal(h.messages.length, count, 'ready notification waits for the pending initial notification');
@@ -173,4 +174,40 @@ test('an OTP with an ambiguous gateway response remains usable if the SMS actual
   assert.equal(result.status, 200); assert.equal(result.data.smsPending, true);
   const code = h.messages.at(-1).message.match(/\b\d{6}\b/)[0];
   assert.equal((await c.request('/auth/verify', { challengeId: result.data.challengeId, code })).status, 200);
+});
+
+test('order waits for payment: nothing reaches 1C, Telegram or SMS until the bank confirms it', async t => {
+  const h = await using(t), c = await profiled(h); h.autoPay(false); h.env.ORDER_API_URL = 'https://billing.test/v2';
+  const sent = h.messages.length, calls = [], call = async (_env, path, body) => { calls.push({ path, body }); return { status: 201, body: { status: 'accepted' } }; };
+  const placed = await c.request('/orders', cartBody(), { headers: { 'Idempotency-Key': randomUUID() } });
+  assert.equal(placed.status, 201); assert.equal(placed.data.order.status, 'pay'); assert.ok(placed.data.order.payUntil);
+  await tick(h.env, h.now(), h.send, call);
+  assert.equal(calls.length, 0); assert.equal(h.messages.length, sent);
+  assert.equal((await h.DB.prepare('SELECT COUNT(*) n FROM notify_outbox').first()).n, 0);
+  assert.equal((await markPaid(h.env, placed.data.order.id, h.now(), 'nbu-1')).ok, true);
+  assert.equal((await markPaid(h.env, placed.data.order.id, h.now(), 'nbu-1')).duplicate, true);
+  h.advance(1); await tick(h.env, h.now(), h.send, call);
+  assert.equal(calls.filter(x => x.body).length, 1); assert.equal(calls[0].body.payment.status, 'paid');
+  assert.match(h.messages.at(-1).message, /принят/);
+  assert.equal((await h.DB.prepare("SELECT COUNT(*) n FROM notify_outbox WHERE channel='orders'").first()).n, 1);
+});
+test('unpaid order is cancelled after 30 minutes; a late payment alerts managers instead of reviving it', async t => {
+  const h = await using(t), c = await profiled(h); h.autoPay(false);
+  const placed = await c.request('/orders', cartBody(), { headers: { 'Idempotency-Key': randomUUID() } });
+  h.advance(1799); await tick(h.env, h.now(), h.send);
+  assert.equal((await c.request('/orders')).data.orders[0].status, 'pay');
+  h.advance(2); await tick(h.env, h.now(), h.send);
+  assert.equal((await c.request('/orders')).data.orders[0].status, 'cancelled');
+  assert.equal((await h.DB.prepare('SELECT status FROM order_parts').first()).status, 'cancelled');
+  const late = await markPaid(h.env, placed.data.order.id, h.now(), 'nbu-late');
+  assert.equal(late.late, true);
+  assert.equal((await h.DB.prepare("SELECT COUNT(*) n FROM notify_outbox WHERE channel='alerts'").first()).n, 1);
+  assert.equal((await c.request('/orders')).data.orders[0].status, 'cancelled');
+});
+test('checkout is closed while online payment is not connected', async t => {
+  const h = await using(t), c = await profiled(h); delete h.env.PAYMENTS_ENABLED;
+  assert.equal((await c.request('/config')).data.paymentsEnabled, false);
+  const r = await c.request('/orders', cartBody(), { headers: { 'Idempotency-Key': randomUUID() } });
+  assert.equal(r.status, 503); assert.equal(r.data.error.code, 'PAYMENT_UNAVAILABLE');
+  assert.equal((await h.DB.prepare('SELECT COUNT(*) n FROM orders').first()).n, 0);
 });
