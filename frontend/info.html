@@ -30,6 +30,7 @@
       <a data-sec="warranty"><svg class="ico"><use href="#i-shield"/></svg><span data-i18n="careWarranty"></span></a>
       <a data-sec="stores"><svg class="ico"><use href="#i-store"/></svg><span data-i18n="stores"></span></a>
       <a data-sec="faq"><svg class="ico"><use href="#i-spark"/></svg><span data-i18n="faq"></span></a>
+      <a data-sec="offer"><svg class="ico"><use href="#i-doc"/></svg><span data-i18n="publicOffer"></span></a>
     </nav>
 
     <div class="info-content">
@@ -87,6 +88,12 @@
         <h2 class="panel-title" data-i18n="faq">Savol-javob</h2>
         <div class="faq" id="faqList"></div>
       </section>
+
+      <!-- Публичная оферта: текст добавим, когда юристы пришлют -->
+      <section class="panel info-sec" id="offer">
+        <h2 class="panel-title" data-i18n="publicOffer">Ommaviy oferta</h2>
+        <div class="offer-text" id="offerText"><p class="hint" data-i18n="offerPending"></p></div>
+      </section>
     </div>
   </section>
 </main>
@@ -94,7 +101,7 @@
 <!--/BODY-->
 <script src="data/catalog.js?v=api-v2-20261202"></script>
 <script src="/api/catalog/overrides.js"></script>
-<script src="assets/js/core.js?v=footer-logos-20261211"></script>
+<script src="assets/js/core.js?v=offer-20261211"></script>
 <script src="assets/js/promo.js?v=stage3-20261208"></script>
 <script src="assets/js/pages.js?v=footer-pay-20261211"></script>
 <script>SZ.start()</script>
