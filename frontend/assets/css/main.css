@@ -718,6 +718,15 @@ a.action { color: inherit; }
   color: var(--ink); font: inherit; transition: border-color .2s, background .2s; }
 html[data-tab-focus] :is(.field input, .field select, .mini-field select, .addr-search input):focus { border-color: var(--champagne-gold); }
 .hint { font-size: var(--fs-xs); color: var(--ink-soft); }
+.consent { display: flex; align-items: flex-start; gap: 10px; font-size: var(--fs-s); color: var(--ink); line-height: 1.45; cursor: pointer; }
+.consent input { width: 18px; height: 18px; margin-top: 1px; flex: none; accent-color: var(--champagne-gold); }
+.consent a { color: var(--champagne-gold); text-decoration: underline; text-underline-offset: 2px; }
+.legal-lang:empty { display: none; }
+.legal-text { max-width: 78ch; color: var(--ink); font-size: var(--fs-s); line-height: 1.65; }
+.legal-text h3 { margin: 26px 0 10px; font-size: var(--fs-m); font-weight: 650; color: var(--ink); }
+.legal-text p { margin: 0 0 10px; }
+.legal-text ul { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 4px; }
+.legal-text li p { margin: 0; }
 .hint.err { color: #B4364F; font-weight: 600; }
 
 /* ===================== Корзина ===================== */
