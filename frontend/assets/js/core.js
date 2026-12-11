@@ -81,7 +81,7 @@
       c_rings: "Uzuklar", c_earrings: "Sirgʻalar", c_bracelets: "Bilaguzuklar", c_chains: "Zanjirlar",
       c_pendants: "Kulonlar", c_sets: "Toʻplamlar", c_gifts: "Sovgʻalar",
       newItems: "Yangi mahsulotlar", sales: "Aksiyalar", info: "Maʼlumot",
-      legalInfo: "Huquqiy maʼlumot", licensesDocs: "Litsenziya va hujjatlar", requisites: "Kompaniya rekvizitlari", payMethodsTitle: "Toʻlov usullari", securePay: "Bank kartalari orqali xavfsiz toʻlov",
+      legalInfo: "Huquqiy maʼlumot", publicOffer: "Ommaviy oferta", offerPending: "Ommaviy oferta matni tez orada shu yerda eʼlon qilinadi. Savollar boʻlsa, biz bilan bogʻlaning.", licensesDocs: "Litsenziya va hujjatlar", requisites: "Kompaniya rekvizitlari", payMethodsTitle: "Toʻlov usullari", securePay: "Bank kartalari orqali xavfsiz toʻlov",
       footerAbout: "SOFIZAR — Oʻzbekistonning zargarlik brendi. 25 yildan ortiq tajriba va zamonaviy texnologiyalar.",
       demo: "",
       p1: "Burama uzuk", p2: "Tomchi sirgʻalar", p3: "Tomchi marjonli zanjir", p4: "Zanjir bilaguzuk",
@@ -161,7 +161,7 @@
       c_rings: "Кольца", c_earrings: "Серьги", c_bracelets: "Браслеты", c_chains: "Цепи",
       c_pendants: "Кулоны", c_sets: "Комплекты", c_gifts: "Подарки",
       newItems: "Новинки", sales: "Акции", info: "Информация",
-      legalInfo: "Правовая информация", licensesDocs: "Лицензии и документы", requisites: "Реквизиты компании", payMethodsTitle: "Способы оплаты", securePay: "Безопасная оплата банковскими картами",
+      legalInfo: "Правовая информация", publicOffer: "Публичная оферта", offerPending: "Текст публичной оферты скоро будет опубликован на этой странице. Если есть вопросы — свяжитесь с нами.", licensesDocs: "Лицензии и документы", requisites: "Реквизиты компании", payMethodsTitle: "Способы оплаты", securePay: "Безопасная оплата банковскими картами",
       footerAbout: "SOFIZAR — ювелирный бренд Узбекистана. Более 25 лет опыта и современные технологии.",
       demo: "",
       p1: "Кольцо-переплетение", p2: "Серьги-капли", p3: "Цепь с подвеской-каплей", p4: "Браслет-цепь",
@@ -238,7 +238,7 @@
       c_rings: "Rings", c_earrings: "Earrings", c_bracelets: "Bracelets", c_chains: "Chains",
       c_pendants: "Pendants", c_sets: "Sets", c_gifts: "Gifts",
       newItems: "New arrivals", sales: "Offers", info: "Information",
-      legalInfo: "Legal information", licensesDocs: "Licenses & documents", requisites: "Company details", payMethodsTitle: "Payment methods", securePay: "Secure payment by bank card",
+      legalInfo: "Legal information", publicOffer: "Public offer", offerPending: "The public offer text will be published on this page soon. If you have any questions, please contact us.", licensesDocs: "Licenses & documents", requisites: "Company details", payMethodsTitle: "Payment methods", securePay: "Secure payment by bank card",
       footerAbout: "SOFIZAR is a jewelry brand from Uzbekistan, bringing together over 25 years of experience and modern technology.",
       demo: "",
       p1: "Twist ring", p2: "Drop hoop earrings", p3: "Drop pendant necklace", p4: "Chain bracelet",
@@ -431,7 +431,7 @@
      На сайте это обычные страницы (catalog.html#rings, product.html#5), в превью — #имя в одном файле. */
   const HOME_ANCHORS = ["new", "categories", "collections", "benefits", "factory", "footer"];
   const ACCOUNT_TABS = ["account", "orders", "favorites", "bonus", "addresses", "profile"];
-  const INFO = ["info", "delivery", "payment", "warranty", "stores", "faq"];
+  const INFO = ["info", "delivery", "payment", "warranty", "stores", "faq", "offer"];
   const page = document.body.dataset.page;
   const pageOf = (r) => r === "cart" ? "cart" : ACCOUNT_TABS.includes(r) ? "account" : r.startsWith("catalog") ? "catalog"
     : r.startsWith("product-") ? "product" : r === "about" ? "about" : INFO.includes(r) ? "info" : "home";
@@ -585,9 +585,10 @@
           <li><a href="${href("warranty")}"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="warranty"></span></a></li>
           <li><a href="${href("faq")}"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg><span data-i18n="faq"></span></a></li></ul></nav>
         <nav class="footer-col" aria-labelledby="fLegal"><h3 id="fLegal" data-i18n="legalInfo"></h3><ul class="footer-links">
+          <li><a href="${href("offer")}"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span data-i18n="publicOffer"></span></a></li>
           <li><a href="${href("about")}#documents"><svg class="ico" aria-hidden="true"><use href="#i-license"/></svg><span data-i18n="licensesDocs"></span></a></li>
           <li><a href="${href("about")}#requisites"><svg class="ico" aria-hidden="true"><use href="#i-bank"/></svg><span data-i18n="requisites"></span></a></li>
-          <li><a href="${href("about")}"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span data-i18n="aboutNav"></span></a></li></ul></nav>
+          </ul></nav>
         <div class="footer-contact"><h3 data-i18n="contact"></h3><ul>
           <li><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span><a class="contact-number" data-contact-phone="sales"></a><small data-i18n="salesDepartment"></small></span></li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span><a class="contact-number" data-contact-phone="information"></a><small data-i18n="informationPhone"></small></span></li>
