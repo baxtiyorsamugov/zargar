@@ -11,6 +11,9 @@ export function orderNumber(id, now) {
   const suffix = Number.parseInt(id.replaceAll('-', '').slice(0, 12), 16).toString(10).padStart(15, '0');
   return 'SZ-' + new Date(now * 1000).toISOString().slice(2, 10).replaceAll('-', '') + '-' + suffix;
 }
+// Неоплаченный заказ ждёт онлайн-оплату 30 минут, потом отменяется (jobs.mjs → expireUnpaid)
+export const PAY_WINDOW = 1800;
+export const paymentsEnabled = env => env.PAYMENTS_ENABLED === '1';
 const rank = { new: 0, prep: 1, ready: 2, way: 3, done: 4 };
 let catalogCache;
 // Размерный ряд товара из 1С (size_min…size_max в /v2/products): размеры, на которые изделие можно заказать,
@@ -57,10 +60,12 @@ export function priceLines(lines, products) {
   });
 }
 export const publicOrder = row => ({ id: row.id, number: row.number, date: new Date(row.created_at * 1000).toISOString(),
-  status: row.status, receive: row.receive, total: row.total / 100, deliveryFee: row.delivery_fee / 100,
+  status: row.status, payUntil: row.status === 'pay' && row.pay_until ? new Date(row.pay_until * 1000).toISOString() : null, receive: row.receive, total: row.total / 100, deliveryFee: row.delivery_fee / 100,
   items: JSON.parse(row.items).map(i => ({ ...i, price: i.price / 100 })), comment: row.comment });
 export async function placeOrder(request, env, user, body, now) {
   if (!user.first_name || !user.last_name) fail('PROFILE_REQUIRED', 422);
+  // заказ принимается только после оплаты: пока онлайн-оплата не подключена, оформление закрыто
+  if (!paymentsEnabled(env)) fail('PAYMENT_UNAVAILABLE', 503);
   const key = request.headers.get('idempotency-key');
   if (!/^[a-f0-9-]{36}$/.test(key || '')) fail('IDEMPOTENCY_REQUIRED');
   const digest = await hash(JSON.stringify(body));
@@ -80,8 +85,8 @@ export async function placeOrder(request, env, user, body, now) {
   if (!Number.isSafeInteger(total) || !Number.isFinite(body.expectedTotal) || Math.abs(Math.round(body.expectedTotal * 100) - total) > 1) fail('PRICE_CHANGED', 409);
   const id = crypto.randomUUID(), number = orderNumber(id, now);
   const customer = { name: `${user.first_name} ${user.last_name}`, phone: user.phone, ...(user.email ? { email: user.email } : {}) };
-  const statements = [env.DB.prepare(`INSERT INTO orders(id,number,user_id,request_key,request_hash,language,receive,total,delivery_fee,customer,items,comment,created_at,updated_at)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(user_id,request_key) DO NOTHING`).bind(id, number, user.id, key, digest, user.language, body.receive, total, deliveryFee, JSON.stringify(customer), JSON.stringify(lines), comment, now, now)];
+  const statements = [env.DB.prepare(`INSERT INTO orders(id,number,user_id,request_key,request_hash,language,status,pay_until,receive,total,delivery_fee,customer,items,comment,created_at,updated_at)
+    VALUES (?,?,?,?,?,?,'pay',?,?,?,?,?,?,?,?,?) ON CONFLICT(user_id,request_key) DO NOTHING`).bind(id, number, user.id, key, digest, user.language, now + PAY_WINDOW, body.receive, total, deliveryFee, JSON.stringify(customer), JSON.stringify(lines), comment, now, now)];
   for (const type of ['stock', 'preorder']) {
     const group = lines.filter(l => l.type === type);
     if (!group.length) continue;
@@ -95,24 +100,59 @@ export async function placeOrder(request, env, user, body, now) {
       items: group.map(l => ({ item_id: l.id, ...(l.sizeNum != null ? { size: l.sizeNum } : { size_id: l.sizeId }), quantity: l.qty, price: l.price / 100, ...(type === 'stock' ? { weight: l.weight } : {}) })),
       total: group.reduce((n, l) => n + l.price * l.qty, 0) / 100,
       delivery: { method: body.receive, ...(body.receive === 'courier' ? { address, ...(location ? { location: { lat: location.lat, lon: location.lng }, comment: mapComment(location) } : {}) } : {}) },
-      payment: { method: 'cash', status: 'unpaid' },
+      // в 1С заказ уходит только после подтверждения оплаты банком
+      payment: { method: 'online', status: 'paid' },
       comment: [comment, ...group.filter(l => l.sizeFromComment).map(l => `${l.article}: размер ${l.size}`)].filter(Boolean).join('; ').slice(0, 1000) };
     statements.push(env.DB.prepare(`INSERT INTO order_parts(id,order_id,payload,updated_at)
       SELECT ?,?,?,? WHERE EXISTS(SELECT 1 FROM orders WHERE id=?)`).bind(partId, id, JSON.stringify(payload), now, id));
   }
   statements.push(env.DB.prepare(`INSERT INTO order_history(id,order_id,kind,detail,created_at)
-    SELECT ?,?,'created',?,? WHERE EXISTS(SELECT 1 FROM orders WHERE id=? AND request_hash=?)`).bind(id + ':h0', id, JSON.stringify({ status: 'new', total }), now, id, digest));
-  statements.push(env.DB.prepare(`INSERT OR IGNORE INTO notify_outbox(id,channel,text,created_at)
-    SELECT ?,'orders',?,? WHERE EXISTS(SELECT 1 FROM orders WHERE id=?)`).bind(id + ':n', newOrderText(number, total / 100, body.receive, lines.reduce((n, l) => n + l.qty, 0), lines.some(l => l.type === 'preorder')), now, id));
-  statements.push(env.DB.prepare(`INSERT INTO sms_outbox(id,order_id,phone,message,created_at)
-    SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM orders WHERE id=?)`).bind(id + ':0', id, user.phone, orderMessage(number, 'new', user.language), now, id));
+    SELECT ?,?,'created',?,? WHERE EXISTS(SELECT 1 FROM orders WHERE id=? AND request_hash=?)`).bind(id + ':h0', id, JSON.stringify({ status: 'pay', total }), now, id, digest));
   await env.DB.batch(statements);
   const saved = await env.DB.prepare('SELECT * FROM orders WHERE user_id=? AND request_key=?').bind(user.id, key).first();
   if (saved.request_hash !== digest) fail('IDEMPOTENCY_CONFLICT', 409);
   return { order: publicOrder(saved), duplicate: saved.id !== id };
 }
+// Банк подтвердил оплату: заказ принят — уходит в 1С (tick), менеджерам в Telegram и клиенту по SMS.
+// Идемпотентно (повторный callback ничего не делает). Оплата после отмены по сроку — тревога менеджерам.
+export async function markPaid(env, orderId, now, paymentRef) {
+  if (typeof paymentRef !== 'string' || !paymentRef || paymentRef.length > 100) fail('PAYMENT_INVALID');
+  const order = await env.DB.prepare('SELECT * FROM orders WHERE id=?').bind(orderId).first();
+  if (!order) fail('ORDER_NOT_FOUND', 404);
+  if (order.paid_at != null) return { ok: true, duplicate: true, late: false };
+  if (order.status !== 'pay') {
+    await env.DB.prepare(`INSERT OR IGNORE INTO notify_outbox(id,channel,text,created_at) VALUES (?,'alerts',?,?)`).bind(orderId + ':late-pay',
+      `⚠️ Оплата пришла после отмены заказа ${order.number} (платёж ${paymentRef.slice(0, 60)}). Свяжитесь с клиентом: оформить заново или вернуть деньги.`, now).run();
+    return { ok: false, late: true };
+  }
+  const next = order.status_version + 1, items = JSON.parse(order.items), guard = 'WHERE EXISTS(SELECT 1 FROM orders WHERE id=? AND status_version=? AND paid_at=?)';
+  await env.DB.batch([
+    env.DB.prepare("UPDATE orders SET status='new',status_version=?,paid_at=?,payment_ref=?,updated_at=? WHERE id=? AND status='pay' AND paid_at IS NULL AND status_version=?")
+      .bind(next, now, paymentRef, now, orderId, order.status_version),
+    env.DB.prepare(`INSERT OR IGNORE INTO order_history(id,order_id,kind,detail,created_at) SELECT ?,?,'status',?,? ${guard}`)
+      .bind(orderId + ':paid', orderId, JSON.stringify({ from: 'pay', to: 'new', paymentRef }), now, orderId, next, now),
+    env.DB.prepare(`INSERT OR IGNORE INTO notify_outbox(id,channel,text,created_at) SELECT ?,'orders',?,? ${guard}`)
+      .bind(orderId + ':n', newOrderText(order.number, order.total / 100, order.receive, items.reduce((n, l) => n + l.qty, 0), items.some(l => l.type === 'preorder')), now, orderId, next, now),
+    env.DB.prepare(`INSERT OR IGNORE INTO sms_outbox(id,order_id,phone,message,created_at) SELECT ?,?,?,?,? ${guard}`)
+      .bind(orderId + ':0', orderId, JSON.parse(order.customer).phone, orderMessage(order.number, 'new', order.language), now, orderId, next, now),
+  ]);
+  const saved = await env.DB.prepare('SELECT paid_at FROM orders WHERE id=?').bind(orderId).first();
+  return { ok: saved.paid_at != null, duplicate: saved.paid_at !== now, late: false };
+}
+// Срок оплаты вышел: заказ отменяется молча (клиенту ещё ничего не отправляли, в 1С он не уходил)
+export async function expireUnpaid(env, now) {
+  const due = "SELECT id FROM orders WHERE status='pay' AND paid_at IS NULL AND pay_until<?";
+  await env.DB.batch([
+    env.DB.prepare(`INSERT OR IGNORE INTO order_history(id,order_id,kind,detail,created_at)
+      SELECT id||':expired',id,'cancelled','{"reason":"payment_timeout","from":"pay"}',? FROM orders WHERE status='pay' AND paid_at IS NULL AND pay_until<?`).bind(now, now),
+    env.DB.prepare(`UPDATE order_parts SET status='cancelled',updated_at=? WHERE order_id IN (${due})`).bind(now, now),
+    env.DB.prepare(`UPDATE orders SET status='cancelled',status_version=status_version+1,updated_at=? WHERE status='pay' AND paid_at IS NULL AND pay_until<?`).bind(now, now),
+  ]);
+}
 export async function refreshOrderStatus(env, orderId, now) {
   const order = await env.DB.prepare('SELECT * FROM orders WHERE id=?').bind(orderId).first();
+  // неоплаченный заказ живёт на сайте: его статус меняют только оплата и истечение срока
+  if (!order || order.paid_at == null) return;
   const { results: parts } = await env.DB.prepare('SELECT status FROM order_parts WHERE order_id=?').bind(orderId).all();
   const values = parts.map(p => p.status);
   let status = values.every(s => s === 'cancelled') ? 'cancelled' : values.some(s => s === 'review' || s === 'cancelled') ? 'review' : values.reduce((a, b) => rank[a] < rank[b] ? a : b, 'done');

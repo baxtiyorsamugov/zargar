@@ -2,7 +2,7 @@
 (() => {
   const { t, PRODUCTS, state, money, date, esc, href, $, $$, toast, renderProductCards, onChange, onRoute, applyLang } = SZ;
   const root = $('main[data-page="account"]'); if (!root) return;
-  const auth = SZAuth, ACTIVE = ['new', 'prep', 'ready', 'way', 'review'];
+  const auth = SZAuth, ACTIVE = ['pay', 'new', 'prep', 'ready', 'way', 'review'];
   let tab = 'account', orderTab = 'active', open = null, orders = [], loadError = false, loadedUser = null, loadingUser = null, requestVersion = 0;
   function orderHTML(order) {
     const expanded = open === order.id;

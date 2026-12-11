@@ -15,7 +15,7 @@
       authUnavailable: 'Вход по SMS пока недоступен. Пожалуйста, попробуйте позже или свяжитесь с нами.', codeInvalid: 'Неверный код. Проверьте SMS и попробуйте ещё раз.', codeExpired: 'Код истёк или закончились попытки. Запросите новый код.',
       phoneInvalid: 'Введите номер Узбекистана: +998 и 9 цифр.', rateLimit: 'Слишком много попыток. Подождите перед повторной отправкой.', authGeneric: 'Не удалось выполнить запрос. Проверьте соединение и попробуйте ещё раз.',
       profileInvalid: 'Проверьте данные профиля.', emailInvalid: 'Проверьте email.', birthdayInvalid: 'Проверьте дату рождения.', profileRequired: 'Для заказа укажите имя и фамилию.',
-      addressRequired: 'Укажите полный адрес доставки.', cartChanged: 'Цена или наличие изменились. Обновите корзину перед оформлением.', orderRetry: 'Не удалось получить ответ. Повторите отправку — второй заказ не создастся.',
+      addressRequired: 'Укажите полный адрес доставки.', paymentUnavailable: 'Оформление заказа откроется вместе с онлайн-оплатой — совсем скоро.', cartChanged: 'Цена или наличие изменились. Обновите корзину перед оформлением.', orderRetry: 'Не удалось получить ответ. Повторите отправку — второй заказ не создастся.',
       transactionalSms: 'SMS о ваших заказах приходят на подтверждённый номер.', orderRecorded: 'Заказ сохранён в вашем кабинете. О статусе сообщим по SMS.',
       bonusUnavailable: 'Бонусных начислений пока нет.', accountLoadError: 'Не удалось загрузить заказы.', retry: 'Повторить', st_cancelled: 'Отменён', st_review: 'Уточняем детали',
       captchaRequired: 'Подтвердите проверку перед отправкой SMS.', codeExpires: 'Код действует 5 минут. Никому его не сообщайте.',
@@ -34,7 +34,7 @@
       authUnavailable: 'SMS orqali kirish hozircha ishlamayapti. Keyinroq urinib koʻring yoki biz bilan bogʻlaning.', codeInvalid: 'Kod notoʻgʻri. SMSni tekshirib, qayta urinib koʻring.', codeExpired: 'Kod muddati yoki urinishlar tugadi. Yangi kod oling.',
       phoneInvalid: 'Oʻzbekiston raqamini kiriting: +998 va 9 ta raqam.', rateLimit: 'Urinishlar juda koʻp. Qayta yuborishdan oldin kuting.', authGeneric: 'Soʻrov bajarilmadi. Ulanishni tekshirib, qayta urinib koʻring.',
       profileInvalid: 'Profil maʼlumotlarini tekshiring.', emailInvalid: 'Emailni tekshiring.', birthdayInvalid: 'Tugʻilgan sanani tekshiring.', profileRequired: 'Buyurtma uchun ism va familiyangizni kiriting.',
-      addressRequired: 'Yetkazib berish manzilini toʻliq kiriting.', cartChanged: 'Narx yoki mavjudlik oʻzgardi. Savatni yangilang.', orderRetry: 'Javob olinmadi. Qayta yuboring — ikkinchi buyurtma yaratilmaydi.',
+      addressRequired: 'Yetkazib berish manzilini toʻliq kiriting.', paymentUnavailable: 'Buyurtma berish onlayn toʻlov bilan birga ochiladi — tez orada.', cartChanged: 'Narx yoki mavjudlik oʻzgardi. Savatni yangilang.', orderRetry: 'Javob olinmadi. Qayta yuboring — ikkinchi buyurtma yaratilmaydi.',
       transactionalSms: 'Buyurtmalaringiz haqidagi SMS tasdiqlangan raqamga keladi.', orderRecorded: 'Buyurtma kabinetingizda saqlandi. Holati haqida SMS orqali xabar beramiz.',
       bonusUnavailable: 'Hozircha bonuslar yoʻq.', accountLoadError: 'Buyurtmalar yuklanmadi.', retry: 'Takrorlash', st_cancelled: 'Bekor qilindi', st_review: 'Tafsilotlar aniqlanmoqda',
       captchaRequired: 'SMS yuborishdan oldin tekshiruvdan oʻting.', codeExpires: 'Kod 5 daqiqa amal qiladi. Uni hech kimga bermang.',
@@ -53,7 +53,7 @@
       authUnavailable: 'SMS sign-in is currently unavailable. Please try again later or contact us.', codeInvalid: 'Incorrect code. Check the SMS and try again.', codeExpired: 'The code has expired or the attempt limit was reached. Request a new code.',
       phoneInvalid: 'Enter an Uzbekistan number: +998 and 9 digits.', rateLimit: 'Too many attempts. Please wait before trying again.', authGeneric: 'The request failed. Check your connection and try again.',
       profileInvalid: 'Check your profile details.', emailInvalid: 'Check your email.', birthdayInvalid: 'Check your date of birth.', profileRequired: 'Enter your first and last name to place an order.',
-      addressRequired: 'Enter your full delivery address.', cartChanged: 'Price or availability has changed. Refresh your cart.', orderRetry: 'No response received. Retry safely — a second order will not be created.',
+      addressRequired: 'Enter your full delivery address.', paymentUnavailable: 'Checkout opens together with online payment — very soon.', cartChanged: 'Price or availability has changed. Refresh your cart.', orderRetry: 'No response received. Retry safely — a second order will not be created.',
       transactionalSms: 'Order status messages are sent to your verified phone number.', orderRecorded: 'Your order is saved in your account. We will send status updates by SMS.',
       bonusUnavailable: 'No bonus points earned yet.', accountLoadError: 'Could not load your orders.', retry: 'Retry', st_cancelled: 'Cancelled', st_review: 'Confirming details',
       captchaRequired: 'Complete the verification before requesting an SMS.', codeExpires: 'The code is valid for 5 minutes. Do not share it.',
@@ -67,7 +67,7 @@
   const errorMessage = error => {
     const key = ({ PHONE_INVALID: 'phoneInvalid', CODE_INVALID: 'codeInvalid', CODE_EXPIRED: 'codeExpired', RATE_LIMIT: 'rateLimit',
       PROFILE_REQUIRED: 'profileRequired', PROFILE_INVALID: 'profileInvalid', EMAIL_INVALID: 'emailInvalid', BIRTHDAY_INVALID: 'birthdayInvalid',
-      ADDRESS_REQUIRED: 'addressRequired', ADDRESS_INVALID: 'addressRequired', STOCK_CHANGED: 'cartChanged', PRICE_CHANGED: 'cartChanged',
+      ADDRESS_REQUIRED: 'addressRequired', ADDRESS_INVALID: 'addressRequired', STOCK_CHANGED: 'cartChanged', PAYMENT_UNAVAILABLE: 'paymentUnavailable', PRICE_CHANGED: 'cartChanged',
       SMS_UNAVAILABLE: 'authUnavailable', PASSWORD_INVALID: 'passwordInvalid', PASSWORD_WEAK: 'passwordWeak', VIP_INVALID: 'vipInvalid', VIP_UNAVAILABLE: 'vipUnavailable', VIP_NO_PHONE: 'vipNoPhone', SERVICE_UNAVAILABLE: 'authUnavailable', CAPTCHA_REQUIRED: 'captchaRequired', AUTH_REQUIRED: 'loginNeeded' })[error?.code];
     return t(key || 'authGeneric');
   };

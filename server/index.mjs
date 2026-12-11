@@ -1,7 +1,7 @@
 import { ApiError, fail, jsonBody, requireOrigin, hash, equal, cookieValue, sessionCookie } from './security.mjs';
 import { session, csrf, publicUser, requestCode, verifyCode, updateProfile, vipLogin, loginMethod, passwordLogin, setPassword } from './auth.mjs';
 import { sendSms, smsConfigured } from './sms.mjs';
-import { placeOrder, publicOrder, setPartStatus } from './orders.mjs';
+import { placeOrder, publicOrder, setPartStatus, paymentsEnabled } from './orders.mjs';
 import { tick, drainSms, billing } from './jobs.mjs';
 import { adminRoute } from './admin.mjs';
 import { recordHit } from './stats.mjs';
@@ -19,7 +19,7 @@ export function createHandler({ send = sendSms, clock = () => Math.floor(Date.no
     const url = new URL(request.url), path = url.pathname.replace(/\/$/, ''), now = clock();
     if (!path.startsWith('/api/')) return env.ASSETS.fetch(request);
     try {
-      if (path === '/api/config' && request.method === 'GET') return response({ smsEnabled: !!env.DB && env.AUTH_SECRET?.length >= 32 && smsConfigured(env), turnstileSiteKey: env.TURNSTILE_SITE_KEY || '', vipEnabled: !!env.ORDER_API_URL });
+      if (path === '/api/config' && request.method === 'GET') return response({ smsEnabled: !!env.DB && env.AUTH_SECRET?.length >= 32 && smsConfigured(env), turnstileSiteKey: env.TURNSTILE_SITE_KEY || '', vipEnabled: !!env.ORDER_API_URL, paymentsEnabled: paymentsEnabled(env) });
       if (!env.DB || !env.AUTH_SECRET || env.AUTH_SECRET.length < 32) fail('SERVICE_UNAVAILABLE', 503);
       if (path === '/api/internal/tick' && request.method === 'POST') {
         integrationAuth(request, env.JOB_SECRET);

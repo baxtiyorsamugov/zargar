@@ -85,7 +85,7 @@ test('operator sees orders and prints, but cannot cancel, delete, see staff or t
   assert.equal(list.data.orders[0].customer.phone, '+998907777777');
   const detail = await op.request('/orders/' + order.id);
   assert.equal(detail.data.order.items[0].article, 'R-100'); assert.equal(detail.data.history[0].kind, 'created');
-  assert.equal(detail.data.parts[0].payment.status, 'unpaid');
+  assert.equal(detail.data.parts[0].payment.status, 'paid'); // в 1С заказ уходит только оплаченным
   assert.equal((await op.request('/orders/' + order.id + '/action', { action: 'printed' })).status, 200);
   for (const action of ['cancel', 'delete', 'note', 'retry', 'resolve']) assert.equal((await op.request('/orders/' + order.id + '/action', { action, reason: 'x' })).status, 403);
   assert.equal((await op.request('/staff')).status, 403);
@@ -105,8 +105,8 @@ test('admin delete is soft: hidden from lists, reason required, kept in history 
   assert.ok(await h.DB.prepare('SELECT id FROM orders WHERE id=?').bind(order.id).first(), 'row stays in the database');
   const detail = await a.request('/orders/' + order.id);
   assert.equal(detail.data.order.deleteReason, 'Тестовый заказ');
-  const kinds = detail.data.history.map(x => x.kind); assert.deepEqual(kinds, ['created', 'deleted']);
-  assert.equal(detail.data.history[1].staff, 'admin user');
+  const kinds = detail.data.history.map(x => x.kind); assert.deepEqual(kinds, ['created', 'status', 'deleted']); // status — подтверждение оплаты
+  assert.equal(detail.data.history[2].staff, 'admin user');
   assert.equal((await a.request('/orders/' + order.id + '/action', { action: 'restore', reason: 'Ошибка' })).status, 200);
   assert.equal((await a.request('/orders')).data.orders.length, 1);
   const log = await a.request('/audit');
