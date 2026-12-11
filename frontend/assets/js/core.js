@@ -602,8 +602,8 @@
       <div class="footer-pay">
         <h3 class="footer-pay-title" data-i18n="payMethodsTitle"></h3>
         <div class="pay-badges">
-          <span class="pay-badge pay-uzcard" role="img" aria-label="Uzcard">UZCARD</span>
-          <span class="pay-badge pay-humo" role="img" aria-label="Humo">HUMO<svg class="humo-mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2.5 8 10l-6 7.5M7 2.5 13 10l-6 7.5M12 2.5 18 10l-6 7.5"/></svg></span>
+          <span class="pay-badge"><img src="assets/img/pay-uzcard.webp" alt="Uzcard" width="96" height="16" loading="lazy"></span>
+          <span class="pay-badge"><img src="assets/img/pay-humo.webp" alt="Humo" width="40" height="24" loading="lazy"></span>
         </div>
         <p class="footer-secure"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="securePay"></span></p>
       </div>

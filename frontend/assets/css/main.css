@@ -625,10 +625,9 @@ html[data-tab-focus] .action:focus .action-tooltip { opacity: 1; visibility: vis
 .footer-pay-title { display: flex; align-items: center; gap: 18px; width: min(100%, 380px); margin: 0 !important; }
 .footer-pay-title::before, .footer-pay-title::after { content: ""; flex: 1; height: 1px; background: var(--champagne-line); }
 .pay-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-.pay-badge { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 106px; height: 36px; padding: 0 18px; border: 1px solid var(--champagne-gold); border-radius: 10px; background: #fff;
-  color: #1D3A6E; font-weight: 800; font-size: 15px; letter-spacing: .08em; font-style: italic; }
-.pay-uzcard { letter-spacing: .12em; font-style: normal; }
-.footer .pay-humo .humo-mark { width: 18px; height: 18px; fill: none; stroke: #D9A441; stroke-width: 2.4; stroke-linejoin: round; }
+.pay-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 112px; height: 40px; padding: 0 18px; border: 1px solid var(--champagne-gold); border-radius: 10px; background: #fff; }
+.pay-badge img { display: block; height: 16px; width: auto; }
+.pay-badge img[alt="Humo"] { height: 30px; }
 .footer-secure { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: var(--fs-xs); color: var(--ink-soft); }
 .footer-secure .ico { width: 16px; height: 16px; }
 .fineprint { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--champagne-line); display: flex; justify-content: center; color: var(--ink-soft); }
