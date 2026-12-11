@@ -76,6 +76,8 @@
     "documents": "Документы компании",
     "registration": "Регистрация юридического лица",
     "trademark": "Свидетельство на товарный знак",
+    "retailNotice": "Уведомление о розничной торговле ювелирными изделиями (интернет-магазин)",
+    "productionNotice": "Уведомление о производстве ювелирных изделий",
     "ctaTitle": "Найдите украшение для своей истории",
     "ctaText": "Познакомьтесь с коллекциями SOFIZAR или свяжитесь с нами."
   },
@@ -151,6 +153,8 @@
     "documents": "Company documents",
     "registration": "Company registration certificate",
     "trademark": "Trademark certificate",
+    "retailNotice": "Notification on jewelry retail (online store)",
+    "productionNotice": "Notification on jewelry manufacturing",
     "ctaTitle": "Find a piece for your story",
     "ctaText": "Explore SOFIZAR's collections or get in touch with us."
   },
@@ -235,6 +239,8 @@
     "documents": "Kompaniya hujjatlari",
     "registration": "Yuridik shaxsni roʻyxatdan oʻtkazish guvohnomasi",
     "trademark": "Tovar belgisi guvohnomasi",
+    "retailNotice": "Zargarlik buyumlarini chakana savdo qilish (internet-doʻkon) haqida xabarnoma",
+    "productionNotice": "Zargarlik buyumlarini ishlab chiqarish haqida xabarnoma",
     "ctaTitle": "Oʻz tarixingiz uchun taqinchoq toping",
     "ctaText": "SOFIZAR kolleksiyalari bilan tanishing yoki biz bilan bogʻlaning."
   }
@@ -242,6 +248,7 @@
   extend(Object.fromEntries(Object.entries(copy).map(([lang, text]) => [lang, {
     abKicker: "SOFIZAR", abTitle: text.title, abLead: text.lead,
     abDocuments: text.documents, abRegistration: text.registration, abTrademark: text.trademark,
+    abRetailNotice: text.retailNotice, abProductionNotice: text.productionNotice,
     abCta: text.ctaTitle, abCtaText: text.ctaText,
   }])));
   const paragraphs = (items) => items.map(text => `<p>${esc(text)}</p>`).join("");
