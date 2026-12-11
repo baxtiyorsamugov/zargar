@@ -183,6 +183,7 @@
     errorBox.textContent = '';
     if (!auth.user) { dlg.close(); return; }
     if (!pending && (!first.value.trim() || !last.value.trim())) { errorBox.textContent = t('profileRequired'); return (!first.value.trim() ? first : last).focus(); }
+    if (!$("#coConsent", root).checked) { errorBox.textContent = t('consentRequired'); return $("#coConsent", root).focus(); }
     if (!pending && local.receive === 'courier' && $("#addrInput", root).value.trim().length < 8) { errorBox.textContent = t(local.location ? 'addressRequired' : 'mapPointRequired'); return; }
     const submit = $('[type="submit"]', e.target); sending = true; submit.disabled = true;
     try {
