@@ -58,7 +58,7 @@
     if (empty) return;
 
     $("#cartLines", root).innerHTML = state.cart.map(lineHTML).join("");
-    // в заказе есть изделия под заказ — срок получения 10 дней вместо «завтра» / «1–2 дня»
+    // в заказе есть изделия под заказ — срок до 10 рабочих дней вместо «завтра» / «2–3 дня» (оферта п. 5.1–5.2)
     const hasPreorder = state.cart.some((l) => SZ.lineOffer(l).type === "preorder");
     $("#cartPreorder", root).hidden = !hasPreorder;
     $("#cartPreorder", root).textContent = hasPreorder ? t("preorderCart") : "";
