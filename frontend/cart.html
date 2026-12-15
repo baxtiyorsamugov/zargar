@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/img/sofizar/favicon.png" type="image/png">
   <link rel="preload" href="assets/fonts/ManropeVariable.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/boot.js?v=route-arrival"></script>
-  <link rel="stylesheet" href="assets/css/main.css?v=legal-20261211">
+  <link rel="stylesheet" href="assets/css/main.css?v=chorsu-store-20261215">
 </head>
 <body data-page="cart">
 <!--BODY-->
@@ -37,7 +37,7 @@
           <label class="choice-item">
             <input type="radio" name="receive" id="rcvPickup" value="pickup" checked>
             <span class="choice-ico"><svg class="ico"><use href="#i-store"/></svg></span>
-            <span><b data-i18n="pickup">Doʻkondan olib ketish</b><small data-i18n="pickupNote">Bepul, ertaga tayyor</small></span>
+            <span><b data-i18n="pickup">Bosh ofisdan olib ketish</b><small data-i18n="pickupNote">Bepul, ertaga tayyor</small></span>
           </label>
           <label class="choice-item">
             <input type="radio" name="receive" id="rcvCourier" value="courier">
@@ -46,8 +46,15 @@
           </label>
         </div>
         <div class="field" id="storeField">
-          <label for="storeSel" data-i18n="pickStore">Doʻkon</label>
-          <select id="storeSel"><option data-i18n="storeMain">SOFIZAR, Toshkent markaziy doʻkoni</option></select>
+          <div class="pickup-point">
+            <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
+            <div>
+              <small data-i18n="pickStore">Olib ketish manzili</small>
+              <b data-i18n="mainOffice">Bosh ofis</b>
+              <address data-i18n="officeAddress"></address>
+              <a data-office-map target="_blank" rel="noopener" data-i18n="openMap">Xaritada ochish</a>
+            </div>
+          </div>
         </div>
         <div class="addr-block" id="addrField" hidden>
           <p class="addr-title" data-i18n="mapTitle">Yetkazib berish nuqtasini xaritada belgilang</p>
@@ -157,12 +164,12 @@
 <!--/BODY-->
 <script src="data/catalog.js?v=api-v2-20261202"></script>
 <script src="/api/catalog/overrides.js"></script>
-<script src="assets/js/core.js?v=offer-terms-20261211"></script>
+<script src="assets/js/core.js?v=chorsu-store-20261215"></script>
 <script src="assets/js/promo.js?v=stage3-20261208"></script>
 <script src="assets/js/orders.js?v=api-vip-20261208"></script>
 <script src="assets/js/auth.js?v=footer-pay-20261211"></script>
 <script src="assets/js/addressmap.js?v=free-delivery-20261205"></script>
-<script src="assets/js/cart.js?v=offer-terms-20261211"></script>
+<script src="assets/js/cart.js?v=chorsu-store-20261215"></script>
 <script>SZ.start()</script>
 </body>
 </html>
