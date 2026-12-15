@@ -588,6 +588,7 @@
       <div class="footer-grid">
         <div class="footer-brand"><a class="logo" href="${href("home")}" aria-label="SOFIZAR"><img src="assets/img/sofizar/wordmark.webp" alt=""></a><p data-i18n="footerAbout"></p></div>
         <nav class="footer-col" aria-labelledby="fBuyers"><h3 id="fBuyers" data-i18n="forBuyers"></h3><ul class="footer-links">
+          <li><a href="${href("stores")}"><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg><span data-i18n="stores"></span></a></li>
           <li><a href="${href("delivery")}"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg><span data-i18n="delivery"></span></a></li>
           <li><a href="${href("payment")}"><svg class="ico" aria-hidden="true"><use href="#i-card"/></svg><span data-i18n="payment"></span></a></li>
           <li><a href="${href("warranty")}"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="warranty"></span></a></li>
@@ -602,7 +603,8 @@
           <li><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span><a class="contact-number" data-contact-phone="sales"></a><small data-i18n="salesDepartment"></small></span></li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span><a class="contact-number" data-contact-phone="information"></a><small data-i18n="informationPhone"></small></span></li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span><a href="mailto:${CONTACTS.email}">${CONTACTS.email}</a></span></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span><a data-office-map target="_blank" rel="noopener" data-i18n="officeAddress"></a></span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span><a data-office-map target="_blank" rel="noopener" data-i18n="officeAddress"></a><small data-i18n="mainOffice"></small></span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg><span><a data-chorsu-map target="_blank" rel="noopener" data-i18n="chorsuAddress"></a><small data-i18n="chorsuName"></small></span></li>
         </ul>
         <div class="social-links">
           <a class="social-link" data-social-link="instagram" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg><span>Instagram</span></a>
