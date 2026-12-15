@@ -5,7 +5,7 @@
 
   extend({
     uz: { addToCart: "Savatga qoʻshish", inCartAdded: "Savatga qoʻshildi", sizeGuide: "Razmerni qanday bilish", pickSize: "Razmerni tanlang",
-      sizeRing: "Uzuk razmeri", sizeLen: "Uzunligi", sku: "Artikul", perkPickup: "Doʻkondan olib ketish — bepul, ertaga",
+      sizeRing: "Uzuk razmeri", sizeLen: "Uzunligi", sku: "Artikul", perkPickup: "Bosh ofisdan olib ketish — bepul, ertaga",
       perkCourier: "Oʻzbekiston boʻylab bepul yetkazib berish", perkCert: "Proba tamgʻasi va sertifikat bilan", bonusFor: (n) => `Xarid uchun +${n} bonus ball`,
       descTitle: "Tavsif", specTitle: "Xususiyatlar", careTitle: "Parvarish", related: "Oʻxshash mahsulotlar", gotIt: "Tushunarli",
       careText: "Uxlashdan, jismoniy ishlardan, basseyn va hammomdan oldin yechib qoʻying. Suv, atir, kosmetika va kimyoviy vositalardan saqlang. Har bir buyumni yumshoq qoplamali alohida qutida saqlang, har 2–3 oyda ehtiyotkorlik bilan tozalang.", careMore: "Parvarish qoidalari va kafolat shartlari",
@@ -14,7 +14,7 @@
       lenGuide: "Zanjir va bilaguzuk uzunligi santimetrda. Bilagingizni ip bilan oʻlchab, 1–2 sm qoʻshing.",
       thSize: "Razmer", thDiam: "Diametr, mm", thLen: "Uzunlik", thFits: "Kimga mos", fitS: "Ingichka barmoq / bilak", fitM: "Oʻrtacha", fitL: "Keng", },
     ru: { addToCart: "В корзину", inCartAdded: "Добавлено в корзину", sizeGuide: "Как узнать размер", pickSize: "Выберите размер",
-      sizeRing: "Размер кольца", sizeLen: "Длина", sku: "Артикул", perkPickup: "Самовывоз из магазина — бесплатно, завтра",
+      sizeRing: "Размер кольца", sizeLen: "Длина", sku: "Артикул", perkPickup: "Самовывоз из главного офиса — бесплатно, завтра",
       perkCourier: "Бесплатная доставка по всему Узбекистану", perkCert: "С клеймом пробы и сертификатом", bonusFor: (n) => `+${n} бонусных баллов за покупку`,
       descTitle: "Описание", specTitle: "Характеристики", careTitle: "Уход", related: "Похожие украшения", gotIt: "Понятно",
       careText: "Снимайте украшения перед сном, физической работой, бассейном и баней. Берегите их от воды, парфюмерии, косметики и химических средств. Храните каждое изделие в отдельном футляре с мягкой обивкой и бережно чистите раз в 2–3 месяца.", careMore: "Правила ухода и гарантийные условия",
@@ -23,7 +23,7 @@
       lenGuide: "Длина цепи и браслета — в сантиметрах. Измерьте запястье ниткой и прибавьте 1–2 см.",
       thSize: "Размер", thDiam: "Диаметр, мм", thLen: "Длина", thFits: "Кому подойдёт", fitS: "Тонкий палец / запястье", fitM: "Средний", fitL: "Широкий", },
     en: { addToCart: "Add to bag", inCartAdded: "Added to bag", sizeGuide: "How to find your size", pickSize: "Choose a size",
-      sizeRing: "Ring size", sizeLen: "Length", sku: "SKU", perkPickup: "Store pickup — free, ready tomorrow",
+      sizeRing: "Ring size", sizeLen: "Length", sku: "SKU", perkPickup: "Head office pickup — free, ready tomorrow",
       perkCourier: "Free delivery across Uzbekistan", perkCert: "Hallmarked and certified", bonusFor: (n) => `+${n} bonus points with this purchase`,
       descTitle: "Description", specTitle: "Details", careTitle: "Care", related: "You may also like", gotIt: "Got it",
       careText: "Take your jewelry off before sleep, physical work, the pool or sauna. Keep it away from water, perfume, cosmetics and chemicals. Store each piece in its own soft-lined case and clean it gently every 2–3 months.", careMore: "Care guidelines and warranty conditions",

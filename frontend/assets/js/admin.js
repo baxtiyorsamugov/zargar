@@ -98,7 +98,7 @@
       number: "Raqam", date: "Sana", customer: "Mijoz", sum: "Summa", receive: "Qabul qilish", status: "Holat", payment: "Toʻlov", items: "Mahsulotlar",
       empty: "Buyurtmalar yoʻq", loadMore: "Yana koʻrsatish", back: "← Buyurtmalarga qaytish",
       st: { pay: "Toʻlov kutilmoqda", new: "Qabul qilindi", prep: "Tayyorlanmoqda", ready: "Olib ketishga tayyor", way: "Yoʻlda", done: "Yakunlandi", cancelled: "Bekor qilindi", review: "Tekshiruvda" },
-      rc: { pickup: "Doʻkondan olib ketish", courier: "Kuryer" }, onDelivery: "Qabul qilganda",
+      rc: { pickup: "Bosh ofisdan olib ketish", courier: "Kuryer" }, onDelivery: "Qabul qilganda",
       pay: { unpaid: "Kutilmoqda", paid: "Toʻlandi", declined: "Rad etildi", on_delivery: "Qabul qilganda" },
       stock: "Mavjud", preorder: "Oldindan buyurtma (10 ish kunigacha)", size: "Oʻlcham", weight: "Ogʻirlik", qty: "Soni", price: "Narx", article: "Artikul",
       client: "Mijoz", address: "Manzil", map: "Xaritadagi nuqta", comment: "Izoh", language: "Til",
