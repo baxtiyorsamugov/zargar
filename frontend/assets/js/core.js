@@ -78,6 +78,10 @@
       chorsuNote: "Saytdagi onlayn buyurtmalar bu doʻkonda berilmaydi — ularni faqat bosh ofisdan olib ketish mumkin.",
       salesDepartment: "Savdo boʻlimi",
       informationPhone: "Maʼlumot uchun",
+      authenticity: "Buyumning aslligini tekshirish",
+      authenticityHelp: "Buyum yorligʻidagi artikul va shtrix-kodni toping. Aslligini tekshirish uchun ularni SOFIZAR xodimiga ayting.",
+      authenticityPhoto: "Artikul va shtrix-kod koʻrsatilgan SOFIZAR yorligʻi namunasi",
+      closeDialog: "Yopish",
       backTop: "Sahifa boshiga",
       chooseRegion: "Hududni tanlang", stores: "Doʻkonlar", delivery: "Yetkazib berish", payment: "Toʻlov usullari", warranty: "Parvarish va kafolat",
       about: "Biz haqimizda", contact: "Aloqa", searchLabel: "Qidiruv", searchPh: "Uzuk, sirgʻa, zanjir...",
@@ -101,7 +105,7 @@
       tabNew: "Yangi", tabPopular: "Ommabop", tabSale: "Chegirmalar", tagNew: "Yangi",
       collections: "Kolleksiyalar", viewAll: "Barchasini koʻrish", collTitle: "Oltin uygʻunlik",
       worldTitle: "SOFIZAR olami", viewJewelry: "Buyumlarni koʻrish", prevCollection: "Oldingi kolleksiya", nextCollection: "Keyingi kolleksiya",
-      playFilm: "Videoni ijro etish", pauseFilm: "Videoni pauzaga qoʻyish", showFilm: "Bannerni koʻrsatish",
+      playFilm: "Slaydlarni avtomatik almashtirish", pauseFilm: "Slaydlarni avtomatik almashtirishni toʻxtatish", showFilm: "Bannerni koʻrsatish",
       prevFilm: "Oldingi banner", nextFilm: "Keyingi banner",
       seasons: [
         ["Bahor", "Bahor kolleksiyasi", "Nozik uslub va bahor nafisligi."],
@@ -160,6 +164,10 @@
       chorsuNote: "Онлайн-заказы с сайта в этом магазине не выдаются — их можно забрать только в главном офисе.",
       salesDepartment: "Отдел продаж",
       informationPhone: "Для информации",
+      authenticity: "Проверка подлинности",
+      authenticityHelp: "Найдите артикул и штрихкод на бирке изделия. Для проверки подлинности сообщите их сотруднику SOFIZAR.",
+      authenticityPhoto: "Пример бирки SOFIZAR с артикулом и штрихкодом",
+      closeDialog: "Закрыть",
       backTop: "Наверх",
       chooseRegion: "Выберите регион", stores: "Магазины", delivery: "Доставка", payment: "Способы оплаты", warranty: "Уход и гарантия",
       about: "О нас", contact: "Контакты", searchLabel: "Поиск", searchPh: "Кольцо, серьги, цепь...",
@@ -182,7 +190,7 @@
       tabNew: "Новые", tabPopular: "Популярные", tabSale: "Скидки", tagNew: "Новинка",
       collections: "Коллекции", viewAll: "Смотреть все", collTitle: "Золотая гармония",
       worldTitle: "Мир SOFIZAR", viewJewelry: "Смотреть украшения", prevCollection: "Предыдущая коллекция", nextCollection: "Следующая коллекция",
-      playFilm: "Воспроизвести видео", pauseFilm: "Приостановить видео", showFilm: "Показать баннер",
+      playFilm: "Запустить автопрокрутку слайдов", pauseFilm: "Приостановить автопрокрутку слайдов", showFilm: "Показать баннер",
       prevFilm: "Предыдущий баннер", nextFilm: "Следующий баннер",
       seasons: [
         ["Весна", "Весенняя коллекция", "Украшения с лёгким весенним настроением."],
@@ -239,6 +247,10 @@
       chorsuNote: "Online orders cannot be collected at this store — pickup is at the head office only.",
       salesDepartment: "Sales department",
       informationPhone: "Information",
+      authenticity: "Check authenticity",
+      authenticityHelp: "Find the item number and barcode on your jewelry tag. Share them with SOFIZAR to ask about authenticity.",
+      authenticityPhoto: "Example SOFIZAR tag showing an item number and barcode",
+      closeDialog: "Close",
       backTop: "Back to top",
       chooseRegion: "Choose a region", stores: "Stores", delivery: "Delivery", payment: "Payment", warranty: "Care & warranty",
       about: "About us", contact: "Contact", searchLabel: "Search", searchPh: "Ring, earrings, chain...",
@@ -261,7 +273,7 @@
       tabNew: "New", tabPopular: "Popular", tabSale: "On sale", tagNew: "New",
       collections: "Collections", viewAll: "View all", collTitle: "Golden harmony",
       worldTitle: "The world of SOFIZAR", viewJewelry: "Explore jewelry", prevCollection: "Previous collection", nextCollection: "Next collection",
-      playFilm: "Play video", pauseFilm: "Pause video", showFilm: "Show banner",
+      playFilm: "Start automatic slide rotation", pauseFilm: "Pause automatic slide rotation", showFilm: "Show banner",
       prevFilm: "Previous banner", nextFilm: "Next banner",
       seasons: [
         ["Spring", "Spring collection", "Delicate jewelry with a touch of spring."],
@@ -341,6 +353,13 @@
   const CATALOG = window.SZ_CATALOG && Array.isArray(window.SZ_CATALOG.products) ? window.SZ_CATALOG : null;
   if (CATALOG) {
     const RING_SIZES = Array.from({ length: 15 }, (_, i) => 15 + i / 2);
+    // Фотографии из SOFIZAR Motion для этих изделий из красного золота.
+    const motionPhotos = new Set([
+      "627f44cc-ab47-11f1-ab74-000c299c890a",
+      "c05a0caf-b17e-11f1-ab74-000c299c890a",
+      "ee3523f8-b58a-11f1-ab74-000c299c890a",
+      "ab8b1ae9-c603-11f1-ab74-000c299c890a",
+    ]);
     const skipped = [];
     // настройки из админки (assets: /api/catalog/overrides.js): скрыть товар, закрепить выше, метка «новинка»/«хит»
     const OV = window.SZ_OVERRIDES || {}, hiddenIds = new Set((OV.hidden || []).map(String)), pinnedIds = new Set((OV.pinned || []).map(String)), badgeOf = OV.badges || {};
@@ -360,6 +379,9 @@
       const [rMin, rMax] = Array.isArray(c.range) ? c.range.map(Number) : [];
       const ranged = rMin > 0 && rMax >= rMin && rMax - rMin <= 30 ? Array.from({ length: Math.floor((rMax - rMin) * 2 + 1e-9) + 1 }, (_, i) => Math.round((rMin + i / 2) * 100) / 100) : [];
       const allSizes = [...new Set([...known, ...ranged])].sort((a, b) => a - b);
+      // Другие фотографии и изменения путей продолжают приходить из каталога 1С.
+      const motionPhoto = c.metal === "rose" && motionPhotos.has(c.id) && c.image === `data/img/${c.id}.jpg`;
+      const img = motionPhoto ? `sofizar/motion-products/${c.id}.webp` : c.image ? "../../" + c.image : "sofizar/monogram.webp";
       return {
         id: c.id, key, name: c.name, cat, metal: c.metal, probe: c.probe, w: c.w,
         price: c.price, priceMax: c.priceMax ?? c.price, preorderPrice: c.preorderPrice ?? c.price, priority: c.priority || 0,
@@ -371,9 +393,7 @@
         sizeInfo: allSizes.length ? sizeInfo : null,
         noSizeVariants: c.v ? variants(c.v) : null,
         stock: c.stock, inStock: c.inStock, preorder: !c.inStock, sku: c.article, setId: c.set_id,
-        // assets/img/ + ../../data/img/<id>.jpg → data/img/<id>.jpg; нет фото — нейтральный плейсхолдер категории
-        // нет фото в 1С — нейтральная монограмма, а не демо-фото другого изделия
-        img: c.image ? "../../" + c.image : "sofizar/monogram.webp", noPhoto: !c.image,
+        img, noPhoto: !c.image,
         tabs: [...new Set([c.isNew && "new", c.isBestseller && "popular", badgeOf[c.id]].filter(Boolean))],
         // закреплённые в админке — первыми; дальше priority из 1С (больше — выше), хиты, наличие, фото
         pop: (pinnedIds.has(String(c.id)) ? 1e9 : 0) + (c.priority || 0) * 1000 + (c.isBestseller || badgeOf[c.id] === "popular" ? 100 : 0) + (c.inStock ? 20 : 0) + (c.image ? 10 : 0),
@@ -591,6 +611,7 @@
           <li><a href="${href("stores")}"><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg><span data-i18n="stores"></span></a></li>
           <li><a href="${href("delivery")}"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg><span data-i18n="delivery"></span></a></li>
           <li><a href="${href("payment")}"><svg class="ico" aria-hidden="true"><use href="#i-card"/></svg><span data-i18n="payment"></span></a></li>
+          <li><button type="button" id="tagOpen" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="authenticity"></span></button></li>
           <li><a href="${href("warranty")}"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="warranty"></span></a></li>
           <li><a href="${href("faq")}"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg><span data-i18n="faq"></span></a></li></ul></nav>
         <nav class="footer-col" aria-labelledby="fLegal"><h3 id="fLegal" data-i18n="legalInfo"></h3><ul class="footer-links">
@@ -621,6 +642,19 @@
       </div>
       <div class="fineprint"><span>© 2026 SOFIZAR</span></div>
     </div></footer>
+    <dialog class="tag-dialog" id="tagDialog" aria-labelledby="tagTitle">
+      <form method="dialog" class="tag-dismiss">
+        <button class="tag-close" type="submit" autofocus><span aria-hidden="true">×</span><span class="sr" data-i18n="closeDialog"></span></button>
+      </form>
+      <div class="tag-layout">
+        <div class="tag-copy">
+          <h2 id="tagTitle" data-i18n="authenticity"></h2>
+          <p data-i18n="authenticityHelp"></p>
+          <a class="btn btn-dark" href="tel:${CONTACTS.information.tel}"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>${CONTACTS.information.display}</a>
+        </div>
+        <img class="tag-photo" width="607" height="615" alt="" loading="lazy" data-tag-photo>
+      </div>
+    </dialog>
     <button type="button" class="back-top" id="backTop">
       <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
       <span class="sr" data-i18n="backTop"></span>
@@ -869,6 +903,7 @@
 
   /* ---------- Язык ---------- */
   function applyLang() {
+    $("[data-tag-photo]").alt = t("authenticityPhoto");
     document.documentElement.lang = state.lang;
     $(".topbar .phone")?.setAttribute("aria-label", t("informationPhone") + ": " + CONTACTS.information.display);
     renderRegion();
@@ -1377,144 +1412,6 @@
     });
   }
 
-  /* Gold filaments follow the reading journey, between navigation and footer. */
-  function mountSideDecoration() {
-    if (document.getElementById("sofizar-parallax-wall")) return;
-    const wall = document.createElement("div");
-    wall.id = "sofizar-parallax-wall";
-    wall.setAttribute("aria-hidden", "true");
-    const threads = [
-      { offset: -24, width: .65, bend: 40, turns: 2.45, taper: 1, opacity: .85, tones: ["#b5a080", "#e3d1af", "#c3a16c"], phase: 0, rate: .88 },
-      { offset: -8, width: 4.2, bend: 46, turns: 2.75, taper: 1.3, opacity: .85, tones: ["#d4ad6a", "#ac7c3f", "#f0dfb8"], phase: .8, rate: 1.05 },
-      { offset: 12, width: 9, bend: 34, turns: 2.35, taper: 2.2, opacity: .65, tones: ["#cba87a", "#e9d8b9", "#b48b52"], phase: 1.7, rate: .78 },
-      { offset: 29, width: 17, bend: 29, turns: 2.6, taper: .7, opacity: .55, tones: ["#dfc28e", "#cba56e", "#ead4ac"], phase: 2.5, rate: 1.18 },
-    ];
-    const art = (side) => `<div class="sofizar-side sofizar-side--${side}">
-      <svg viewBox="0 0 200 600" preserveAspectRatio="none" focusable="false">
-        <defs>
-          ${threads.map((thread, index) => `<linearGradient id="sz-thread-${side}-${index}" x1="0" y1="0" x2="${.35 + index * .2}" y2="1">
-            <stop stop-color="${thread.tones[0]}" stop-opacity=".12"/>
-            <stop offset=".28" stop-color="${thread.tones[1]}" stop-opacity=".6"/>
-            <stop offset=".55" stop-color="${thread.tones[2]}" stop-opacity=".35"/>
-            <stop offset=".76" stop-color="${thread.tones[0]}" stop-opacity=".48"/>
-            <stop offset="1" stop-color="${thread.tones[1]}" stop-opacity=".08"/>
-          </linearGradient>`).join("")}
-          <radialGradient id="sz-wash-${side}">
-            <stop stop-color="#dfc391" stop-opacity=".09"/>
-            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <ellipse cx="60" cy="300" rx="135" ry="285" fill="url(#sz-wash-${side})"/>
-        ${threads.map((thread, index) => `<path class="sofizar-filament" opacity="${thread.opacity}" ${thread.width > 1
-          ? `fill="url(#sz-thread-${side}-${index})"`
-          : `fill="none" stroke="url(#sz-thread-${side}-${index})" stroke-width="${thread.width}" vector-effect="non-scaling-stroke"`} stroke-linecap="round"/>`).join("")}
-      </svg>
-    </div>`;
-    wall.innerHTML = art("left") + art("right");
-    document.body.appendChild(wall);
-    const [left, right] = wall.children;
-    const strands = [...wall.querySelectorAll(".sofizar-filament")];
-    const header = document.getElementById("header");
-    const footer = document.querySelector(".footer");
-    const wide = matchMedia("(min-width: 1440px)");
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
-    let progress = null;
-    let lastTime = 0;
-    let previousScroll = scrollY;
-    let phase = 0;
-    let drift = 0;
-    let energy = 0;
-    const point = ([x, y]) => `${x.toFixed(2)},${y.toFixed(1)}`;
-    const curve = (points, command = "M") => {
-      let path = command + point(points[0]);
-      for (let i = 1; i < points.length - 1; i++) {
-        const [x, y] = points[i], [nextX, nextY] = points[i + 1];
-        path += `Q${point(points[i])} ${point([(x + nextX) / 2, (y + nextY) / 2])}`;
-      }
-      return path + "T" + point(points[points.length - 1]);
-    };
-    const drawWaves = (amplitude) => strands.forEach((strand, index) => {
-      const thread = threads[index % threads.length];
-      const sidePhase = index < threads.length ? 0 : .9;
-      const centers = [], outer = [], inner = [];
-      // Only eight small paths change, with 24 samples each; no filters or layout changes.
-      for (let sample = 0; sample <= 24; sample++) {
-        const u = sample / 24;
-        const envelope = Math.sin(Math.PI * u);
-        const wave = Math.sin(u * Math.PI * 2.8 - phase * thread.rate + thread.phase + sidePhase);
-        const ripple = Math.sin(u * Math.PI * 5.2 + phase * .65 + thread.phase) * .24;
-        const x = 75 + thread.offset + Math.sin(u * Math.PI * thread.turns - .9 + thread.phase * .12) * thread.bend
-          + (wave + ripple) * amplitude * envelope;
-        const halfWidth = thread.width * (.2 + Math.pow(envelope, thread.taper) * .8) / 2;
-        centers.push([x, u * 600]);
-        outer.push([x + halfWidth, u * 600]);
-        inner.push([x - halfWidth, u * 600]);
-      }
-      strand.setAttribute("d", thread.width > 1
-        ? curve(outer) + curve(inner.reverse(), "L") + "Z"
-        : curve(centers));
-    });
-    const render = (time) => {
-      frame = 0;
-      // Read geometry together, before any writes. Fixed art cannot affect layout.
-      const top = Math.max(0, header.getBoundingClientRect().bottom) + 12;
-      const footerTop = footer.getBoundingClientRect().top;
-      const bottom = Math.min(innerHeight - 16, footerTop - 24);
-      const height = left.offsetHeight;
-      const range = Math.max(1, footerTop + scrollY - innerHeight + 24);
-      const target = reduced.matches ? 0 : Math.min(1, Math.max(0, scrollY / range));
-      if (progress === null) progress = target;
-      const dt = Math.max(1, Math.min(time - lastTime || 16, 64));
-      const step = 1 - Math.exp(-dt / 85);
-      progress += (target - progress) * step;
-      if (Math.abs(target - progress) < .0001) progress = target;
-      lastTime = time;
-      const delta = scrollY - previousScroll;
-      previousScroll = scrollY;
-      const speed = reduced.matches ? 0 : Math.min(3, Math.max(-3, delta / dt));
-      drift += (speed - drift) * (1 - Math.exp(-dt / 160));
-      energy += (Math.abs(speed) - energy) * (1 - Math.exp(-dt / 220));
-      if (!reduced.matches) phase += delta * .004 + drift * dt * .0015;
-      const travel = Math.max(0, innerHeight - height - 16 - top);
-      const y = Math.min(top + (reduced.matches ? 0 : progress) * travel, bottom - height);
-      wall.style.setProperty("--art-top", `${top.toFixed(1)}px`);
-      wall.style.setProperty("--art-bottom", `${Math.max(0, innerHeight - bottom).toFixed(1)}px`);
-      left.style.transform = right.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`;
-      drawWaves(reduced.matches ? 0 : 6 + Math.min(1, energy / 1.4) * 22);
-      if (!reduced.matches && (progress !== target || Math.abs(drift) > .004 || energy > .004)) {
-        frame = requestAnimationFrame(render);
-      }
-    };
-    const update = () => {
-      if (!frame) frame = requestAnimationFrame(render);
-    };
-    const configure = () => {
-      removeEventListener("scroll", update);
-      removeEventListener("resize", update);
-      cancelAnimationFrame(frame);
-      frame = 0;
-      progress = null;
-      lastTime = 0;
-      previousScroll = scrollY;
-      phase = reduced.matches ? 0 : scrollY * .004;
-      drift = energy = 0;
-      if (wide.matches && !document.hidden) {
-        addEventListener("resize", update);
-        if (!reduced.matches) addEventListener("scroll", update, { passive: true });
-        update();
-      }
-    };
-    // Product filtering and accordion changes can move the footer without scrolling.
-    if (window.ResizeObserver) new ResizeObserver(() => {
-      if (wide.matches && !document.hidden) update();
-    }).observe(document.body);
-    wide.addEventListener("change", configure);
-    reduced.addEventListener("change", configure);
-    document.addEventListener("visibilitychange", configure);
-    configure();
-  }
-
   /* ---------- Монтирование ---------- */
   function mount() {
     let isFirstVisit = false;
@@ -1529,7 +1426,15 @@
     document.body.insertAdjacentHTML("afterbegin", ICONS);
     $("#chrome-top").outerHTML = chromeTop();
     $("#chrome-bottom").outerHTML = chromeBottom();
-    mountSideDecoration();
+    const tagDialog = $("#tagDialog");
+    $("#tagOpen").addEventListener("click", () => {
+      const photo = $("[data-tag-photo]", tagDialog);
+      if (!photo.hasAttribute("src")) photo.src = "assets/img/sofizar/jewelry-tag-guide.webp";
+      tagDialog.showModal();
+    });
+    tagDialog.addEventListener("click", (event) => {
+      if (event.target === tagDialog) tagDialog.close();
+    });
     $$("[data-href]").forEach((el) => { el.href = href(el.dataset.href); });
     $$("[data-contact-phone]").forEach((link) => {
       const phone = CONTACTS[link.dataset.contactPhone];

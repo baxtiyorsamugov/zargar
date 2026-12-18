@@ -17,23 +17,24 @@
   let requestedSeason = season;
   let changingSeason = false;
 
-  // Первый экран: два фильма бренда + баннеры из админки (слот «hero») как дополнительные слайды.
-  const films = $$(".hero-films video", root);
   const heroBanner = $(".hero-banner", root);
-  const dotsBox = $(".hero-dots", root);
-  const filmArrows = $$("[data-film-step]", root);
-  const playButton = $("#heroPlay", root);
-  let slides = [...films];
+  const filmBox = $(".hero-films", heroBanner);
+  const photos = $$(".hero-photo", filmBox);
+  const heroInner = $(".hero-inner", heroBanner);
+  const heroCopy = $(".hero-copy", heroInner);
+  const dotsBox = $(".hero-dots", heroBanner);
+  const filmArrows = $$("[data-film-step]", heroBanner);
+  const playButton = $("#heroPlay", heroBanner);
+  let slides = [...photos];
   let activeFilm = 0;
   let playing = !reducedMotion.matches;
   let filmInView = false;
+  let hovering = false;
   let imageTimer = 0;
-  const isVideo = (el) => el.tagName === "VIDEO";
+  let pointerStart;
+  let suppressSwipeClick = false;
+  let heroBanners = [];
 
-  function renderDots() {
-    dotsBox.innerHTML = slides.map((_, i) => `<button type="button" data-film-index="${i}"></button>`).join("");
-    $$("[data-film-index]", dotsBox).forEach((button, index) => button.addEventListener("click", () => selectFilm(index)));
-  }
   function renderFilmLabels() {
     playButton.setAttribute("aria-label", t(playing ? "pauseFilm" : "playFilm"));
     playButton.classList.toggle("is-paused", !playing);
@@ -44,84 +45,162 @@
     filmArrows.forEach((button) => {
       button.setAttribute("aria-label", t(button.dataset.filmStep === "-1" ? "prevFilm" : "nextFilm"));
     });
-    const controls = slides.length > 1;
-    dotsBox.hidden = !controls; filmArrows.forEach((b) => { b.hidden = !controls; });
+    photos.forEach((photo) => {
+      photo.setAttribute("aria-label", t(`c_${photo.dataset.href.slice("catalog-".length)}`));
+    });
   }
 
-  function updatePlayback() {
+  function updatePlayback(focused = heroBanner.contains(document.activeElement)) {
     clearTimeout(imageTimer);
-    const slide = slides[activeFilm];
-    heroBanner.classList.toggle("is-banner-slide", !isVideo(slide));
-    if (!isVideo(slide)) {
-      // картинка из админки: 7 секунд, затем следующий слайд
-      if (playing && filmInView && !document.hidden && slides.length > 1) imageTimer = setTimeout(() => selectFilm((activeFilm + 1) % slides.length), 7000);
-      return;
+    if (playing && filmInView && !document.hidden && !hovering && !focused) {
+      imageTimer = setTimeout(() => stepFilm(1), 5000);
     }
-    if (!playing || !filmInView || document.hidden) {
-      slide.pause();
-      return;
+  }
+
+  function alignFilms() {
+    const showBrand = slides[activeFilm].classList.contains("hero-photo");
+    const focused = document.activeElement;
+    if ((!showBrand && heroInner.contains(focused)) ||
+        (filmBox.contains(focused) && !slides[activeFilm].contains(focused))) {
+      filmArrows[1].focus({ preventScroll: true });
     }
-    if (!slide.hasAttribute("src")) slide.src = `assets/video/sofizar-${slide.dataset.film}.mp4?v=film-20261209`;
-    slide.play().catch((error) => {
-      if (error.name === "AbortError" || slide !== slides[activeFilm]) return;
-      playing = false;
-      renderFilmLabels();
+    slides.forEach((slide, index) => {
+      const forward = (index - activeFilm + slides.length) % slides.length;
+      const relative = forward > slides.length / 2 ? forward - slides.length : forward;
+      const position = Math.max(-2, Math.min(2, relative));
+      const jump = Math.abs(Number(slide.dataset.pos) - position) > 1;
+      slide.toggleAttribute("data-jump", jump);
+      slide.dataset.pos = position;
+      slide.tabIndex = position === 0 && slide.matches("a[href]") ? 0 : -1;
+      slide.setAttribute("aria-hidden", String(position !== 0));
     });
+    heroBanner.classList.toggle("is-banner-slide", !showBrand);
+    heroInner.inert = !showBrand;
   }
 
   function selectFilm(index) {
     if (index === activeFilm || !slides[index]) return;
-    if (isVideo(slides[activeFilm])) slides[activeFilm].pause();
     activeFilm = index;
-    slides.forEach((el, i) => el.classList.toggle("is-active", i === index));
-    if (isVideo(slides[index]) && slides[index].ended) slides[index].currentTime = 0;
+    alignFilms();
     renderFilmLabels();
     updatePlayback();
+    if (!heroInner.inert && !reducedMotion.matches) {
+      heroCopy.classList.remove("is-revealing");
+      void heroCopy.offsetWidth;
+      heroCopy.classList.add("is-revealing");
+    }
   }
 
-  films.forEach((video) => video.addEventListener("ended", () => {
-    if (playing && video === slides[activeFilm]) selectFilm((activeFilm + 1) % slides.length);
-  }));
+  function stepFilm(delta) {
+    selectFilm((activeFilm + delta + slides.length) % slides.length);
+  }
+
+  dotsBox.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-film-index]");
+    if (button) selectFilm(Number(button.dataset.filmIndex));
+  });
   filmArrows.forEach((button) => button.addEventListener("click", () => {
-    selectFilm((activeFilm + Number(button.dataset.filmStep) + slides.length) % slides.length);
+    stepFilm(Number(button.dataset.filmStep));
   }));
   playButton.addEventListener("click", () => {
     playing = !playing;
     renderFilmLabels();
     updatePlayback();
   });
-  document.addEventListener("visibilitychange", updatePlayback);
-  const filmObserver = new IntersectionObserver(([entry]) => {
-    filmInView = entry.isIntersecting;
+  heroBanner.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    stepFilm(event.key === "ArrowLeft" ? -1 : 1);
+  });
+  heroBanner.addEventListener("pointerenter", (event) => {
+    hovering = event.pointerType === "mouse";
     updatePlayback();
   });
-  filmObserver.observe(heroBanner);
+  heroBanner.addEventListener("pointerleave", () => {
+    hovering = false;
+    updatePlayback();
+  });
+  heroBanner.addEventListener("focusin", () => updatePlayback(true));
+  heroBanner.addEventListener("focusout", (event) => updatePlayback(heroBanner.contains(event.relatedTarget)));
+  heroBanner.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    suppressSwipeClick = false;
+    pointerStart = undefined;
+    if (event.target.closest("button, .hero-copy")) return;
+    pointerStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  });
+  heroBanner.addEventListener("pointercancel", () => { pointerStart = undefined; });
+  heroBanner.addEventListener("dragstart", (event) => event.preventDefault());
+  heroBanner.addEventListener("pointerup", (event) => {
+    if (pointerStart?.id !== event.pointerId) return;
+    const dx = event.clientX - pointerStart.x;
+    const dy = event.clientY - pointerStart.y;
+    pointerStart = undefined;
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)) return;
+    suppressSwipeClick = true;
+    stepFilm(dx < 0 ? 1 : -1);
+  });
+  heroBanner.addEventListener("click", (event) => {
+    const slide = event.target.closest(".hero-frame");
+    if (suppressSwipeClick && event.detail > 0) {
+      suppressSwipeClick = false;
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    if (!slide || slide === slides[activeFilm]) return;
+    event.preventDefault();
+    selectFilm(slides.indexOf(slide));
+  }, true);
+  document.addEventListener("visibilitychange", () => updatePlayback());
+  reducedMotion.addEventListener("change", () => {
+    if (reducedMotion.matches) playing = false;
+    renderFilmLabels();
+    updatePlayback();
+  });
+  new IntersectionObserver(([entry]) => {
+    filmInView = entry.isIntersecting;
+    updatePlayback();
+  }).observe(heroBanner);
 
-  // баннеры из админки
-  let heroBanners = [];
   function renderHeroBanners() {
-    $$(".hero-slide", heroBanner).forEach((el) => el.remove());
     const lang = SZ.state.lang;
-    const own = heroBanners.filter((b) => b.langs.includes(lang));
-    const box = $(".hero-films", heroBanner);
-    const added = own.map((b) => {
+    const currentId = slides[activeFilm].dataset.bannerId;
+    const focusedBanner = document.activeElement.closest(".hero-slide");
+    const previousDot = document.activeElement.closest("[data-film-index]");
+    $$(".hero-slide", filmBox).forEach((el) => el.remove());
+    const added = heroBanners.filter((b) => b.langs.includes(lang)).map((b) => {
       const c = b.content[lang] || {};
       const el = document.createElement(b.link ? "a" : "div");
-      el.className = "hero-slide";
+      el.className = "hero-frame hero-slide";
+      el.dataset.bannerId = b.id;
       if (b.link) el.href = b.link;
-      el.innerHTML = `<picture>${b.imageMobile ? `<source media="(max-width: 700px)" srcset="${SZ.esc(b.imageMobile)}">` : ""}<img src="${SZ.esc(b.imageDesktop)}" alt="${SZ.esc(c.title || "SOFIZAR")}" loading="lazy" decoding="async"></picture>
+      el.innerHTML = `<picture>${b.imageMobile ? `<source media="(max-width: 700px)" srcset="${SZ.esc(b.imageMobile)}">` : ""}<img src="${SZ.esc(b.imageDesktop)}" alt="${c.title ? "" : "SOFIZAR"}" loading="lazy" decoding="async"></picture>
         ${c.title || c.text || c.button ? `<div class="hero-slide-copy">${c.title ? `<h2>${SZ.esc(c.title)}</h2>` : ""}${c.text ? `<p>${SZ.esc(c.text)}</p>` : ""}${c.button ? `<span class="btn btn-dark">${SZ.esc(c.button)}</span>` : ""}</div>` : ""}`;
-      box.append(el);
+      filmBox.append(el);
       return el;
     });
-    const current = slides[activeFilm];
-    slides = [...films, ...added];
-    activeFilm = Math.max(0, slides.indexOf(current));
-    slides.forEach((el, i) => el.classList.toggle("is-active", i === activeFilm));
-    renderDots(); renderFilmLabels(); updatePlayback();
+    slides = [...photos, ...added];
+    if (currentId) activeFilm = Math.max(0, slides.findIndex((slide) => slide.dataset.bannerId === currentId));
+    dotsBox.innerHTML = slides.map((_, i) => `<button type="button" data-film-index="${i}"></button>`).join("");
+    if (previousDot) {
+      const index = Math.min(Number(previousDot.dataset.filmIndex), slides.length - 1);
+      dotsBox.children[index].focus({ preventScroll: true });
+    }
+    alignFilms();
+    if (focusedBanner) {
+      const active = slides[activeFilm];
+      (active.matches("a[href]") ? active : filmArrows[1]).focus({ preventScroll: true });
+    }
+    renderFilmLabels();
+    updatePlayback();
   }
-  renderDots();
-  SZ.banners?.then((list) => { heroBanners = list.filter((b) => b.slot === "hero"); if (heroBanners.length) renderHeroBanners(); });
+  alignFilms();
+  SZ.banners?.then((list) => {
+    heroBanners = list.filter((banner) => banner.slot === "hero");
+    if (heroBanners.length) renderHeroBanners();
+  });
 
   function renderSeason() {
     const labels = t("seasons");
@@ -148,7 +227,7 @@
         const photo = new Image();
         photo.alt = seasonPhoto.alt;
         photo.id = seasonPhoto.id;
-        photo.src = `assets/img/sofizar/collection-${seasonAssets[next]}.webp`;
+        photo.src = `assets/img/sofizar/collection-${seasonAssets[next]}-motion.webp`;
 
         try {
           await photo.decode();
@@ -202,7 +281,7 @@
   function renderCats() {
     $("#cats", root).innerHTML = CATS.map((c) => `
       <a class="cat" href="${href("catalog-" + c)}">
-        <span class="media-slot"><img src="assets/img/sofizar/category-${c}.webp" alt="" loading="lazy"></span>
+        <span class="media-slot"><img src="assets/img/sofizar/category-${c}-motion.webp" alt="" loading="lazy"></span>
         <span class="cat-label"><span><b>${t("c_" + c)}</b><small>${t("ctaCollection")}</small></span>
         <span class="cat-go"><svg class="ico"><use href="#i-arrow"/></svg></span></span>
       </a>`).join("");
@@ -221,7 +300,9 @@
   let renderedLanguage;
   function render() {
     if (renderedLanguage !== SZ.state.lang) {
-      renderFilmLabels(); renderSeason(); renderCats(); renderBenefits();
+      if (heroBanners.length && renderedLanguage) renderHeroBanners();
+      else renderFilmLabels();
+      renderSeason(); renderCats(); renderBenefits();
       renderedLanguage = SZ.state.lang;
     }
     renderProducts();
@@ -236,5 +317,4 @@
   });
 
   onChange(render);
-  onChange(() => { if (heroBanners.length) renderHeroBanners(); });
 })();

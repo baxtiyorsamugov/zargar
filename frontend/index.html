@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/img/sofizar/favicon.png" type="image/png">
   <link rel="preload" href="assets/fonts/ManropeVariable.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/boot.js?v=route-arrival"></script>
-  <link rel="stylesheet" href="assets/css/main.css?v=chorsu-store-20261215">
+  <link rel="stylesheet" href="assets/css/main.css?v=motion">
 </head>
 <body data-page="home">
 <!--BODY-->
@@ -16,9 +16,19 @@
 <main id="top" data-page="home">
   <section class="hero" aria-labelledby="heroTitle">
     <div class="hero-banner">
-      <div class="hero-films" aria-hidden="true">
-        <video class="is-active" data-film="silk" poster="assets/img/sofizar/hero-silk.webp?v=film-20261209" muted playsinline preload="none"></video>
-        <video data-film="glass" poster="assets/img/sofizar/hero-glass.webp?v=film-20261209" muted playsinline preload="none"></video>
+      <div class="hero-films">
+        <a class="hero-frame hero-photo" data-href="catalog-earrings" data-pos="0" aria-label="Sirgʻalar">
+          <img src="assets/img/sofizar/hero-motion-1.webp" width="764" height="508" alt="" fetchpriority="high">
+        </a>
+        <a class="hero-frame hero-photo" data-href="catalog-earrings" data-pos="1" tabindex="-1" aria-hidden="true">
+          <img src="assets/img/sofizar/hero-motion-2.webp" width="764" height="508" alt="" decoding="async">
+        </a>
+        <a class="hero-frame hero-photo" data-href="catalog-pendants" data-pos="2" tabindex="-1" aria-hidden="true">
+          <img src="assets/img/sofizar/hero-motion-3.webp" width="764" height="508" alt="" loading="lazy" decoding="async">
+        </a>
+        <a class="hero-frame hero-photo" data-href="catalog-earrings" data-pos="-1" tabindex="-1" aria-hidden="true">
+          <img src="assets/img/sofizar/hero-motion-4.webp" width="764" height="508" alt="" decoding="async">
+        </a>
       </div>
       <div class="hero-inner">
         <div class="hero-copy">
@@ -32,13 +42,15 @@
         <div class="hero-dots">
           <button type="button" data-film-index="0" aria-label="Banner 1" aria-pressed="true"></button>
           <button type="button" data-film-index="1" aria-label="Banner 2" aria-pressed="false"></button>
+          <button type="button" data-film-index="2" aria-label="Banner 3" aria-pressed="false"></button>
+          <button type="button" data-film-index="3" aria-label="Banner 4" aria-pressed="false"></button>
         </div>
         <div class="hero-arrows">
           <button type="button" data-film-step="-1" aria-label="Oldingi banner"><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
           <button type="button" data-film-step="1" aria-label="Keyingi banner"><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
         </div>
       </div>
-      <button type="button" class="hero-play" id="heroPlay" aria-label="Videoni pauzaga qoʻyish">
+      <button type="button" class="hero-play" id="heroPlay" aria-label="Slaydlarni avtomatik almashtirishni toʻxtatish">
         <svg class="ico hero-pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
         <svg class="ico hero-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg>
       </button>
@@ -79,7 +91,7 @@
         <a class="btn btn-dark" data-href="catalog"><span data-i18n="viewJewelry">Buyumlarni koʻrish</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="season-image" aria-hidden="true">
-        <span class="media-slot"><img id="seasonPhoto" src="assets/img/sofizar/collection-spring.webp" alt="" loading="lazy"></span>
+        <span class="media-slot"><img id="seasonPhoto" src="assets/img/sofizar/collection-spring-motion.webp" alt="" loading="lazy"></span>
       </div>
     </article>
     <div class="season-navigation">
@@ -160,9 +172,9 @@
 <!--/BODY-->
 <script src="data/catalog.js?v=api-v2-20261202"></script>
 <script src="/api/catalog/overrides.js"></script>
-<script src="assets/js/core.js?v=footer-stores-20261215"></script>
+<script src="assets/js/core.js?v=motion"></script>
 <script src="assets/js/promo.js?v=stage3-20261208"></script>
-<script src="assets/js/home.js?v=film-20261209"></script>
+<script src="assets/js/home.js?v=motion"></script>
 <script src="assets/js/factory-video.js?v=video-seek"></script>
 <script>SZ.start()</script>
 </body>
