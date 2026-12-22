@@ -29,6 +29,9 @@ export function cleanName(name, article) {
   return n || String(name || "").trim();
 }
 
+// Поле появилось 22.12.2026. Любое «да» считаем закрытым: лучше лишний раз скрыть, чем показать VIP-товар всем.
+export const isVipOnly = (p) => ![undefined, null, false, 0, "", "0", "false"].includes(typeof p.vip_only === "string" ? p.vip_only.trim().toLowerCase() : p.vip_only);
+
 const norm = (s) => String(s ?? "").trim().toLowerCase();
 
 // sku = артикул + "-" + размер через точку: "SZ-R-01245-17.0". Без размера — только артикул.
@@ -62,7 +65,7 @@ export function buildCatalog({ categories = [], sets = [], products = [], prices
     stockByItem.get(row.item_id).push(row);
   }
 
-  const out = [];
+  const out = [], vip = [];
   const hidden = { inactive: 0, noPrice: 0, noWeight: 0 };
   for (const p of products) {
     if (!p.is_active) { hidden.inactive++; continue; }
@@ -101,7 +104,8 @@ export function buildCatalog({ categories = [], sets = [], products = [], prices
     const available = [...sizes.flatMap((s) => s.variants), ...noSize].filter((v) => v.stock > 0);
     const preorderPrice = itemPrice(group.price_per_gram, p.avg_weight); // цена предзаказа: цена за грамм × средний вес
 
-    out.push({
+    const vipOnly = isVipOnly(p);
+    (vipOnly ? vip : out).push({
       id: p.item_id,
       article: p.article,
       name: cleanName(p.name, p.article),
@@ -131,12 +135,13 @@ export function buildCatalog({ categories = [], sets = [], products = [], prices
       set_id: setByItem.get(p.item_id)?.id ?? null,
       isNew: !!p.is_new,
       isBestseller: !!p.is_bestseller,
-      image: p.image_updated_at ? `data/img/${p.item_id}.jpg` : null,
+      image: p.image_updated_at ? (vipOnly ? `api/vip/image/${p.item_id}` : `data/img/${p.item_id}.jpg`) : null,
       image_updated_at: p.image_updated_at ?? null,
       updated_at: p.updated_at,
     });
   }
 
+  const vipIds = new Set(vip.map((p) => p.id));
   const ids = new Set(out.map((p) => p.id));
   const outSets = sets
     .map((s) => ({ id: s.id, name: s.name, item_ids: (s.item_ids || []).filter((id) => ids.has(id)) }))
@@ -149,6 +154,8 @@ export function buildCatalog({ categories = [], sets = [], products = [], prices
     categories: categories.map((c) => ({ id: c.id, name: c.name })),
     sets: outSets,
     products: out,
-    warnings,
+    // только для VIP-клиентов: в открытые файлы сайта не попадают (lib/publish.mjs)
+    vipProducts: vip,
+    warnings: warnings.filter((w) => !vipIds.has(w.item_id)),
   };
 }

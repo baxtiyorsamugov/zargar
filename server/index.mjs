@@ -6,6 +6,7 @@ import { tick, drainSms, billing } from './jobs.mjs';
 import { adminRoute } from './admin.mjs';
 import { recordHit } from './stats.mjs';
 import { publicBanners } from './banners.mjs';
+import { vipScript, vipImage } from './vip.mjs';
 import { checkAuthenticity } from './authenticity.mjs';
 import { overridesScript } from './products.mjs';
 function response(data, status = 200, extra = {}) {
@@ -42,6 +43,8 @@ export function createHandler({ send = sendSms, clock = () => Math.floor(Date.no
       if (!['GET', 'POST', 'PUT'].includes(request.method)) fail('METHOD_NOT_ALLOWED', 405);
       if (path.startsWith('/api/admin/')) return await adminRoute(request, env, path, now, send, response);
       if (path === '/api/catalog/overrides.js' && request.method === 'GET') return new Response(await overridesScript(env), { headers: { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=60', 'X-Content-Type-Options': 'nosniff' } });
+      if (path === '/api/vip/catalog.js' && request.method === 'GET') return new Response(await vipScript(request, env, now), { headers: { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-store, private', Vary: 'Cookie', 'X-Content-Type-Options': 'nosniff' } });
+      if (path.startsWith('/api/vip/image/') && request.method === 'GET') return await vipImage(request, env, path.slice(15), now);
       if (path === '/api/banners' && request.method === 'GET') return response(await publicBanners(env, now), 200, { 'Cache-Control': 'public, max-age=60', Vary: 'Accept-Encoding' });
       if (path === '/api/stats/hit' && request.method === 'POST') { requireOrigin(request); return response(await recordHit(request, env, await jsonBody(request, 2000), now)); }
       if (request.method !== 'GET') requireOrigin(request);

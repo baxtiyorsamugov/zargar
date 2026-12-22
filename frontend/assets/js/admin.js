@@ -443,7 +443,7 @@
         const r = await api(`/products?page=${p}${productFilter.q ? "&q=" + encodeURIComponent(productFilter.q) : ""}${productFilter.only ? "&only=flagged" : ""}`); page = p;
         $("#ptotal").textContent = `${t("total")}: ${r.total}`;
         const html = r.products.map(pr => `<tr data-id="${esc(pr.id)}" style="cursor:default" class="${pr.hidden ? "deleted" : ""}"><td>${pr.image ? `<img src="../${esc(pr.image)}" alt="" loading="lazy">` : ""}</td>
-          <td><b>${esc(pr.name)}</b><div class="small muted">${esc(t("cats." + pr.cat))}${pr.inStock ? " · " + esc(t("inStockF")) : " · " + esc(t("preorder"))}</div></td><td>${esc(pr.article)}</td><td class="num">${esc(money(pr.price))}</td>
+          <td><b>${esc(pr.name)}</b>${pr.vip ? " <b>· VIP</b>" : ""}<div class="small muted">${esc(t("cats." + pr.cat))}${pr.inStock ? " · " + esc(t("inStockF")) : " · " + esc(t("preorder"))}</div></td><td>${esc(pr.article)}</td><td class="num">${esc(money(pr.price))}</td>
           <td><input type="checkbox" data-f="hidden" ${pr.hidden ? "checked" : ""} aria-label="${esc(t("hide"))}"></td><td><input type="checkbox" data-f="pinned" ${pr.pinned ? "checked" : ""} aria-label="${esc(t("pin"))}"></td>
           <td><select data-f="badge"><option value="">${esc(t("noBadge"))}</option>${["new", "popular"].map(b => `<option value="${b}" ${pr.badge === b ? "selected" : ""}>${esc(t("badges." + b))}</option>`).join("")}</select></td></tr>`).join("");
         const tb = $("#prows"); if (!tb) return;

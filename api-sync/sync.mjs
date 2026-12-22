@@ -6,11 +6,12 @@
 //   node sync.mjs --from <папка> — собрать из страниц, скачанных fetch.ps1 (Windows без Node: curl.exe)
 // Объём ~3 тыс. позиций — это 3–4 страницы на endpoint, поэтому каждый раз берём всё целиком:
 // проще и надёжнее инкрементальной выгрузки. Запуск — по расписанию раз в 10 минут (остатки обновляются так же).
-import { mkdirSync, writeFileSync, readFileSync, existsSync, renameSync, readdirSync } from "node:fs";
+import { mkdirSync, readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { loadConfig, ROOT } from "./lib/config.mjs";
 import { createClient } from "./lib/billing.mjs";
 import { buildCatalog } from "./lib/transform.mjs";
+import { writeAtomic, readState, movePhotos, writeCatalogs } from "./lib/publish.mjs";
 
 const argv = process.argv.slice(2);
 const args = new Set(argv);
@@ -22,11 +23,6 @@ const IMAGES = !args.has("--no-images") && !MOCK && !FROM;
 const SEED = args.has("--seed-state") ? Date.parse(argv[argv.indexOf("--seed-state") + 1]) : NaN;
 const cfg = loadConfig();
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
-
-function writeAtomic(path, data) {
-  writeFileSync(path + ".tmp", data);
-  renameSync(path + ".tmp", path);
-}
 
 async function loadFromApi() {
   const api = createClient(cfg.catalog, { timeoutMs: cfg.timeoutMs });
@@ -64,12 +60,12 @@ function loadFixtures() {
 }
 
 // Фото качаем, только если image_updated_at изменился с прошлого раза (раздел 5.7).
-async function syncImages(api, catalog, imgDir) {
+async function syncImages(api, products, imgDir) {
   mkdirSync(imgDir, { recursive: true });
   const statePath = join(imgDir, "_state.json");
-  const state = existsSync(statePath) ? JSON.parse(readFileSync(statePath, "utf8")) : {};
+  const state = readState(imgDir);
   let got = 0, same = 0, missing = 0;
-  for (const p of catalog.products) {
+  for (const p of products) {
     if (!p.image_updated_at) continue;
     const file = join(imgDir, `${p.id}.jpg`);
     if (state[p.id] === p.image_updated_at && existsSync(file)) { same++; continue; }
@@ -90,31 +86,21 @@ async function syncImages(api, catalog, imgDir) {
 try {
   const { api, data } = MOCK ? { data: loadFixtures() } : FROM ? { data: loadFromDir(FROM) } : await loadFromApi();
   const catalog = buildCatalog(data);
-  mkdirSync(cfg.outDir, { recursive: true });
-  if (IMAGES) await syncImages(api, catalog, join(cfg.outDir, "img"));
+  const vip = catalog.vipProducts, imgDir = join(cfg.outDir, "img"), vipImg = cfg.vipDir && join(cfg.vipDir, "img");
+  if (cfg.vipDir) {
+    const moved = movePhotos(vip, imgDir, vipImg) + movePhotos(catalog.products, vipImg, imgDir);
+    if (moved) log(`фото: перенесено между открытой и VIP-папкой ${moved}`);
+  } else if (vip.length) log(`ВНИМАНИЕ: VIP-товаров ${vip.length}, но VIP_DIR не задан — на сайт они не попадут`);
+  if (IMAGES) {
+    await syncImages(api, catalog.products, imgDir);
+    if (vipImg && vip.length) await syncImages(api, vip, vipImg);
+  }
   // Ссылаемся только на реально скачанные фото, иначе сайт покажет плейсхолдер категории
-  for (const p of catalog.products) if (p.image && !existsSync(join(cfg.outDir, "img", `${p.id}.jpg`))) p.image = null;
+  for (const p of catalog.products) if (p.image && !existsSync(join(imgDir, `${p.id}.jpg`))) p.image = null;
+  for (const p of vip) if (p.image && !(vipImg && existsSync(join(vipImg, `${p.id}.jpg`)))) p.image = null;
+  writeCatalogs(catalog, cfg.outDir, cfg.vipDir);
 
-  const json = JSON.stringify(catalog, null, 1);
-  writeAtomic(join(cfg.outDir, "catalog.json"), json);
-  // Для статического фронтенда без сборки: <script src="data/catalog.js"> перед core.js
-  // Для браузера — только поля, которые использует сайт (каталог 5+ тыс. товаров, файл должен быть лёгким)
-  const slim = {
-    snapshot_at: catalog.snapshot_at,
-    products: catalog.products.map((p) => ({
-      id: p.id, article: p.article, name: p.name, product_type: p.product_type, cat: p.cat, metal: p.metal,
-      probe: p.probe, w: p.w, price: p.price, stock: p.stock, inStock: p.inStock, set_id: p.set_id,
-      isNew: p.isNew, isBestseller: p.isBestseller, image: p.image,
-      priceMax: p.priceMax, preorderPrice: p.preorderPrice, priority: p.priority,
-      // размер: { value, size_id, stock, v: [[вес, остаток, цена], …] } — компактно, каталог 5+ тыс. товаров
-      sizes: p.sizes && p.sizes.map((s) => ({ value: s.value, size_id: s.size_id, stock: s.stock, v: s.variants.map((x) => [x.weight, x.stock, x.price]) })),
-      v: p.variants && p.variants.map((x) => [x.weight, x.stock, x.price]),
-      range: p.sizeRange || undefined, // размерный ряд [от, до] — для предзаказа
-    })),
-  };
-  writeAtomic(join(cfg.outDir, "catalog.js"), `window.SZ_CATALOG = ${JSON.stringify(slim)};\n`);
-
-  log(`каталог: ${catalog.counts.products} товаров (в наличии ${catalog.counts.inStock}), скрыто: снято с сайта ${catalog.counts.hiddenInactive}, без цены ${catalog.counts.hiddenNoPrice}`);
+  log(`каталог: ${catalog.counts.products} товаров (в наличии ${catalog.counts.inStock}), скрыто: снято с сайта ${catalog.counts.hiddenInactive}, без цены ${catalog.counts.hiddenNoPrice}; только для VIP ${vip.length}`);
   if (catalog.warnings.length) {
     const byCode = Object.groupBy ? Object.groupBy(catalog.warnings, (w) => w.code) : {};
     log(`предупреждения: ${catalog.warnings.length}`, Object.fromEntries(Object.entries(byCode).map(([k, v]) => [k, v.length])));

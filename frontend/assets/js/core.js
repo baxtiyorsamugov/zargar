@@ -383,7 +383,9 @@
 
   /* ---------- Каталог из 1С: data/catalog.js (window.SZ_CATALOG) собирает zargar/api-sync ---------- */
   // Если файла нет — остаются демо-товары выше. id товара из 1С — GUID (строка).
-  const CATALOG = window.SZ_CATALOG && Array.isArray(window.SZ_CATALOG.products) ? window.SZ_CATALOG : null;
+  // Товары «только для VIP» приходят отдельно (/api/vip/catalog.js) и только вошедшему VIP-клиенту.
+  const VIP_ITEMS = (window.SZ_VIP?.products || []).map((c) => ({ ...c, vip: true }));
+  const CATALOG = window.SZ_CATALOG && Array.isArray(window.SZ_CATALOG.products) ? { ...window.SZ_CATALOG, products: [...VIP_ITEMS, ...window.SZ_CATALOG.products] } : null;
   if (CATALOG) {
     const RING_SIZES = Array.from({ length: 15 }, (_, i) => 15 + i / 2);
     // Фотографии из SOFIZAR Motion для этих изделий из красного золота.
@@ -426,10 +428,10 @@
         sizeInfo: allSizes.length ? sizeInfo : null,
         noSizeVariants: c.v ? variants(c.v) : null,
         stock: c.stock, inStock: c.inStock, preorder: !c.inStock, sku: c.article, setId: c.set_id,
-        img, noPhoto: !c.image,
+        img, noPhoto: !c.image, vip: !!c.vip,
         tabs: [...new Set([c.isNew && "new", c.isBestseller && "popular", badgeOf[c.id]].filter(Boolean))],
-        // закреплённые в админке — первыми; дальше priority из 1С (больше — выше), хиты, наличие, фото
-        pop: (pinnedIds.has(String(c.id)) ? 1e9 : 0) + (c.priority || 0) * 1000 + (c.isBestseller || badgeOf[c.id] === "popular" ? 100 : 0) + (c.inStock ? 20 : 0) + (c.image ? 10 : 0),
+        // закреплённые в админке — первыми, за ними товары только для VIP; дальше priority из 1С (больше — выше), хиты, наличие, фото
+        pop: (pinnedIds.has(String(c.id)) ? 1e12 : 0) + (c.vip ? 1e10 : 0) + (c.priority || 0) * 1000 + (c.isBestseller || badgeOf[c.id] === "popular" ? 100 : 0) + (c.inStock ? 20 : 0) + (c.image ? 10 : 0),
       };
     });
     PRODUCTS.splice(0, PRODUCTS.length, ...real);
@@ -661,7 +663,7 @@
   }
   function auOk(data) {
     const p = auProduct(data.article);
-    const own = String(data.name || "").replace(data.article, "").trim(); // «Кольцо 182001963» → «Кольцо»
+    const own = String(data.name || "").replace(data.article, "").replace(/\([^)]*\)/g, "").trim(); // «182001816 Кольцо (585,5)» → «Кольцо»
     const type = (state.lang === "ru" && own) || t("auTypes")[p.cat] || t("auItem");
     const color = data.color?.[state.lang] || data.color?.ru;
     const checked = data.checkedAt && !Number.isNaN(Date.parse(data.checkedAt))
@@ -671,7 +673,7 @@
       data.weight && [t("auWeight"), `${esc(num(data.weight))} <small>${state.lang === "ru" ? "г" : "g"}</small>`],
       p.probe && [t("auProbe"), esc(p.probe)],
       color && [t("auColor"), auGold(data.color.ru) + esc(color), "is-text"],
-      data.size && [t("auSize"), esc(num(data.size))],
+      data.size && [t("auSize"), esc(num(String(data.size).replace(/\.0+$/, "")))],
     ].filter(Boolean);
     return `<div class="au-ok">
       <figure class="au-photo"><img src="${esc(p.img || "assets/img/sofizar/monogram.webp")}" alt=""${p.img ? "" : ' class="is-mark"'}><figcaption>${esc(t("auArticle"))} ${esc(auTag(data.article))}</figcaption></figure>
@@ -944,6 +946,7 @@
       <div class="p-img">
         <a class="p-link metal-${p.metal}" href="${href("product-" + p.id)}" tabindex="-1" aria-hidden="true"><span class="media-slot"><img src="assets/img/${p.img}" alt="" loading="lazy" decoding="async"></span></a>
         ${p.preorder ? `<span class="tag out">${t("preorder")}</span>` : p.old ? `<span class="tag sale">−${Math.round((1 - p.price / p.old) * 100)}%</span>` : opts.noTag ? "" : `<span class="tag">${t("tagNew")}</span>`}
+        ${p.vip ? '<span class="tag vip">VIP</span>' : ""}
         <button class="fav" data-fav="${p.id}" aria-pressed="${state.favs.has(p.id)}" aria-label="${esc(t("favs"))}: ${esc(t(p.key))}"><svg class="ico"><use href="#i-heart"/></svg></button>
       </div>
       <div class="p-info">
