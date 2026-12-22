@@ -661,7 +661,7 @@
   }
   function auOk(data) {
     const p = auProduct(data.article);
-    const own = String(data.name || "").replace(data.article, "").trim(); // «Кольцо 182001963» → «Кольцо»
+    const own = String(data.name || "").replace(data.article, "").replace(/\([^)]*\)/g, "").trim(); // «182001816 Кольцо (585,5)» → «Кольцо»
     const type = (state.lang === "ru" && own) || t("auTypes")[p.cat] || t("auItem");
     const color = data.color?.[state.lang] || data.color?.ru;
     const checked = data.checkedAt && !Number.isNaN(Date.parse(data.checkedAt))
@@ -671,7 +671,7 @@
       data.weight && [t("auWeight"), `${esc(num(data.weight))} <small>${state.lang === "ru" ? "г" : "g"}</small>`],
       p.probe && [t("auProbe"), esc(p.probe)],
       color && [t("auColor"), auGold(data.color.ru) + esc(color), "is-text"],
-      data.size && [t("auSize"), esc(num(data.size))],
+      data.size && [t("auSize"), esc(num(String(data.size).replace(/\.0+$/, "")))],
     ].filter(Boolean);
     return `<div class="au-ok">
       <figure class="au-photo"><img src="${esc(p.img || "assets/img/sofizar/monogram.webp")}" alt=""${p.img ? "" : ' class="is-mark"'}><figcaption>${esc(t("auArticle"))} ${esc(auTag(data.article))}</figcaption></figure>
