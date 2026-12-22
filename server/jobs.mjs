@@ -5,14 +5,14 @@ import { syncVip } from './auth.mjs';
 // Статусы заказа API 1С v2 → статусы сайта. returned (возврат) не меняет статус сайта: виден в админке.
 export const BILLING_STATUS = { accepted: 'new', awaiting_payment: 'new', paid: 'new', created: 'prep', assembling: 'prep',
   ready_for_pickup: 'ready', in_delivery: 'way', completed: 'done', cancelled: 'cancelled', rejected: 'review' };
-export async function billing(env, path, body) {
+export async function billing(env, path, body, timeout = 8000) {
   const base = env.ORDER_API_URL?.replace(/\/+$/, '');
   if (!base || !env.ORDER_API_USER || !env.ORDER_API_PASSWORD || !env.ORDER_API_TOKEN) fail('BILLING_UNAVAILABLE', 503);
   if (new URL(base).protocol !== 'https:') fail('BILLING_HTTPS_REQUIRED', 503);
   const basic = btoa(String.fromCharCode(...new TextEncoder().encode(`${env.ORDER_API_USER}:${env.ORDER_API_PASSWORD}`)));
   const response = await fetch(base + path, { method: body ? 'POST' : 'GET', headers: {
     Authorization: 'Basic ' + basic, 'X-API-Token': env.ORDER_API_TOKEN, Accept: 'application/json', ...(body ? { 'Content-Type': 'application/json; charset=utf-8' } : {}),
-  }, ...(body ? { body: JSON.stringify(body) } : {}), signal: AbortSignal.timeout(8000) });
+  }, ...(body ? { body: JSON.stringify(body) } : {}), signal: AbortSignal.timeout(timeout) });
   const data = await response.json().catch(() => null);
   return { status: response.status, body: data };
 }

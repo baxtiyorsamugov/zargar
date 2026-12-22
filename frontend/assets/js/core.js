@@ -79,7 +79,18 @@
       salesDepartment: "Savdo boʻlimi",
       informationPhone: "Maʼlumot uchun",
       authenticity: "Buyumning aslligini tekshirish",
-      authenticityHelp: "Buyum yorligʻidagi artikul va shtrix-kodni toping. Aslligini tekshirish uchun ularni SOFIZAR xodimiga ayting.",
+      authenticityHelp: "Yorliqning orqa tomonidagi artikul va shtrix-kod ostidagi raqamni kiriting — ular rasmda belgilangan.",
+      auKicker: "SOFIZAR / aslligini tekshirish", auBandTitle: "Buyumingiz asl ekaniga ishonch hosil qiling", auBandText: "Yorliqdagi artikul va shtrix-kod raqamini kiriting — SOFIZAR bazasidan darhol tekshiramiz.",
+      auArticle: "Artikul", auSeries: "Shtrix-kod raqami", auSubmit: "Tekshirish", auBusy: "Tekshirilmoqda…", auWhere: "Raqamlar yorliqning qayerida?", auEmpty: "Artikul va shtrix-kod raqamini kiriting",
+      auOkTitle: "Buyumning aslligi tasdiqlandi", auOkText: (type, probe) => `${type}${probe ? `, oltin ${probe}` : ""} — SOFIZARning asl buyumi`, auTypes: { rings: "Uzuk", earrings: "Sirgʻa", bracelets: "Bilaguzuk", chains: "Zanjir", pendants: "Kulon" }, auItem: "Zargarlik buyumi",
+      auWeight: "Vazni", auProbe: "Proba", auColor: "Oltin rangi", auSize: "Oʻlchami", auChecked: (d) => `Tekshirildi: ${d}`, auOther: "Boshqa buyumni tekshirish", auAgain: "Qayta tekshirish", auContact: "Biz bilan bogʻlanish",
+      auNote: "Buyumni SOFIZAR rasmiy sotuvchisidan olgan boʻlsangiz, aniqlashtirishga yordam beramiz:",
+      auErr: {
+        SERIES_NOT_FOUND: ["Buyum topilmadi", "Bunday shtrix-kodli buyumni topmadik. Yorliqning orqa tomonidagi raqamni tekshiring."],
+        ARTICLE_MISMATCH: ["Artikul mos kelmadi", "Bu shtrix-kod boshqa artikulga tegishli. Yorliqdagi artikulni tekshiring."],
+        RATE_LIMIT: ["Juda koʻp urinish", "Bir daqiqadan soʻng qayta urinib koʻring."],
+        SERVICE_UNAVAILABLE: ["Tekshirib boʻlmadi", "Xizmat vaqtincha ishlamayapti. Bu buyumingiz asl emasligini bildirmaydi — birozdan soʻng qayta urinib koʻring."],
+      },
       authenticityPhoto: "Artikul va shtrix-kod koʻrsatilgan SOFIZAR yorligʻi namunasi",
       closeDialog: "Yopish",
       backTop: "Sahifa boshiga",
@@ -165,7 +176,18 @@
       salesDepartment: "Отдел продаж",
       informationPhone: "Для информации",
       authenticity: "Проверка подлинности",
-      authenticityHelp: "Найдите артикул и штрихкод на бирке изделия. Для проверки подлинности сообщите их сотруднику SOFIZAR.",
+      authenticityHelp: "Введите артикул и номер под штрихкодом с обратной стороны бирки — на фото они обведены.",
+      auKicker: "SOFIZAR / проверка подлинности", auBandTitle: "Убедитесь, что ваше украшение подлинное", auBandText: "Введите артикул и номер штрихкода с бирки — сразу сверим их с базой SOFIZAR.",
+      auArticle: "Артикул", auSeries: "Номер штрихкода", auSubmit: "Проверить", auBusy: "Проверяем…", auWhere: "Где эти номера на бирке?", auEmpty: "Введите артикул и номер штрихкода",
+      auOkTitle: "Подлинность подтверждена", auOkText: (type, probe) => `${type}${probe ? `, золото ${probe}` : ""} — оригинальное изделие SOFIZAR`, auTypes: { rings: "Кольцо", earrings: "Серьги", bracelets: "Браслет", chains: "Цепь", pendants: "Кулон" }, auItem: "Украшение",
+      auWeight: "Масса", auProbe: "Проба", auColor: "Цвет золота", auSize: "Размер", auChecked: (d) => `Проверено ${d}`, auOther: "Проверить другое изделие", auAgain: "Проверить снова", auContact: "Связаться с нами",
+      auNote: "Если вы приобрели изделие у официального продавца SOFIZAR, мы поможем разобраться:",
+      auErr: {
+        SERIES_NOT_FOUND: ["Изделие не найдено", "Мы не нашли украшение с таким штрихкодом. Проверьте номер на обратной стороне бирки."],
+        ARTICLE_MISMATCH: ["Артикул не совпадает", "Этот штрихкод относится к другому артикулу. Проверьте артикул на бирке."],
+        RATE_LIMIT: ["Слишком много проверок", "Подождите минуту и попробуйте ещё раз."],
+        SERVICE_UNAVAILABLE: ["Не удалось проверить", "Проверка временно недоступна. Это не значит, что изделие не подлинное, — попробуйте чуть позже."],
+      },
       authenticityPhoto: "Пример бирки SOFIZAR с артикулом и штрихкодом",
       closeDialog: "Закрыть",
       backTop: "Наверх",
@@ -248,7 +270,18 @@
       salesDepartment: "Sales department",
       informationPhone: "Information",
       authenticity: "Check authenticity",
-      authenticityHelp: "Find the item number and barcode on your jewelry tag. Share them with SOFIZAR to ask about authenticity.",
+      authenticityHelp: "Enter the item number and the number under the barcode from the back of the tag — both are circled in the photo.",
+      auKicker: "SOFIZAR / authenticity check", auBandTitle: "Make sure your jewelry is genuine", auBandText: "Enter the item number and barcode number from the tag, and we will check them against SOFIZAR records.",
+      auArticle: "Item number", auSeries: "Barcode number", auSubmit: "Check", auBusy: "Checking…", auWhere: "Where are these on the tag?", auEmpty: "Enter the item number and barcode number",
+      auOkTitle: "Authenticity confirmed", auOkText: (type, probe) => `${type}${probe ? `, ${probe} gold` : ""} — a genuine SOFIZAR piece`, auTypes: { rings: "Ring", earrings: "Earrings", bracelets: "Bracelet", chains: "Chain", pendants: "Pendant" }, auItem: "Jewelry",
+      auWeight: "Weight", auProbe: "Fineness", auColor: "Gold color", auSize: "Size", auChecked: (d) => `Checked ${d}`, auOther: "Check another item", auAgain: "Check again", auContact: "Contact us",
+      auNote: "If you bought this piece from an official SOFIZAR seller, we will help you sort it out:",
+      auErr: {
+        SERIES_NOT_FOUND: ["Item not found", "We could not find a piece with this barcode. Please check the number on the back of the tag."],
+        ARTICLE_MISMATCH: ["Item number does not match", "This barcode belongs to a different item number. Please check the item number on the tag."],
+        RATE_LIMIT: ["Too many checks", "Please wait a minute and try again."],
+        SERVICE_UNAVAILABLE: ["Could not check", "The check is temporarily unavailable. This does not mean your piece is not genuine — please try again later."],
+      },
       authenticityPhoto: "Example SOFIZAR tag showing an item number and barcode",
       closeDialog: "Close",
       backTop: "Back to top",
@@ -602,16 +635,150 @@
       </div></nav>
     </header>`;
   }
+  /* ---------- Проверка подлинности: форма в подвале и в окне, ответ — в окне ---------- */
+  const auForm = (id, extra = "") => `
+        <form class="au-form" data-au-form novalidate>
+          <div class="field"><label for="au-${id}-article" data-i18n="auArticle"></label><input id="au-${id}-article" name="article" maxlength="50" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next" placeholder="18200-1816" aria-describedby="au-${id}-error"></div>
+          <div class="field"><label for="au-${id}-series" data-i18n="auSeries"></label><input id="au-${id}-series" name="series" maxlength="50" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="3000009789682" aria-describedby="au-${id}-error"></div>
+          <button class="btn au-submit" type="submit"><span data-i18n="auSubmit"></span></button>
+          <p class="au-error" id="au-${id}-error" role="alert"></p>
+          ${extra}
+        </form>`;
+  // Фото и проба — из каталога сайта по артикулу: проверка 1С их не отдаёт.
+  function auProduct(article) {
+    const key = String(article).toLowerCase(), shown = PRODUCTS.find((p) => String(p.sku).toLowerCase() === key);
+    if (shown) return { cat: shown.cat, probe: shown.probe, img: shown.noPhoto ? "" : "assets/img/" + shown.img };
+    const raw = CATALOG?.products.find((c) => String(c.article).toLowerCase() === key);
+    return raw ? { cat: raw.cat, probe: raw.probe, img: raw.image || "" } : {};
+  }
+  const auTag = (article) => String(article).replace(/^(\d{5})(\d{4})$/, "$1-$2"); // как напечатано на бирке
+  function auGold(color) { // точка рядом с цветом; «Красно белый» — две половины
+    const c = String(color).toLowerCase(), tones = [];
+    if (/ж[её]лт/.test(c)) tones.push("#e0b64f");
+    if (/красн|роз/.test(c)) tones.push("#d79a7c");
+    if (/бел/.test(c)) tones.push("#dfe1e3");
+    return tones.length ? `<i class="au-dot" style="background:linear-gradient(90deg,${tones[0]} 50%,${tones[1] || tones[0]} 50%)" aria-hidden="true"></i>` : "";
+  }
+  function auOk(data) {
+    const p = auProduct(data.article);
+    const own = String(data.name || "").replace(data.article, "").trim(); // «Кольцо 182001963» → «Кольцо»
+    const type = (state.lang === "ru" && own) || t("auTypes")[p.cat] || t("auItem");
+    const color = data.color?.[state.lang] || data.color?.ru;
+    const checked = data.checkedAt && !Number.isNaN(Date.parse(data.checkedAt))
+      ? new Intl.DateTimeFormat("ru-RU", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Tashkent" }).format(new Date(data.checkedAt)) : "";
+    const num = (n) => String(n).replace(".", state.lang === "en" ? "." : ",");
+    const facts = [
+      data.weight && [t("auWeight"), `${esc(num(data.weight))} <small>${state.lang === "ru" ? "г" : "g"}</small>`],
+      p.probe && [t("auProbe"), esc(p.probe)],
+      color && [t("auColor"), auGold(data.color.ru) + esc(color), "is-text"],
+      data.size && [t("auSize"), esc(num(data.size))],
+    ].filter(Boolean);
+    return `<div class="au-ok">
+      <figure class="au-photo"><img src="${esc(p.img || "assets/img/sofizar/monogram.webp")}" alt=""${p.img ? "" : ' class="is-mark"'}><figcaption>${esc(t("auArticle"))} ${esc(auTag(data.article))}</figcaption></figure>
+      <div class="au-info">
+        <p class="au-kicker"><span class="au-seal"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>${esc(t("auKicker"))}</p>
+        <h2 id="auResultTitle" tabindex="-1">${esc(t("auOkTitle"))}</h2>
+        <p class="au-lead">${esc(t("auOkText", type, p.probe))}</p>
+        <dl class="au-facts">${facts.map(([k, v, cls]) => `<div><dt>${esc(k)}</dt><dd class="${cls || ""}">${v}</dd></div>`).join("")}</dl>
+        <button type="button" class="btn au-submit" data-au-other>${esc(t("auOther"))}</button>
+        ${checked ? `<p class="au-checked">${esc(t("auChecked", checked))}</p>` : ""}
+      </div></div>`;
+  }
+  function auFail(code) {
+    const [title, text] = t("auErr")[code] || t("auErr").SERVICE_UNAVAILABLE;
+    return `<div class="au-fail">
+      <span class="au-bang" aria-hidden="true">!</span>
+      <p class="au-kicker">${esc(t("auKicker"))}</p>
+      <h2 id="auResultTitle" tabindex="-1">${esc(title)}</h2>
+      <p class="au-lead">${esc(text)}</p>
+      <div class="au-actions"><button type="button" class="btn au-submit" data-au-again="${esc(code)}">${esc(t("auAgain"))}</button><a href="${CONTACTS.socials.telegram}" target="_blank" rel="noopener noreferrer">${esc(t("auContact"))}</a></div>
+      <p class="au-note">${esc(t("auNote"))} <a href="tel:${CONTACTS.information.tel}">${CONTACTS.information.display}</a></p>
+    </div>`;
+  }
+  function mountAuthenticity() {
+    const dialog = $("#tagDialog"), result = $('[data-au-view="result"]', dialog), forms = $$("[data-au-form]");
+    const dialogForm = $("[data-au-form]", dialog);
+    let pending = null;
+    const show = (view) => {
+      $$("[data-au-view]", dialog).forEach((el) => { el.hidden = el.dataset.auView !== view; });
+      dialog.setAttribute("aria-labelledby", view === "form" ? "tagTitle" : "auResultTitle");
+      const photo = $("[data-tag-photo]", dialog);
+      if (view === "form" && !photo.hasAttribute("src")) photo.src = "assets/img/sofizar/jewelry-tag-guide.webp";
+      if (!dialog.open) dialog.showModal();
+      dialog.scrollTop = 0;
+    };
+    const fill = (article, series) => forms.forEach((form) => { form.elements.article.value = article; form.elements.series.value = series; clear(form); });
+    const clear = (form) => { $(".au-error", form).textContent = ""; $$("input", form).forEach((input) => input.removeAttribute("aria-invalid")); };
+    const busy = (on) => forms.forEach((form) => {
+      const button = $(".au-submit", form);
+      form.setAttribute("aria-busy", on); button.disabled = on; $$("input", form).forEach((input) => { input.readOnly = on; });
+      $("span", button).textContent = t(on ? "auBusy" : "auSubmit");
+    });
+    async function submit(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (pending) return;
+      clear(form);
+      const article = form.elements.article.value.trim(), series = form.elements.series.value.trim();
+      const empty = [!article && form.elements.article, !series && form.elements.series].filter(Boolean);
+      if (empty.length) {
+        empty.forEach((input) => input.setAttribute("aria-invalid", "true"));
+        $(".au-error", form).textContent = t("auEmpty"); empty[0].focus();
+        return;
+      }
+      const request = pending = new AbortController();
+      const timer = setTimeout(() => request.abort("timeout"), 20000);
+      let data = null, code = "SERVICE_UNAVAILABLE";
+      busy(true);
+      try {
+        const response = await fetch("/api/authenticity", { method: "POST", credentials: "same-origin", cache: "no-store", headers: { "Content-Type": "application/json", "X-SZ-Request": "1" }, body: JSON.stringify({ article, series }), signal: request.signal });
+        const body = await response.json();
+        if (response.ok && body.authentic === true) data = body; else code = body.error?.code || code;
+      } catch { /* Нет связи — тот же экран «не удалось проверить». */ }
+      clearTimeout(timer); pending = null; busy(false);
+      if (request.signal.reason === "closed") return; // окно закрыли, не дождавшись ответа
+      if (code === "INVALID_PARAMETER") { $(".au-error", form).textContent = t("auEmpty"); form.elements.article.focus(); return; }
+      fill(article, series);
+      result.innerHTML = data ? auOk(data) : auFail(code);
+      show("result"); $("#auResultTitle").focus();
+    }
+    forms.forEach((form) => {
+      form.addEventListener("submit", submit);
+      form.addEventListener("input", () => clear(form));
+    });
+    $("#tagOpen").addEventListener("click", () => {
+      const band = $("#authenticity [data-au-form]");
+      fill(band.elements.article.value, band.elements.series.value);
+      show("form"); dialogForm.elements.article.focus({ preventScroll: true });
+    });
+    result.addEventListener("click", (event) => {
+      const again = event.target.closest("[data-au-again]"), other = event.target.closest("[data-au-other]");
+      if (!again && !other) return;
+      if (other) fill("", "");
+      show("form");
+      const input = dialogForm.elements[again?.dataset.auAgain === "SERIES_NOT_FOUND" ? "series" : "article"];
+      input.focus({ preventScroll: true }); input.select();
+    });
+    dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+    dialog.addEventListener("close", () => pending?.abort("closed"));
+  }
   function chromeBottom() {
     return `
     <footer class="footer" id="footer"><div class="wrap">
+      <section class="au-band" id="authenticity" aria-labelledby="auBandTitle">
+        <div class="au-band-copy">
+          <p class="au-kicker"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="auKicker"></span></p>
+          <h2 id="auBandTitle" data-i18n="auBandTitle"></h2>
+          <p data-i18n="auBandText"></p>
+        </div>
+        ${auForm("band", `<button type="button" class="au-where" id="tagOpen" aria-haspopup="dialog" data-i18n="auWhere"></button>`)}
+      </section>
       <div class="footer-grid">
         <div class="footer-brand"><a class="logo" href="${href("home")}" aria-label="SOFIZAR"><img src="assets/img/sofizar/wordmark.webp" alt=""></a><p data-i18n="footerAbout"></p></div>
         <nav class="footer-col" aria-labelledby="fBuyers"><h3 id="fBuyers" data-i18n="forBuyers"></h3><ul class="footer-links">
           <li><a href="${href("stores")}"><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg><span data-i18n="stores"></span></a></li>
           <li><a href="${href("delivery")}"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg><span data-i18n="delivery"></span></a></li>
           <li><a href="${href("payment")}"><svg class="ico" aria-hidden="true"><use href="#i-card"/></svg><span data-i18n="payment"></span></a></li>
-          <li><button type="button" id="tagOpen" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="authenticity"></span></button></li>
           <li><a href="${href("warranty")}"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="warranty"></span></a></li>
           <li><a href="${href("faq")}"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg><span data-i18n="faq"></span></a></li></ul></nav>
         <nav class="footer-col" aria-labelledby="fLegal"><h3 id="fLegal" data-i18n="legalInfo"></h3><ul class="footer-links">
@@ -646,14 +813,16 @@
       <form method="dialog" class="tag-dismiss">
         <button class="tag-close" type="submit" autofocus><span aria-hidden="true">×</span><span class="sr" data-i18n="closeDialog"></span></button>
       </form>
-      <div class="tag-layout">
+      <div class="tag-layout" data-au-view="form">
         <div class="tag-copy">
+          <p class="au-kicker" data-i18n="auKicker"></p>
           <h2 id="tagTitle" data-i18n="authenticity"></h2>
           <p data-i18n="authenticityHelp"></p>
-          <a class="btn btn-dark" href="tel:${CONTACTS.information.tel}"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>${CONTACTS.information.display}</a>
+          ${auForm("dialog")}
         </div>
         <img class="tag-photo" width="607" height="615" alt="" loading="lazy" data-tag-photo>
       </div>
+      <div data-au-view="result" hidden></div>
     </dialog>
     <button type="button" class="back-top" id="backTop">
       <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
@@ -1426,15 +1595,7 @@
     document.body.insertAdjacentHTML("afterbegin", ICONS);
     $("#chrome-top").outerHTML = chromeTop();
     $("#chrome-bottom").outerHTML = chromeBottom();
-    const tagDialog = $("#tagDialog");
-    $("#tagOpen").addEventListener("click", () => {
-      const photo = $("[data-tag-photo]", tagDialog);
-      if (!photo.hasAttribute("src")) photo.src = "assets/img/sofizar/jewelry-tag-guide.webp";
-      tagDialog.showModal();
-    });
-    tagDialog.addEventListener("click", (event) => {
-      if (event.target === tagDialog) tagDialog.close();
-    });
+    mountAuthenticity();
     $$("[data-href]").forEach((el) => { el.href = href(el.dataset.href); });
     $$("[data-contact-phone]").forEach((link) => {
       const phone = CONTACTS[link.dataset.contactPhone];

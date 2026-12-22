@@ -42,7 +42,7 @@ async function jsonBody(request, max = 24e3) {
   if (!request.headers.get("content-type")?.startsWith("application/json")) fail("JSON_REQUIRED", 415);
   const reader = request.body?.getReader();
   if (!reader) fail("JSON_INVALID");
-  let length = 0, text = "", decoder = new TextDecoder();
+  let length = 0, text2 = "", decoder = new TextDecoder();
   while (true) {
     const { value, done } = await reader.read();
     if (done) break;
@@ -51,10 +51,10 @@ async function jsonBody(request, max = 24e3) {
       await reader.cancel();
       fail("BODY_TOO_LARGE", 413);
     }
-    text += decoder.decode(value, { stream: true });
+    text2 += decoder.decode(value, { stream: true });
   }
   try {
-    const body = JSON.parse(text + decoder.decode());
+    const body = JSON.parse(text2 + decoder.decode());
     if (!body || typeof body !== "object" || Array.isArray(body)) fail("JSON_INVALID");
     return body;
   } catch {
@@ -95,7 +95,7 @@ function profileData(body) {
 var cached = null;
 var approvedTemplates = null;
 function rejectionReason(body) {
-  const text = JSON.stringify(body ?? {}).toLowerCase();
+  const text2 = JSON.stringify(body ?? {}).toLowerCase();
   for (const [reason, pattern] of [
     ["tracking_id", /user_sms_id|user.sms.id/],
     ["recipient", /mobile_phone|phone number|номер.*телефон|телефон.*номер/],
@@ -104,14 +104,14 @@ function rejectionReason(body) {
     ["balance", /balance|баланс|insufficient|недостаточно/],
     ["quota", /limit|quota|лимит|превышен/],
     ["message", /message.*(required|invalid|empty)|текст.*(пуст|некоррект)/]
-  ]) if (pattern.test(text)) return reason;
+  ]) if (pattern.test(text2)) return reason;
   return "unclassified";
 }
 function smsFailure(stage, code, status = null, reason) {
   console.warn("SOFIZAR_SMS_FAILURE", JSON.stringify({ stage, code, status, ...reason ? { reason } : {} }));
   return new ApiError(code, 503);
 }
-var templateSignature = (text) => String(text || "").normalize("NFC").replace(/\s+/g, " ").trim().replace(/\d+/g, "%d");
+var templateSignature = (text2) => String(text2 || "").normalize("NFC").replace(/\s+/g, " ").trim().replace(/\d+/g, "%d");
 function smsConfigured(env) {
   return !!(env.ESKIZ_EMAIL && env.ESKIZ_PASSWORD);
 }
@@ -436,7 +436,7 @@ async function hiddenAmong(env, ids) {
 }
 
 // server/notify.mjs
-var notifyStmt = (env, channel, text, id, now) => env.DB.prepare(`INSERT OR IGNORE INTO notify_outbox(id,channel,text,created_at) VALUES (?,?,?,?)`).bind(id, channel, text, now);
+var notifyStmt = (env, channel, text2, id, now) => env.DB.prepare(`INSERT OR IGNORE INTO notify_outbox(id,channel,text,created_at) VALUES (?,?,?,?)`).bind(id, channel, text2, now);
 var telegramConfigured = (env) => !!(env.TELEGRAM_BOT_TOKEN && (env.TELEGRAM_ORDERS_CHAT || env.TELEGRAM_ALERTS_CHAT));
 async function drainNotify(env, now) {
   await env.DB.prepare("UPDATE notify_outbox SET state='expired' WHERE state='pending' AND created_at<?").bind(now - 6 * 3600).run();
@@ -669,7 +669,7 @@ var BILLING_STATUS = {
   cancelled: "cancelled",
   rejected: "review"
 };
-async function billing(env, path, body) {
+async function billing(env, path, body, timeout = 8e3) {
   const base = env.ORDER_API_URL?.replace(/\/+$/, "");
   if (!base || !env.ORDER_API_USER || !env.ORDER_API_PASSWORD || !env.ORDER_API_TOKEN) fail("BILLING_UNAVAILABLE", 503);
   if (new URL(base).protocol !== "https:") fail("BILLING_HTTPS_REQUIRED", 503);
@@ -679,7 +679,7 @@ async function billing(env, path, body) {
     "X-API-Token": env.ORDER_API_TOKEN,
     Accept: "application/json",
     ...body ? { "Content-Type": "application/json; charset=utf-8" } : {}
-  }, ...body ? { body: JSON.stringify(body) } : {}, signal: AbortSignal.timeout(8e3) });
+  }, ...body ? { body: JSON.stringify(body) } : {}, signal: AbortSignal.timeout(timeout) });
   const data = await response2.json().catch(() => null);
   return { status: response2.status, body: data };
 }
@@ -1164,8 +1164,8 @@ async function orderDetail(env, id) {
   const views = parts.map(partView), delivery = views.find((p) => p.delivery?.method)?.delivery || { method: order.receive };
   const items = json3(order.items, []).map((i) => ({ ...i, price: i.price / 100 }));
   for (const p of views) if (p.errorDetail) {
-    const text = JSON.stringify(p.errorDetail);
-    p.missing = items.filter((i) => text.includes(i.id) || i.article && text.includes(i.article)).map((i) => ({ name: i.name, article: i.article, size: i.size, weight: i.weight }));
+    const text2 = JSON.stringify(p.errorDetail);
+    p.missing = items.filter((i) => text2.includes(i.id) || i.article && text2.includes(i.article)).map((i) => ({ name: i.name, article: i.article, size: i.size, weight: i.weight }));
   }
   return {
     order: {
@@ -1419,6 +1419,40 @@ async function adminRoute(request, env, path, now, send, respond) {
   fail("NOT_FOUND", 404);
 }
 
+// server/authenticity.mjs
+var cleanArticle = (value) => /^[\d\s\-‐-―−]+$/.test(value) ? value.replace(/\D/g, "") : value;
+var text = (value) => typeof value === "string" && value.trim() ? value.trim().slice(0, 200) : null;
+async function checkAuthenticity(request, env, body, now, callBilling) {
+  const article = cleanArticle(textField(body.article, 50, "INVALID_PARAMETER"));
+  const series = textField(body.series, 50, "INVALID_PARAMETER").replace(/\s/g, "");
+  if (!article || !series) fail("INVALID_PARAMETER");
+  await rate(env.DB, "authenticity:" + await hmac(env.AUTH_SECRET, request.headers.get("cf-connecting-ip") || "local"), 10, 60, now);
+  let result;
+  try {
+    result = await callBilling(env, `/authenticity?article=${encodeURIComponent(article)}&series=${encodeURIComponent(series)}`, void 0, 12e3);
+  } catch {
+    fail("SERVICE_UNAVAILABLE", 503);
+  }
+  const data = result.body, code = data?.error?.code;
+  if (result.status === 404 && code === "SERIES_NOT_FOUND") fail("SERIES_NOT_FOUND", 404);
+  if (result.status === 409 && code === "ARTICLE_MISMATCH") fail("ARTICLE_MISMATCH", 409);
+  if (result.status === 400 && code === "INVALID_PARAMETER") fail("INVALID_PARAMETER");
+  if (result.status !== 200 || data?.authentic !== true) {
+    console.warn("SOFIZAR_AUTHENTICITY_FAILURE", result.status);
+    fail("SERVICE_UNAVAILABLE", 503);
+  }
+  return {
+    authentic: true,
+    article: text(data.article) || article,
+    series: text(data.series) || series,
+    name: text(data.name),
+    color: { ru: text(data.color), en: text(data.color_en), uz: text(data.color_uz) },
+    size: data.size == null ? null : text(String(data.size)),
+    weight: Number(data.weight) > 0 ? Number(data.weight) : null,
+    checkedAt: text(data.checked_at)
+  };
+}
+
 // server/index.mjs
 function response(data, status = 200, extra = {}) {
   return Response.json(data, { status, headers: { "Cache-Control": "no-store, private", "X-Content-Type-Options": "nosniff", Vary: "Cookie", ...extra } });
@@ -1474,6 +1508,7 @@ function createHandler({ send = sendSms, clock = () => Math.floor(Date.now() / 1
         const result = await verifyCode(request, env, await jsonBody(request), now);
         return response(result.data, 200, { "Set-Cookie": result.cookie });
       }
+      if (path === "/api/authenticity" && request.method === "POST") return response(await checkAuthenticity(request, env, await jsonBody(request, 2e3), now, callBilling));
       const user = await session(request, env, now, path !== "/api/session");
       if (path === "/api/session" && request.method === "GET") return response({ user: user && publicUser(user), csrf: user?.csrf || null });
       if (request.method !== "GET") csrf(request, user);

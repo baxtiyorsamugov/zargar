@@ -56,6 +56,8 @@ npx wrangler secret put JOB_SECRET --config wrangler.scheduler.toml
 
 VIP-клиенты (`GET /v2/vip-clients`): вход на сайте по логину и паролю из 1С (`POST /api/auth/vip`), пароль сайт не хранит — проверяет в 1С при каждом входе. Телефон берётся из карточки 1С. Раз в час фоновая задача сверяет список: кого убрали из VIP, тому снимается отметка и закрываются сессии. Заказы VIP-клиента уходят с `vip_counterparty_id`.
 
+Проверка подлинности (`GET /v2/authenticity` в 1С): сайт вызывает её через `POST /api/authenticity` с `article` и `series`; настройки те же `ORDER_API_*`. Дефис в артикуле с бирки убирается (`18200-1816` → `182001816`). Лимит — 10 проверок в минуту с одного IP, ответ не кэшируется. 404 без кода `SERIES_NOT_FOUND` считается сбоем, а не ответом «изделие не найдено».
+
 Для немедленных обновлений 1С может вызвать `POST /api/integrations/order-status` с `Authorization: Bearer <INTEGRATION_SECRET>` и JSON:
 
 ```json
