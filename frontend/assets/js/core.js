@@ -383,7 +383,7 @@
 
   /* ---------- Каталог из 1С: data/catalog.js (window.SZ_CATALOG) собирает zargar/api-sync ---------- */
   // Если файла нет — остаются демо-товары выше. id товара из 1С — GUID (строка).
-  // Товары «только для VIP» приходят отдельно (/api/vip/catalog.js) и только вошедшему VIP-клиенту.
+  // Товары «только для VIP» приходят отдельно (/api/vip/items) и только вошедшему VIP-клиенту.
   const VIP_ITEMS = (window.SZ_VIP?.products || []).map((c) => ({ ...c, vip: true }));
   const CATALOG = window.SZ_CATALOG && Array.isArray(window.SZ_CATALOG.products) ? { ...window.SZ_CATALOG, products: [...VIP_ITEMS, ...window.SZ_CATALOG.products] } : null;
   if (CATALOG) {
