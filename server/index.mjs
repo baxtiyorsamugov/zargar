@@ -6,6 +6,7 @@ import { tick, drainSms, billing } from './jobs.mjs';
 import { adminRoute } from './admin.mjs';
 import { recordHit } from './stats.mjs';
 import { publicBanners } from './banners.mjs';
+import { checkAuthenticity } from './authenticity.mjs';
 import { overridesScript } from './products.mjs';
 function response(data, status = 200, extra = {}) {
   return Response.json(data, { status, headers: { 'Cache-Control': 'no-store, private', 'X-Content-Type-Options': 'nosniff', Vary: 'Cookie', ...extra } });
@@ -58,6 +59,7 @@ export function createHandler({ send = sendSms, clock = () => Math.floor(Date.no
         const result = await verifyCode(request, env, await jsonBody(request), now);
         return response(result.data, 200, { 'Set-Cookie': result.cookie });
       }
+      if (path === '/api/authenticity' && request.method === 'POST') return response(await checkAuthenticity(request, env, await jsonBody(request, 2000), now, callBilling));
       const user = await session(request, env, now, path !== '/api/session');
       if (path === '/api/session' && request.method === 'GET') return response({ user: user && publicUser(user), csrf: user?.csrf || null });
       if (request.method !== 'GET') csrf(request, user);
