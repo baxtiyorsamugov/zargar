@@ -1,6 +1,7 @@
 import { fail, hash, textField, rate } from './security.mjs';
 import { orderMessage } from './sms.mjs';
 import { hiddenAmong } from './products.mjs';
+import { vipCatalog } from './vip.mjs';
 import { newOrderText } from './notify.mjs';
 const CATEGORIES = new Set(['rings', 'earrings', 'bracelets', 'chains', 'pendants']);
 const METALS = new Set(['yellow', 'rose', 'white']);
@@ -33,6 +34,13 @@ async function catalog(request, env) {
   const products = new Map(body.products.filter(p => CATEGORIES.has(p.cat) && METALS.has(p.metal)).map(p => [p.id, p]));
   catalogCache = { products, until: Date.now() + 60000 };
   return products;
+}
+// VIP-клиенту доступны ещё и товары vip_only; для остальных их как будто нет (CART_INVALID)
+async function catalogFor(request, env, user) {
+  const products = await catalog(request, env);
+  if (!user.vip_counterparty_id) return products;
+  const vip = (await vipCatalog(env)).products.filter(p => CATEGORIES.has(p.cat) && METALS.has(p.metal));
+  return vip.length ? new Map([...products, ...vip.map(p => [p.id, p])]) : products;
 }
 export function priceLines(lines, products) {
   if (!Array.isArray(lines) || !lines.length || lines.length > 50) fail('CART_INVALID');
@@ -77,7 +85,7 @@ export async function placeOrder(request, env, user, body, now) {
   if (body.receive === 'courier' && address.length < 8) fail('ADDRESS_REQUIRED', 422);
   const comment = textField(body.comment, 700, 'ORDER_INVALID');
   const location = deliveryPoint(body.location);
-  const lines = priceLines(body.items, await catalog(request, env));
+  const lines = priceLines(body.items, await catalogFor(request, env, user));
   // товар скрыт с сайта в админке — заказать его нельзя (как будто закончился)
   if ((await hiddenAmong(env, [...new Set(lines.map(l => String(l.id)))])).length) fail('STOCK_CHANGED', 409);
   const deliveryFee = 0; // доставка по Узбекистану бесплатная (самовывоз и курьер)

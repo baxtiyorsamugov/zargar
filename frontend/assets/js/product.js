@@ -66,7 +66,7 @@
     const galleryKey = p.id + ":" + state.lang;
     if (renderedGallery !== galleryKey) {
       $("#gMain", root).innerHTML = `<div class="g-frame metal-${p.metal}"><span class="media-slot"><img src="assets/img/${p.img}" alt="${esc(t(p.key))}" decoding="async"></span></div>`
-        + (p.preorder ? `<span class="tag out">${t("preorder")}</span>` : p.old ? `<span class="tag sale">−${Math.round((1 - p.price / p.old) * 100)}%</span>` : p.tabs.includes("new") ? `<span class="tag">${t("tagNew")}</span>` : "");
+        + (p.preorder ? `<span class="tag out">${t("preorder")}</span>` : p.old ? `<span class="tag sale">−${Math.round((1 - p.price / p.old) * 100)}%</span>` : p.tabs.includes("new") ? `<span class="tag">${t("tagNew")}</span>` : "") + (p.vip ? '<span class="tag vip">VIP</span>' : "");
       $("#gThumbs", root).innerHTML = `<button class="g-thumb metal-${p.metal}" role="tab" aria-selected="true" aria-label="${esc(t(p.key))}"><span class="media-slot"><img src="assets/img/${p.img}" alt="" decoding="async"></span></button>`;
       renderedGallery = galleryKey;
     }

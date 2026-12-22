@@ -2,7 +2,7 @@
 // Даёт коду те же «привязки», что и Cloudflare: env.DB (как D1, поверх SQLite), env.ASSETS (файлы сайта)
 // и секреты из файла .env. Сам код API не меняется — он общий для Cloudflare и хостинга.
 import { readFileSync, existsSync, mkdirSync } from 'node:fs';
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
 import { dirname, join, resolve, normalize, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -127,5 +127,19 @@ export function createEnv() {
       await writeFile(file, bytes, { mode: 0o644 });
     },
   };
-  return { ...env, DB, ASSETS: assets(webRoot), UPLOADS };
+  // env.VIP: товары «только для VIP» из выгрузки 1С — лежат вне папки сайта
+  const vipDir = join(dataDir, 'vip');
+  return { ...env, DB, ASSETS: assets(webRoot), UPLOADS, VIP: vipFiles(vipDir) };
+}
+export function vipFiles(dir) {
+  let cache;
+  return {
+    async catalog() {
+      const file = join(dir, 'catalog.json'), info = await stat(file).catch(() => null);
+      if (!info) return null;
+      if (cache?.mtime !== info.mtimeMs) cache = { mtime: info.mtimeMs, data: JSON.parse(await readFile(file, 'utf8')) };
+      return cache.data;
+    },
+    async image(id) { return /^[0-9a-f-]{36}$/i.test(id) ? readFile(join(dir, 'img', id + '.jpg')).catch(() => null) : null; },
+  };
 }

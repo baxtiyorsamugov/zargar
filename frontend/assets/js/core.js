@@ -383,7 +383,9 @@
 
   /* ---------- Каталог из 1С: data/catalog.js (window.SZ_CATALOG) собирает zargar/api-sync ---------- */
   // Если файла нет — остаются демо-товары выше. id товара из 1С — GUID (строка).
-  const CATALOG = window.SZ_CATALOG && Array.isArray(window.SZ_CATALOG.products) ? window.SZ_CATALOG : null;
+  // Товары «только для VIP» приходят отдельно (/api/vip/catalog.js) и только вошедшему VIP-клиенту.
+  const VIP_ITEMS = (window.SZ_VIP?.products || []).map((c) => ({ ...c, vip: true }));
+  const CATALOG = window.SZ_CATALOG && Array.isArray(window.SZ_CATALOG.products) ? { ...window.SZ_CATALOG, products: [...VIP_ITEMS, ...window.SZ_CATALOG.products] } : null;
   if (CATALOG) {
     const RING_SIZES = Array.from({ length: 15 }, (_, i) => 15 + i / 2);
     // Фотографии из SOFIZAR Motion для этих изделий из красного золота.
@@ -426,10 +428,10 @@
         sizeInfo: allSizes.length ? sizeInfo : null,
         noSizeVariants: c.v ? variants(c.v) : null,
         stock: c.stock, inStock: c.inStock, preorder: !c.inStock, sku: c.article, setId: c.set_id,
-        img, noPhoto: !c.image,
+        img, noPhoto: !c.image, vip: !!c.vip,
         tabs: [...new Set([c.isNew && "new", c.isBestseller && "popular", badgeOf[c.id]].filter(Boolean))],
-        // закреплённые в админке — первыми; дальше priority из 1С (больше — выше), хиты, наличие, фото
-        pop: (pinnedIds.has(String(c.id)) ? 1e9 : 0) + (c.priority || 0) * 1000 + (c.isBestseller || badgeOf[c.id] === "popular" ? 100 : 0) + (c.inStock ? 20 : 0) + (c.image ? 10 : 0),
+        // закреплённые в админке — первыми, за ними товары только для VIP; дальше priority из 1С (больше — выше), хиты, наличие, фото
+        pop: (pinnedIds.has(String(c.id)) ? 1e12 : 0) + (c.vip ? 1e10 : 0) + (c.priority || 0) * 1000 + (c.isBestseller || badgeOf[c.id] === "popular" ? 100 : 0) + (c.inStock ? 20 : 0) + (c.image ? 10 : 0),
       };
     });
     PRODUCTS.splice(0, PRODUCTS.length, ...real);
@@ -944,6 +946,7 @@
       <div class="p-img">
         <a class="p-link metal-${p.metal}" href="${href("product-" + p.id)}" tabindex="-1" aria-hidden="true"><span class="media-slot"><img src="assets/img/${p.img}" alt="" loading="lazy" decoding="async"></span></a>
         ${p.preorder ? `<span class="tag out">${t("preorder")}</span>` : p.old ? `<span class="tag sale">−${Math.round((1 - p.price / p.old) * 100)}%</span>` : opts.noTag ? "" : `<span class="tag">${t("tagNew")}</span>`}
+        ${p.vip ? '<span class="tag vip">VIP</span>' : ""}
         <button class="fav" data-fav="${p.id}" aria-pressed="${state.favs.has(p.id)}" aria-label="${esc(t("favs"))}: ${esc(t(p.key))}"><svg class="ico"><use href="#i-heart"/></svg></button>
       </div>
       <div class="p-info">

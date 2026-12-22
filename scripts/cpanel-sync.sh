@@ -17,6 +17,8 @@ NODE="${SOFIZAR_NODE:-$(ls -d "$HOME"/nodevenv/zargar/server/node/*/bin/node 2>/
 
 export BILLING_URL="$(get ORDER_API_URL)" BILLING_USER="$(get ORDER_API_USER)" BILLING_PASSWORD="$(get ORDER_API_PASSWORD)" BILLING_TOKEN="$(get ORDER_API_TOKEN)"
 export OUT_DIR="$WEB/data"
+# товары «только для VIP» — вне public_html, их отдаёт API сайта после входа VIP-клиента
+export VIP_DIR="$HOME/sofizar-server/vip"
 [ -n "$BILLING_URL" ] || { echo "$(date '+%F %T') ORDER_API_URL не задан в $ENVF"; exit 1; }
 
 echo "$(date '+%F %T') sync start"
@@ -27,6 +29,7 @@ echo "$(date '+%F %T') sync start"
 # поэтому проверяем, что Node его находит, а не папку.
 if "$NODE" -e 'require("sharp")' 2>/dev/null; then
   SHARP_DIR="$HOME/sofizar-tools" IMG_DIR="$WEB/data/img" "$NODE" "$REPO/api-sync/resize-images.mjs" || echo "$(date '+%F %T') resize: были ошибки"
+  if [ -d "$VIP_DIR/img" ]; then SHARP_DIR="$HOME/sofizar-tools" IMG_DIR="$VIP_DIR/img" "$NODE" "$REPO/api-sync/resize-images.mjs" || echo "$(date '+%F %T') resize VIP: были ошибки"; fi
 else
   echo "$(date '+%F %T') resize пропущен: Node не находит sharp (npm i sharp в окружении сайта)"
 fi

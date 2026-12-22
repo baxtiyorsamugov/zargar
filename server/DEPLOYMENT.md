@@ -58,6 +58,8 @@ VIP-клиенты (`GET /v2/vip-clients`): вход на сайте по лог
 
 Проверка подлинности (`GET /v2/authenticity` в 1С): сайт вызывает её через `POST /api/authenticity` с `article` и `series`; настройки те же `ORDER_API_*`. Дефис в артикуле с бирки убирается (`18200-1816` → `182001816`). Лимит — 10 проверок в минуту с одного IP, ответ не кэшируется. 404 без кода `SERIES_NOT_FOUND` считается сбоем, а не ответом «изделие не найдено».
 
+Товары только для VIP (`vip_only` в `/v2/products`): выгрузка не кладёт их в `public_html/data`, а пишет в `~/sofizar-server/vip` (каталог и фото). Вошедший VIP-клиент получает их через `GET /api/vip/catalog.js` и `GET /api/vip/image/{id}`, заказать их может только он. Изменение галочки в 1С доходит до сайта со следующей выгрузкой (`~/bin/sofizar-sync.sh`).
+
 Для немедленных обновлений 1С может вызвать `POST /api/integrations/order-status` с `Authorization: Bearer <INTEGRATION_SECRET>` и JSON:
 
 ```json

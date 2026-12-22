@@ -169,3 +169,39 @@ test("заказы v2: отправка повторяет при сбое с т
   assert.deepEqual(seen, ["WEB-10045-S", "WEB-10045-S"]);
   assert.equal(res[0].result.ok, true); assert.equal(res[0].result.duplicate, true);
 });
+
+import { mkdtempSync, writeFileSync, mkdirSync, existsSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { isVipOnly } from "../lib/transform.mjs";
+import { writeCatalogs, movePhotos } from "../lib/publish.mjs";
+
+test("vip_only: таблица 1С — кому показывать товар", () => {
+  const base = fx("products").find((p) => p.article === "SZ-E-01245");
+  const build = (is_active, vip_only) => buildCatalog({ products: [{ ...base, is_active, vip_only }], prices: fx("prices"), stock: fx("stock") });
+  const where = (c) => [c.products.length, c.vipProducts.length];
+  assert.deepEqual(where(build(true, false)), [1, 0], "всем");
+  assert.deepEqual(where(build(true, true)), [0, 1], "только VIP");
+  assert.deepEqual(where(build(false, false)), [0, 0], "никому");
+  assert.deepEqual(where(build(false, true)), [0, 0], "никому");
+  assert.deepEqual(where(build(true, undefined)), [1, 0], "старый ответ без поля");
+  for (const yes of [true, 1, "true", "True"]) assert.equal(isVipOnly({ vip_only: yes }), true);
+  for (const no of [false, 0, "false", "", null]) assert.equal(isVipOnly({ vip_only: no }), false);
+});
+
+test("vip_only: в открытых файлах сайта нет следов товара, фото переезжает туда и обратно", () => {
+  const dir = mkdtempSync(join(tmpdir(), "sz-")), out = join(dir, "web"), vip = join(dir, "vip");
+  try {
+    const products = fx("products").map((p) => (p.article === "SZ-E-01245" ? { ...p, vip_only: true } : p)), id = products.find((p) => p.vip_only).item_id;
+    const c = buildCatalog({ categories: fx("categories"), sets: fx("sets"), products, prices: fx("prices"), stock: fx("stock") });
+    mkdirSync(join(out, "img"), { recursive: true });
+    writeFileSync(join(out, "img", id + ".jpg"), "x"); writeFileSync(join(out, "img", "_state.json"), JSON.stringify({ [id]: "d" }));
+    assert.equal(movePhotos(c.vipProducts, join(out, "img"), join(vip, "img")), 1);
+    writeCatalogs(c, out, vip);
+    for (const f of ["catalog.json", "catalog.js", "img/_state.json"]) { const text = readFileSync(join(out, f), "utf8"); assert.ok(!text.includes(id) && !text.includes("SZ-E-01245"), f); }
+    assert.ok(!existsSync(join(out, "img", id + ".jpg")));
+    const secret = JSON.parse(readFileSync(join(vip, "catalog.json"), "utf8"));
+    assert.equal(secret.products[0].article, "SZ-E-01245"); assert.equal(secret.slim[0].image, "api/vip/image/" + id);
+    assert.equal(movePhotos(c.vipProducts, join(vip, "img"), join(out, "img")), 1);
+    assert.ok(existsSync(join(out, "img", id + ".jpg")));
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});

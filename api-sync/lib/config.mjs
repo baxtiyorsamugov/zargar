@@ -40,6 +40,7 @@ export function loadConfig() {
     catalog,
     stock,
     outDir: e.OUT_DIR || join(ROOT, "..", "frontend", "data"),
+    vipDir: e.VIP_DIR || "", // товары vip_only: папка ВНЕ сайта (на хостинге ~/sofizar-server/vip)
     timeoutMs: Number(e.TIMEOUT_MS || 35000),
   };
 }

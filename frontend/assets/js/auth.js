@@ -104,6 +104,15 @@
     setError(null);
   }
   function finish() { const resolve = complete; complete = null; dialog.close(); resolve?.(user); }
+  // Страница собрана с VIP-товарами или без них. Вошёл или вышел VIP-клиент — перечитываем её один раз.
+  function syncVipItems() {
+    const key = 'sz-vip-reload', want = String(!!user?.vip);
+    try {
+      if (want === String(!!window.SZ_VIP)) { sessionStorage.removeItem(key); return; }
+      if (dialog?.open || sessionStorage.getItem(key) === want) return;
+      sessionStorage.setItem(key, want); location.reload();
+    } catch { /* Без sessionStorage не перезагружаем: иначе возможен бесконечный цикл. */ }
+  }
   function updateCooldown() {
     const left = Math.max(0, Math.ceil((cooldown - Date.now()) / 1000)), button = $('#authResend', dialog);
     button.disabled = left > 0; button.textContent = left ? t('resendIn', left) : t('resendCode');
@@ -159,7 +168,7 @@
         <div class="modal-actions"><button type="button" class="btn btn-light" id="authLater">${t('later')}</button><button type="submit" class="btn btn-dark">${t('saveContinue')}</button></div></form>
       <p class="auth-error" id="authError" role="alert" aria-live="polite"></p></div></dialog>`);
     dialog = $('#authDialog');
-    dialog.addEventListener('close', () => { clearInterval(cooldownTimer); const resolve = complete; complete = null; resolve?.(null); });
+    dialog.addEventListener('close', () => { setTimeout(syncVipItems); clearInterval(cooldownTimer); const resolve = complete; complete = null; resolve?.(null); });
     $('.auth-close', dialog).addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
     // номер → пароль, если он уже задан; иначе — код из SMS
@@ -242,5 +251,6 @@
   broadcast?.addEventListener('message', () => { refresh().catch(() => {}); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh().catch(() => {}); });
   addEventListener('pageshow', event => { if (event.persisted) refresh().catch(() => {}); });
+  listeners.add(syncVipItems);
   window.SZAuth = { get user() { return user; }, ready, require: requireUser, api, refresh, saveProfile, logout, errorMessage, onChange: fn => { listeners.add(fn); return () => listeners.delete(fn); } };
 })();

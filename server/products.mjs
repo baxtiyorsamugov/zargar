@@ -1,6 +1,7 @@
 // SOFIZAR — видимость товаров на сайте: скрыть, закрепить выше в каталоге, метка «новинка»/«хит».
 // Сами товары, цены и остатки приходят из 1С и здесь не меняются.
 import { fail } from './security.mjs';
+import { vipCatalog } from './vip.mjs';
 
 let catalogCache;
 async function catalogProducts(request, env) {
@@ -8,7 +9,7 @@ async function catalogProducts(request, env) {
   const res = await env.ASSETS.fetch(new Request(new URL('/data/catalog.json', request.url)));
   if (!res.ok) fail('CATALOG_UNAVAILABLE', 503);
   const body = await res.json();
-  const list = (body.products || []).map(p => ({ id: String(p.id), name: p.name, article: p.article, cat: p.cat, image: p.image || '', price: p.price, inStock: !!p.inStock,
+  const list = [...(await vipCatalog(env)).products.map(p => ({ ...p, vip: true })), ...(body.products || [])].map(p => ({ vip: !!p.vip, id: String(p.id), name: p.name, article: p.article, cat: p.cat, image: p.image || '', price: p.price, inStock: !!p.inStock,
     isNew: !!p.isNew, isBestseller: !!p.isBestseller }));
   catalogCache = { list, until: Date.now() + 60000, generatedAt: body.generated_at || null };
   return list;

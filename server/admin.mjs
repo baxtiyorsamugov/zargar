@@ -40,6 +40,7 @@ async function staffSession(request, env, now) {
 const publicStaff = s => ({ id: s.id, name: s.name, phone: s.phone, role: s.role, active: !!s.active, hasPassword: !!s.password_hash, createdAt: s.created_at });
 function allow(staff, ...roles) { if (!roles.includes(staff.role)) fail('FORBIDDEN', 403); }
 
+export const isStaff = (request, env, now) => staffSession(request, env, now).then(() => true, () => false);
 export async function audit(env, staffId, action, target = '', detail = {}, now) {
   await env.DB.prepare('INSERT INTO audit_log(id,staff_id,action,target,detail,created_at) VALUES (?,?,?,?,?,?)')
     .bind(crypto.randomUUID(), staffId, action, target, JSON.stringify(detail), now).run();
