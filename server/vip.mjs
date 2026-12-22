@@ -19,5 +19,5 @@ export async function vipImage(request, env, id, now) {
   if (!await isVip(request, env, now) && !await isStaff(request, env, now)) fail('NOT_FOUND', 404);
   const bytes = await env.VIP?.image(id);
   if (!bytes) fail('NOT_FOUND', 404);
-  return new Response(bytes, { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'private, max-age=3600', Vary: 'Cookie', 'X-Content-Type-Options': 'nosniff' } });
+  return new Response(bytes, { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'no-store, private', Vary: 'Cookie', 'X-Content-Type-Options': 'nosniff' } });
 }

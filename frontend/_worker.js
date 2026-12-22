@@ -1061,7 +1061,7 @@ async function vipImage(request, env, id, now) {
   if (!await isVip(request, env, now) && !await isStaff(request, env, now)) fail("NOT_FOUND", 404);
   const bytes = await env.VIP?.image(id);
   if (!bytes) fail("NOT_FOUND", 404);
-  return new Response(bytes, { headers: { "Content-Type": "image/jpeg", "Cache-Control": "private, max-age=3600", Vary: "Cookie", "X-Content-Type-Options": "nosniff" } });
+  return new Response(bytes, { headers: { "Content-Type": "image/jpeg", "Cache-Control": "no-store, private", Vary: "Cookie", "X-Content-Type-Options": "nosniff" } });
 }
 
 // server/products.mjs
@@ -1513,8 +1513,9 @@ function createHandler({ send = sendSms, clock = () => Math.floor(Date.now() / 1
       }
       if (!["GET", "POST", "PUT"].includes(request.method)) fail("METHOD_NOT_ALLOWED", 405);
       if (path.startsWith("/api/admin/")) return await adminRoute(request, env, path, now, send, response);
-      if (path === "/api/catalog/overrides.js" && request.method === "GET") return new Response(await overridesScript(env), { headers: { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "public, max-age=60", "X-Content-Type-Options": "nosniff" } });
-      if (path === "/api/vip/catalog.js" && request.method === "GET") return new Response(await vipScript(request, env, now), { headers: { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-store, private", Vary: "Cookie", "X-Content-Type-Options": "nosniff" } });
+      if ((path === "/api/catalog/overrides" || path === "/api/catalog/overrides.js") && request.method === "GET") return new Response(await overridesScript(env), { headers: { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "public, max-age=60", "X-Content-Type-Options": "nosniff" } });
+      if (path === "/api/vip/catalog.js" && request.method === "GET") return new Response("", { headers: { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-store, private" } });
+      if (path === "/api/vip/items" && request.method === "GET") return new Response(await vipScript(request, env, now), { headers: { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-store, private", Vary: "Cookie", "X-Content-Type-Options": "nosniff" } });
       if (path.startsWith("/api/vip/image/") && request.method === "GET") return await vipImage(request, env, path.slice(15), now);
       if (path === "/api/banners" && request.method === "GET") return response(await publicBanners(env, now), 200, { "Cache-Control": "public, max-age=60", Vary: "Accept-Encoding" });
       if (path === "/api/stats/hit" && request.method === "POST") {
